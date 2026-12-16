@@ -56,21 +56,38 @@ function App() {
         }}
       >
         <ScrollToTop />
+        <header>
+          <a
+            href="#main-content"
+            className="skip-nav"
+            onClick={(e) => {
+              const main = document.getElementById("main-content");
+              if (!main) return;
+              e.preventDefault();
+              main.focus({ preventScroll: true });
+              main.scrollIntoView();
+            }}
+          >
+            Skip to main content
+          </a>
+          <Navbar />
+        </header>
         <ScrollUI />
-        <Navbar />
-        {/* No fallback needed — assets already loaded by preloader */}
-        <Suspense   fallback={
-    <div className="min-h-screen flex items-center justify-center text-white">
-      Loading experience...
-    </div>
-  }>
-          <Routes>
-            <Route path='/'        element={<Home />} />
-            <Route path='/About'   element={<About />} />
-            <Route path='/Contact' element={<Contact />} />
-            <Route path='/Project' element={<Project />} />
-          </Routes>
-        </Suspense>
+        <main id="main-content" tabIndex={-1}>
+          {/* No fallback needed — assets already loaded by preloader */}
+          <Suspense fallback={
+            <div className="min-h-screen flex items-center justify-center text-white">
+              Loading experience...
+            </div>
+          }>
+            <Routes>
+              <Route path='/'        element={<Home />} />
+              <Route path='/About'   element={<About />} />
+              <Route path='/Contact' element={<Contact />} />
+              <Route path='/Project' element={<Project />} />
+            </Routes>
+          </Suspense>
+        </main>
         <Footer />
       </div>
     </>

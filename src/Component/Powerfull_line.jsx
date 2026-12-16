@@ -9,7 +9,7 @@ function Powerfull_line() {
     <section className="bg-black z-10 relative py-16 sm:py-20 px-5 sm:px-8 md:px-12">
       <motion.div className="flex flex-col items-center justify-center text-center">
 
-        <h1 className="text-white font-semibold leading-relaxed text-base sm:text-xl md:text-2xl lg:text-3xl max-w-xs sm:max-w-xl md:max-w-2xl lg:max-w-3xl px-2">
+        <h2 className="text-white font-semibold leading-relaxed text-base sm:text-xl md:text-2xl lg:text-3xl max-w-xs sm:max-w-xl md:max-w-2xl lg:max-w-3xl px-2">
           {words.map((word, index) => (
             <motion.span
               key={index}
@@ -22,7 +22,7 @@ function Powerfull_line() {
               {word}
             </motion.span>
           ))}
-        </h1>
+        </h2>
 
         {/* Accent underline — light blue 2% */}
         <motion.div

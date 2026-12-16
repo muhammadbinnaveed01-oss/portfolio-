@@ -10,7 +10,7 @@ import { NodeIO } from "@gltf-transform/core";
 import { KHRONOS_EXTENSIONS } from "@gltf-transform/extensions";
 import { draco, dedup, prune, flatten, weld } from "@gltf-transform/functions";
 import { createRequire } from "module";
-import { statSync } from "fs";
+import { existsSync, statSync } from "fs";
 
 const require = createRequire(import.meta.url);
 const draco3d = require("draco3d");
@@ -53,16 +53,31 @@ async function optimize(inputPath, outputPath, options = {}) {
   console.log(`  Saved:  ${reduction}% reduction`);
 }
 
-await optimize(
-  "public/vintage_telephone.glb",
-  "public/vintage_telephone.optimized.glb",
-  { hasAnimations: false }
-);
+const args = process.argv.slice(2);
 
-await optimize(
-  "public/earth (1).glb",
-  "public/earth_optimized.glb",
-  { hasAnimations: true }
-);
+if (args.length === 0 || args.length % 2 !== 0) {
+  console.error(
+    "Usage: node scripts/optimize-glb.mjs <input.glb> <output.glb> [<input2.glb> <output2.glb> ...]"
+  );
+  console.error(
+    "The unoptimized source models are not stored in public/ so they are not deployed."
+  );
+  process.exit(1);
+}
 
-console.log("\nDone. Review .optimized.glb files visually, then rename to replace originals.");
+for (let i = 0; i < args.length; i += 2) {
+  const inputPath = args[i];
+  const outputPath = args[i + 1];
+
+  if (!existsSync(inputPath)) {
+    console.error(`Input not found: ${inputPath}`);
+    process.exitCode = 1;
+    continue;
+  }
+
+  await optimize(inputPath, outputPath, {
+    hasAnimations: /earth/i.test(inputPath),
+  });
+}
+
+console.log("\nDone. Review the output files visually before replacing the deployed models.");

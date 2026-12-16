@@ -1,9 +1,9 @@
-import { useState, useRef, lazy, Suspense } from "react";
-import { useEffect } from "react";
+import { useState, useRef, lazy, Suspense, useEffect } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { FaLinkedinIn, FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import SEO from "../Component/SEO";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 // ── Lazy-load the entire Three.js scene chunk ──
 // UI renders immediately; 3D downloads + initializes after.
@@ -23,46 +23,110 @@ function SceneFallback() {
 const APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycby8CYopNlI8e_9_A0ilrsyHOeMOWdg_OPMD9x-JX4E_Goa4WWOXdXXFbL9gtlfZePm_/exec";
 
+const RECAPTCHA_SITE_KEY = "6LfeztIsAAAAAPDnfiV42dmdj3JhiXNxcbkE9rsk";
+
 export default function LandingPage() {
   const [formState, setFormState] = useState({ name: "", email: "", phone: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaMessage, setCaptchaMessage] = useState("");
+  const recaptchaBoxRef = useRef(null);
+  const recaptchaWidgetRef = useRef(null);
+  const container1Ref = useRef(null);
+  const container2Ref = useRef(null);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
- useEffect(() => {
-    // Script is already loaded via index.html — just register the global callbacks
-    window.onCaptchaChange = (token) => setCaptchaToken(token);
-    window.onCaptchaExpired = () => setCaptchaToken("");
+  // Explicitly render reCAPTCHA once its script is ready. This covers both a
+  // direct /Contact load (script still downloading) and SPA navigation (API ready).
+  useEffect(() => {
+    let cancelled = false;
+    let pollId;
+    let timeoutId;
 
-    // If grecaptcha already loaded before this component mounted (SPA navigation),
-    // explicitly render the widget into the div
-    if (window.grecaptcha && window.grecaptcha.render) {
-      const box = document.getElementById("recaptcha-box");
-      if (box && box.childElementCount === 0) {
-        window.grecaptcha.render("recaptcha-box", {
-          sitekey: "6LfeztIsAAAAAPDnfiV42dmdj3JhiXNxcbkE9rsk",
-          callback: "onCaptchaChange",
-          "expired-callback": "onCaptchaExpired",
+    const stopWaiting = () => {
+      if (pollId) window.clearInterval(pollId);
+      if (timeoutId) window.clearTimeout(timeoutId);
+      pollId = undefined;
+      timeoutId = undefined;
+    };
+
+    const tryRender = () => {
+      if (cancelled) return false;
+      if (recaptchaWidgetRef.current !== null) return true;
+      const box = recaptchaBoxRef.current;
+      if (!box || typeof window.grecaptcha?.render !== "function") return false;
+      if (box.childElementCount > 0) return true;
+
+      try {
+        recaptchaWidgetRef.current = window.grecaptcha.render(box, {
+          sitekey: RECAPTCHA_SITE_KEY,
+          callback: (token) => {
+            setCaptchaToken(token);
+            setCaptchaMessage("");
+          },
+          "expired-callback": () => setCaptchaToken(""),
+          "error-callback": () => setCaptchaToken(""),
         });
+        return true;
+      } catch (error) {
+        console.error("reCAPTCHA render failed:", error);
+        return false;
       }
+    };
+
+    if (!tryRender()) {
+      const onReady = () => {
+        if (tryRender()) {
+          stopWaiting();
+          window.removeEventListener("recaptcha-ready", onReady);
+        }
+      };
+
+      window.addEventListener("recaptcha-ready", onReady);
+      // Poll as well, in case the script finished before this effect subscribed.
+      pollId = window.setInterval(onReady, 500);
+      timeoutId = window.setTimeout(() => {
+        if (!tryRender()) {
+          stopWaiting();
+          setCaptchaMessage(
+            "reCAPTCHA could not load. Please email or WhatsApp me directly."
+          );
+        }
+      }, 20000);
+
+      return () => {
+        cancelled = true;
+        window.removeEventListener("recaptcha-ready", onReady);
+        stopWaiting();
+      };
     }
 
     return () => {
-      delete window.onCaptchaChange;
-      delete window.onCaptchaExpired;
+      cancelled = true;
     };
   }, []);
 
-  const container1Ref = useRef(null);
-  const container2Ref = useRef(null);
+  const scrollToForm = (event) => {
+    event.preventDefault();
+    const formSection = document.getElementById("contact-form");
+    if (!formSection) return;
+
+    if (window.__lenis?.scrollTo) {
+      window.__lenis.scrollTo(formSection, { offset: -80 });
+    } else {
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
 const handleSubmit = async (e) => {
   e.preventDefault();
 
   if (!captchaToken) {
-    alert("Please verify reCAPTCHA");
+    setCaptchaMessage("Please complete the reCAPTCHA verification first.");
     return;
   }
 
+  setCaptchaMessage("");
   setStatus("sending");
 
   const body = new URLSearchParams();
@@ -95,12 +159,12 @@ const handleSubmit = async (e) => {
     const text = await res.text();
     const data = JSON.parse(text);
 
-    console.log("SERVER RESPONSE:", data);
-
     if (data.status === "success") {
       setStatus("success");
       setFormState({ name: "", email: "", phone: "", message: "" });
-      window.grecaptcha?.reset();
+      if (typeof window.grecaptcha?.reset === "function") {
+        window.grecaptcha.reset(recaptchaWidgetRef.current ?? undefined);
+      }
       setCaptchaToken("");
     } else {
       setStatus("error");
@@ -137,12 +201,13 @@ const handleSubmit = async (e) => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start">
-              <Link
-                to="/Project"
+              <a
+                href="#contact-form"
+                onClick={scrollToForm}
                 className="bg-purple-600 hover:bg-purple-500 transition-colors px-6 py-3 rounded-xl font-medium w-full sm:w-auto text-center"
               >
                 Get Started
-              </Link>
+              </a>
               <Link
                 to="/Project"
                 className="bg-purple-600/20 border border-purple-500/40 hover:border-purple-400 hover:text-white transition-colors px-6 py-3 rounded-xl text-purple-200 w-full sm:w-auto text-center"
@@ -153,26 +218,28 @@ const handleSubmit = async (e) => {
           </div>
 
           {/* RIGHT CARD — telephone model */}
-          <div
-            ref={container1Ref}
-            style={{ position: "relative" }}
-            className="hidden md:block w-full h-62.5 sm:h-75 md:h-87.5 lg:h-100
-              overflow-hidden
-              bg-linear-to-br from-gray-500/50 via-purple-950/40 to-black
-              border border-white/20
-              rounded-[0px_200px_0px_200px]
-              shadow-[0_0_60px_rgba(168,85,247,0.15)]"
-          >
-            <Suspense fallback={<SceneFallback />}>
-              <ContactScene model="telephone" containerRef={container1Ref} />
-            </Suspense>
-          </div>
+          {isDesktop && (
+            <div
+              ref={container1Ref}
+              style={{ position: "relative" }}
+              className="w-full h-62.5 sm:h-75 md:h-87.5 lg:h-100
+                overflow-hidden
+                bg-linear-to-br from-gray-500/50 via-purple-950/40 to-black
+                border border-white/20
+                rounded-[0px_200px_0px_200px]
+                shadow-[0_0_60px_rgba(168,85,247,0.15)]"
+            >
+              <Suspense fallback={<SceneFallback />}>
+                <ContactScene model="telephone" containerRef={container1Ref} />
+              </Suspense>
+            </div>
+          )}
 
         </div>
       </section>
 
       {/* ================= CONTACT SECTION ================= */}
-<section className="min-h-screen flex items-center justify-center px-4 sm:px-6 py-14 sm:py-20 bg-black">
+<section id="contact-form" className="min-h-screen flex items-center justify-center px-4 sm:px-6 py-14 sm:py-20 bg-black scroll-mt-24">
 
   <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center">
 
@@ -321,12 +388,17 @@ const handleSubmit = async (e) => {
 
           <div className="flex justify-center">
             <div
+              ref={recaptchaBoxRef}
               id="recaptcha-box"
-              data-sitekey="6LfeztIsAAAAAPDnfiV42dmdj3JhiXNxcbkE9rsk"
-              data-callback="onCaptchaChange"
-              data-expired-callback="onCaptchaExpired"
+              className="min-h-[78px]"
             />
           </div>
+
+          {captchaMessage && (
+            <p className="text-red-400 text-sm text-center py-2" role="alert">
+              {captchaMessage}
+            </p>
+          )}
 
           <div aria-live="polite" className="sr-only" id="form-status">
             {status === "success" && "Message sent successfully. I'll get back to you soon."}

@@ -1,104 +1,87 @@
-# Muhammad Bin Naveed | Developer Portfolio
+# Muhammad Bin Naveed — Developer Portfolio
 
-Welcome to my personal developer portfolio 🚀
-This project showcases my skills, learning journey, and the technologies I have explored while growing as a full-stack web developer.
+Personal portfolio of **Muhammad Bin Naveed**, a **Full Stack MERN & Frontend Developer** based in Lahore, Pakistan, with **1 year of experience** building modern, responsive, and production-ready web applications.
 
----
+**Live:** https://muhammad-bin-naveed.vercel.app
 
-## 👨‍💻 About Me
+## About
 
-Hi, I'm **Muhammad Bin Naveed**, a passionate developer focused on building modern, scalable web applications.
-This portfolio represents what I have learned so far and demonstrates my practical experience with frontend and backend development.
+I build fast, animated, and human-centered web experiences with React, Node.js, Express.js, and MongoDB. This repository contains the portfolio front end — a React single-page application built with Vite. The contact form posts to a Google Apps Script endpoint and is protected with reCAPTCHA; there is no application-owned server or database in this repository.
 
----
+## Highlights
 
-## 🛠️ Skills
+- Scroll-driven desktop hero with a 50-frame sequence, plus a lightweight mobile hero
+- Motion and smooth scrolling powered by Framer Motion and Lenis
+- Responsive project gallery with swipeable mobile galleries
+- Contact page with interactive Three.js 3D models
+- Clean path routing (`/`, `/About`, `/Project`, `/Contact`) with Vercel SPA rewrites
+- SEO metadata, JSON-LD structured data, `sitemap.xml`, `robots.txt`, and `llms.txt`
 
-* PostgreSQL
-* MongoDB
-* Node.js
-* Express.js
-* React (Vite)
-* JavaScript (ES6+)
-* REST API Development
-* Google Sheets Integration
-* Git & GitHub
-* Responsive Web Design
+## Tech Stack
 
----
+- **Frontend:** React 19, Vite 8, Tailwind CSS 4, Framer Motion, Lenis
+- **3D:** Three.js, React Three Fiber
+- **Backend:** Node.js, Express.js, REST APIs
+- **Database:** MongoDB
+- **Tools:** Git, GitHub, Vercel
 
-## ⚙️ Tech Stack
+## Featured Projects
 
-* React + Vite
-* Node.js
-* Express.js
-* MongoDB / PostgreSQL
-* Tailwind CSS
-* Git & GitHub
-* Namecheap/ Hostinger   
+| Project | Stack | Link |
+| --- | --- | --- |
+| Click2Print Pvt Ltd — printing services website | React + Vite front end, PHP backend, Namecheap hosting | https://click2print.pk/ |
+| Faiz Alam Faizi Portfolio | MERN stack (MongoDB, Express.js, React, Node.js) | https://faizalamfaizi.com/ |
+| AI Transport Ltd — UK transport and logistics | React + Vite front end, PHP backend | https://www.aitransportltd.co.uk/ |
+| IQX Intelligence Quotient — digital agency | React + Vite front end, PHP server-side logic | https://iqx.world/ |
 
-    
+## Getting Started
 
----
+Requires Node.js 20.19+ or 22.12+.
 
-## ✨ Portfolio Features
-
-* Personal developer portfolio
-* Skills showcase
-* Project demonstrations
-* Modern responsive UI
-* Fast development using Vite
-* Clean component-based architecture
-
----
-
-## 🚀 Installation & Setup
-
-Clone the repository:
-
-git clone https://github.com/muhammadbinnaveed01-oss/Portfolio.git
-
-Go to project folder:
-
-cd Portfolio
-
-Install dependencies:
-
+```bash
+git clone https://github.com/muhammadbinnaveed01-oss/portfolio-.git
+cd portfolio-
 npm install
-
-Run development server:
-
 npm run dev
+```
 
----
+Other scripts:
 
-## 📌 Latest Commit
+```bash
+npm run build     # production build
+npm run preview   # preview the production build
+npm run lint      # ESLint
+npm test          # Vitest
+```
 
-Project Update:
-https://github.com/muhammadbinnaveed01-oss/Portfolio/commit/19cdfb29b06bc4837ca2dda5e21fdac289a65898
+## Routes
 
----
+| Path | Page |
+| --- | --- |
+| `/` | Home — hero, skills, project highlights, contact CTA |
+| `/About` | About — bio, skills, internship, projects, education |
+| `/Project` | Projects — client case studies |
+| `/Contact` | Contact — 3D scenes, details, and the contact form |
 
-## 📫 Contact Me
+`vercel.json` rewrites unknown paths to `/index.html` so clean URLs work on direct loads.
 
-**Email:**
-[muhammadbinnaveed01@gmail.com](mailto:muhammadbinnaveed01@gmail.com)
+## Project Structure
 
-**WhatsApp:**
-03215081609
-03363333891
+```text
+public/              static assets (images, 3D models, robots.txt, sitemap.xml, llms.txt)
+scripts/             image/GLB optimization helpers
+src/
+  Component/         shared UI and page sections
+  hooks/             usePreloader, useMediaQuery
+  Pages/             Home, About, Project, Contact
+  App.jsx            app shell, navigation, routing, smooth scroll
+  main.jsx           entry point with BrowserRouter and icon context
+vercel.json          SPA rewrite rule
+```
 
-**GitHub:**
-https://github.com/muhammadbinnaveed01-oss
+## Contact
 
----
-
-## ⭐ Purpose of This Portfolio
-
-This portfolio reflects my continuous learning, experimentation, and dedication toward becoming a professional full-stack developer.
-More projects, improvements, and advanced features will be added as I grow.
-
----
-
-💻 *Learning. Building. Improving. Every day.*
-
+- **Email:** muhammadbinnaveed01@gmail.com
+- **WhatsApp:** +92 321 5081609
+- **LinkedIn:** https://www.linkedin.com/in/muhammad-bin-naveed-236409252
+- **GitHub:** https://github.com/muhammadbinnaveed01-oss

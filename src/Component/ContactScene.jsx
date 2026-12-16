@@ -24,10 +24,8 @@ function createGLTFLoader() {
   return loader;
 }
 
-// ── Preload optimized Draco-compressed GLBs ──
+// Models load on demand inside the mounted (visible) canvas only.
 const BASE = import.meta.env.BASE_URL;
-useLoader.preload(createGLTFLoader, `${BASE}vintage_telephone.optimized.glb`);
-useLoader.preload(createGLTFLoader, `${BASE}earth_optimized.glb`);
 
 // ── Cap DPR: 1 on mobile, up to 1.5 on desktop ──
 // Halves GPU fill rate on mobile without any visual change at normal viewing distance.
@@ -170,10 +168,30 @@ function useCanvasContextHandlers(containerRef, onLost, onRestored) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
+// ── Pause rendering while the scene container is offscreen ──
+function useContainerInView(containerRef) {
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || typeof IntersectionObserver === "undefined") return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "150px" }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [containerRef]);
+
+  return inView;
+}
+
 // ── TelephoneCanvas ──
 export function TelephoneCanvas({ containerRef }) {
   const [ctxLost, setCtxLost] = useState(false);
   const controlsRef = useRef(null);
+  const inView = useContainerInView(containerRef);
 
   useCanvasContextHandlers(
     containerRef,
@@ -192,7 +210,7 @@ export function TelephoneCanvas({ containerRef }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 4], fov: 40 }}
-      frameloop="always"
+      frameloop={inView ? "always" : "never"}
       shadows={false}
       dpr={MOBILE_DPR}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
@@ -216,6 +234,7 @@ export function TelephoneCanvas({ containerRef }) {
 export function EarthCanvas({ containerRef }) {
   const [ctxLost, setCtxLost] = useState(false);
   const controlsRef = useRef(null);
+  const inView = useContainerInView(containerRef);
 
   useCanvasContextHandlers(
     containerRef,
@@ -234,7 +253,7 @@ export function EarthCanvas({ containerRef }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 4], fov: 45 }}
-      frameloop="always"
+      frameloop={inView ? "always" : "never"}
       dpr={MOBILE_DPR}
       shadows={false}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}

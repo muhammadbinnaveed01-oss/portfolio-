@@ -22,13 +22,12 @@ import {
   SiMongodb, 
   SiTailwindcss, 
   SiVite, 
-  SiGoogle, 
-  SiFramer // Using SiFramer instead of FiTriangle for consistency
+  SiGoogle
 } from "react-icons/si";
 import { motion } from "framer-motion";
 
 import { MdSecurity } from "react-icons/md";
-const animation = "MERN Stack • Full Stack • Production Systems"
+const animation = "Full Stack MERN & Frontend Developer • 1 Year Experience"
 const text= animation.split(" ")
 
 
@@ -96,7 +95,7 @@ const Skilldata = [
       {/* Soft Cosmic Glow — removed to reduce visual noise */}
 
       {/* Content */}
-      <main className="relative z-10 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20">
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20">
         <div className="max-w-6xl mx-auto">
           <div className="space-y-8 sm:space-y-10">
             {/* About */}
@@ -115,9 +114,10 @@ const Skilldata = [
         <span className="text-purple-300 font-semibold">
           Muhammad Bin Naveed
         </span>
-        , a Full Stack MERN Developer focused on building modern,
-        responsive, and production-ready web applications with clean UI,
-        scalable architecture, and strong backend systems.
+        , a Full Stack MERN &amp; Frontend Developer with 1 year of experience,
+        focused on building modern, responsive, and production-ready web
+        applications with clean UI, scalable architecture, and strong backend
+        systems.
       </p>
 
       {/* Optional Highlight Badge */}
@@ -421,7 +421,7 @@ variants={item}
             </section>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

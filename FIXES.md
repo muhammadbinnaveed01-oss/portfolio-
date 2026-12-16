@@ -1,5 +1,9 @@
 # FIXES.md
 
+> Historical audit snapshot from 2026-09-20. Many items below were addressed on 2026-12-16
+> (path routing, explicit reCAPTCHA rendering, responsive hero/3D mounting, asset cleanup,
+> positioning/SEO alignment, and ESLint JSX checks). See the current source for actual state.
+
 ## Master Fix List
 
 | ID | Priority | Category | Page | File Path | Issue | Recommended Fix | Reason | Verification |

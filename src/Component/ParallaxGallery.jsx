@@ -3,7 +3,6 @@ import {
   motion,
   useScroll,
   useTransform,
-  useInView,
 } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
 
@@ -70,7 +69,6 @@ const item = {
 export default function ParallaxGallery() {
   /* ---------- REFS ---------- */
   const sectionRef = useRef(null);
-  const galleryRef = useRef(null);
 
   /* ---------- PARALLAX SCROLL ---------- */
   const { scrollYProgress } = useScroll({
@@ -79,12 +77,6 @@ export default function ParallaxGallery() {
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [0, -40]);
-
-  /* ---------- VIEWPORT DETECTION ---------- */
-  const isInView = useInView(galleryRef, {
-    once: true,
-    amount: 0.3,
-  });
 
   /* ---------- AUTO ZOOM PULSE — removed (was 60 concurrent loops) ---------- */
 
@@ -108,15 +100,14 @@ export default function ParallaxGallery() {
               <h2 className="text-2xl sm:text-3xl font-bold text-purple-300">My Work & Skills</h2>
 
               <p className="text-white/60 mt-3 leading-relaxed">
-                I'm a frontend developer crafting modern interactive web
-                experiences using React, Tailwind CSS, and advanced motion
-                design.
+                I'm a Full Stack MERN &amp; Frontend Developer with 1 year of
+                experience, crafting modern interactive web experiences using
+                React, Tailwind CSS, and advanced motion design.
               </p>
             </motion.div>
 
             {/* IMAGE GRID */}
             <motion.div
-              ref={galleryRef}
               style={{ y }}
               variants={container}
               initial="hidden"

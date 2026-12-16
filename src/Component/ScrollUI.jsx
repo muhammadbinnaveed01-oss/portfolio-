@@ -29,7 +29,7 @@ export default function ScrollUI() {
   };
 
   return (
-    <>
+    <aside aria-label="Quick actions">
       {/* ── Scroll progress bar ── */}
       <motion.div
         style={{ scaleX, transformOrigin: "left" }}
@@ -91,6 +91,6 @@ export default function ScrollUI() {
           </motion.button>
         )}
       </AnimatePresence>
-    </>
+    </aside>
   );
 }

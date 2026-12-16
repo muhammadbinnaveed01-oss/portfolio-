@@ -139,7 +139,8 @@ function Who_am_i() {
           </div>
 
           <p className="text-white text-base sm:text-lg leading-relaxed">
-            A MERN Stack developer building fast, animated, and human-centered web experiences.
+            A Full Stack MERN &amp; Frontend Developer with 1 year of experience,
+            building fast, animated, and human-centered web experiences.
           </p>
         </div>
 

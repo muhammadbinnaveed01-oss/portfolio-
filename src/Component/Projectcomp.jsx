@@ -3,7 +3,6 @@ import React from "react";
 const projects = [
 {
   projectNo: "PROJECT 1",
-  label: "WEBSITE NAME",
   projectName: "Click2Print Pvt Ltd",
   description: (
     <>
@@ -48,7 +47,6 @@ const projects = [
 },
 {
   projectNo: "PROJECT 2",
-  label: "WEBSITE NAME",
   projectName: "Faiz Alam Faizi Portfolio",
   description: (
   <>
@@ -88,7 +86,6 @@ const projects = [
 },
  {
   projectNo: "PROJECT 3",
-  label: "WEBSITE NAME",
   projectName: "AI Transport Ltd (UK Client)",
   description: (
     <>
@@ -133,7 +130,6 @@ const projects = [
 },
 {
   projectNo: "PROJECT 4",
-  label: "DIGITAL AGENCY WEBSITE",
   projectName: "IQX Intelligence Quotient (IQX World)",
   description: (
     <>
@@ -183,9 +179,9 @@ const projects = [
 function Projectcomp() {
   return (
     <div className="min-h-screen bg-black text-purple-500 px-4 sm:px-10 py-20">
-      <h1 className="text-center text-4xl sm:text-5xl font-bold mb-16 text-purple-300">
+      <h2 className="text-center text-4xl sm:text-5xl font-bold mb-16 text-purple-300">
         Projects
-      </h1>
+      </h2>
 
       <div className="space-y-24">
         {projects.map((project, index) => (
@@ -198,8 +194,7 @@ function Projectcomp() {
               <p className="text-white text-sm">{project.projectNo}</p>
 
               <h2 className="text-2xl text-white">
-                {project.label}:
-                <span className="text-purple-500 font-bold ml-2">
+                <span className="text-purple-500 font-bold">
                   {project.projectName}
                 </span>
               </h2>
@@ -211,7 +206,7 @@ function Projectcomp() {
               <a
                 href={project.buttonLink}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-block px-6 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl font-medium transition-colors duration-200"
               >
                 {project.buttonText}

@@ -34,20 +34,21 @@ function What_you_do() {
         </motion.span>
 
         {/* Headline */}
-        <motion.h1
+        <motion.h2
           variants={item}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-purple-300 font-bold leading-tight"
           style={{ textShadow: "0 0 40px rgba(168,85,247,0.2)" }}
         >
-          MERN Stack Developer
-        </motion.h1>
+          Full Stack MERN &amp; Frontend Developer
+        </motion.h2>
 
         {/* Sub-text */}
         <motion.p
           variants={item}
           className="text-base sm:text-lg md:text-xl text-white/70 leading-relaxed max-w-xl"
         >
-          Building web experiences that feel fast, intuitive, and alive.
+          With 1 year of experience, building web experiences that feel fast,
+          intuitive, and alive.
         </motion.p>
 
         {/* Buttons */}

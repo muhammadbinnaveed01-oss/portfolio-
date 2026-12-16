@@ -85,15 +85,15 @@ function ScrollStrip({ images, direction, scrollProgress }) {
     </div>
   );
 }
-function SliderMobile({ images }) {
+function SliderMobile({ images, label }) {
   return (
     <div className="relative md:hidden">
 
       {/* LEFT FADE */}
-      <div className="pointer-events-none absolute left-0 top-0 h-full w-10 bg-linear-to-r  from-white-400/30  to-transparent z-10" />
+      <div className="pointer-events-none absolute left-0 top-0 h-full w-10 bg-linear-to-r from-black via-black/60 to-transparent z-10" />
 
       {/* RIGHT FADE */}
-      <div className="pointer-events-none absolute right-0 top-0 h-full w-10  bg-linear-to-r from-white-400/30 to-transparent z-10" />
+      <div className="pointer-events-none absolute right-0 top-0 h-full w-10 bg-linear-to-l from-black via-black/60 to-transparent z-10" />
 
       {/* Swipe Hint */}
       <motion.div
@@ -105,7 +105,12 @@ function SliderMobile({ images }) {
       </motion.div>
 
       {/* SLIDER */}
-      <div className="overflow-x-auto scrollbar-hide px-4 pb-6">
+      <div
+        className="overflow-x-auto scrollbar-hide px-4 pb-6"
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+      >
         <div className="flex gap-4 w-max snap-x snap-mandatory">
 
           {images.map((img) => (
@@ -174,9 +179,9 @@ function Projects_hom_intro() {
   return (
     <>
       <section className="bg-black text-center py-14 sm:py-16 md:py-20 px-4 sm:px-5 relative">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
           Project Gallery
-        </h1>
+        </h2>
 
         <p className="text-white/60 max-w-3xl mx-auto mt-4 sm:mt-5 text-sm sm:text-base leading-relaxed">
           Selected web applications and digital experiences focused on
@@ -219,7 +224,7 @@ function Projects_hom_intro() {
 
         <div className="mt-6 sm:mt-8">
           {/* MOBILE SLIDER */}
-<SliderMobile images={portfolio} />
+<SliderMobile images={portfolio} label="Faiz Alam Faizi project screenshots" />
 
 {/* DESKTOP SCROLL EFFECT */}
 <div className="hidden md:block">
@@ -253,7 +258,7 @@ function Projects_hom_intro() {
         </div>
 
         <div className="mt-6 sm:mt-8">
-       <SliderMobile images={pvtld} />
+       <SliderMobile images={pvtld} label="Click2Print project screenshots" />
 
 <div className="hidden md:block">
   <ScrollStrip

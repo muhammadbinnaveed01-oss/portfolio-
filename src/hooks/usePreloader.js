@@ -4,11 +4,11 @@ import { useState, useEffect } from "react";
 // GLB models (telephone + earth) are Contact-page-only — they load
 // on demand when the user navigates to /Contact, not upfront.
 const BASE = import.meta.env.BASE_URL;
-const CRITICAL_IMAGES = [
+const BASE_IMAGES = [
   `${BASE}muhammad.webp`,
-  `${BASE}Home_frames/frame_000000.webp`,
   `${BASE}project_logo/apps.webp`,
 ];
+const DESKTOP_IMAGES = [`${BASE}Home_frames/frame_000000.webp`];
 
 function preloadImage(src) {
   return new Promise((resolve) => {
@@ -20,17 +20,22 @@ function preloadImage(src) {
 }
 
 export function usePreloader() {
-  const [progress, setProgress] = useState(0);
-  const [done, setDone] = useState(false);
+  const [progress, setProgress] = useState(() =>
+    typeof window !== "undefined" && window.__preloadDone ? 100 : 0
+  );
+  const [done, setDone] = useState(
+    () => typeof window !== "undefined" && Boolean(window.__preloadDone)
+  );
 
   useEffect(() => {
-    if (window.__preloadDone) {
-      setProgress(100);
-      setDone(true);
-      return;
-    }
+    if (window.__preloadDone) return;
 
-    const total = CRITICAL_IMAGES.length;
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    const images = isDesktop
+      ? [...BASE_IMAGES, ...DESKTOP_IMAGES]
+      : BASE_IMAGES;
+
+    const total = images.length;
     let completed = 0;
 
     const onAssetDone = () => {
@@ -38,7 +43,7 @@ export function usePreloader() {
       setProgress(Math.min(95, Math.round((completed / total) * 95)));
     };
 
-    const promises = CRITICAL_IMAGES.map((src) =>
+    const promises = images.map((src) =>
       preloadImage(src).then(onAssetDone)
     );
 

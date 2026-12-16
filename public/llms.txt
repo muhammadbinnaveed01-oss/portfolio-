@@ -1,12 +1,15 @@
 # Muhammad Bin Naveed — Portfolio
 
 ## Who is Muhammad Bin Naveed?
-Muhammad Bin Naveed is a Full Stack MERN Developer based in Lahore, Pakistan.
-He specializes in building modern, responsive, and production-ready web applications
-using React.js, Node.js, Express.js, and MongoDB.
+Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer based in Lahore, Pakistan
+with 1 year of experience. He specializes in building modern, responsive, and
+production-ready web applications using React.js, Node.js, Express.js, and MongoDB.
 
 ## Role
-Full Stack MERN Stack Web Developer
+Full Stack MERN & Frontend Developer
+
+## Experience
+1 year of experience building web applications
 
 ## Location
 Lahore, Pakistan
@@ -15,7 +18,7 @@ Lahore, Pakistan
 - Email: muhammadbinnaveed01@gmail.com
 - Phone: +92 321 5081609
 - LinkedIn: https://www.linkedin.com/in/muhammad-bin-naveed-236409252
-- GitHub: https://github.com/muhammadbin-naveed
+- GitHub: https://github.com/muhammadbinnaveed01-oss
 
 ## Technologies Used
 - Frontend: React.js, Vite, Tailwind CSS, Framer Motion
@@ -53,10 +56,10 @@ Lahore, Pakistan
 - /Contact — Contact page (form, social links, 3D scene)
 
 ## Site URL
-https://muhammadbin-naveed.vercel.app/
+https://muhammad-bin-naveed.vercel.app/
 
 ## Summary
-Muhammad Bin Naveed is a skilled MERN Stack developer with hands-on experience
-building production-level web applications. He has completed a 6-month internship,
-holds a MERN Stack certification, and has delivered real client projects across
-e-commerce, transport, and personal branding domains.
+Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer with 1 year of
+experience building production-level web applications. He has completed a 6-month
+internship, holds a MERN Stack certification, and has delivered real client projects
+across e-commerce, transport, and personal branding domains.

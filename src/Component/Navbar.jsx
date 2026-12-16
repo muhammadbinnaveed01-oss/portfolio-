@@ -25,7 +25,7 @@ function Navbar() {
   const pillPaddingY = useTransform(scrollY, [0, 80], [10, 7]);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 pointer-events-none">
+    <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 pointer-events-none">
       <motion.ul
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -42,7 +42,7 @@ function Navbar() {
         "
       >
         {/* light sweep */}
-        <span className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
+        <li aria-hidden="true" className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
           <motion.span
             layout={false}
             className="absolute inset-0 bg-linear-to-r
@@ -52,7 +52,7 @@ function Navbar() {
             animate={{ x: "100%" }}
             transition={{ duration: 3, ease: "linear", repeat: Infinity }}
           />
-        </span>
+        </li>
 
         {navItems.map((item) => (
           <motion.li
@@ -63,6 +63,7 @@ function Navbar() {
           >
             <NavLink
               to={item.path}
+              aria-label={item.name}
               className="relative flex items-center justify-center
                          px-3 sm:px-4 md:px-5 py-2 sm:py-2.5"
             >
@@ -95,7 +96,7 @@ function Navbar() {
           </motion.li>
         ))}
       </motion.ul>
-    </div>
+    </nav>
   );
 }
 

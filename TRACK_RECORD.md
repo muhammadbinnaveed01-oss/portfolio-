@@ -1,5 +1,9 @@
 # Project Track Record
 
+> Historical audit snapshot from 2026-09-20. Superseded in part by the fixes made on 2026-12-16
+> (path routing, explicit reCAPTCHA rendering, responsive hero/3D mounting, asset cleanup,
+> positioning/SEO alignment, and ESLint JSX checks). The canonical site URL is now https://muhammad-bin-naveed.vercel.app.
+
 **Project:** Muhammad Bin Naveed — Developer Portfolio  
 **Workspace root:** `D:\GitHub\portfolio-`  
 **Documentation file:** `TRACK_RECORD.md`  
@@ -1638,7 +1642,7 @@ Not found:
 
 ### 22.1 Verified deployment evidence
 
-- Canonical, Open Graph, Twitter, sitemap, and JSON-LD URLs use `https://muhammadbin-naveed.vercel.app`.
+- Canonical, Open Graph, Twitter, sitemap, and JSON-LD URLs use `https://muhammad-bin-naveed.vercel.app`.
 - `public/llms.txt` identifies the same site URL.
 - `public/404.html` contains a GitHub Pages SPA redirect.
 - `README.md` mentions Namecheap/Hostinger and a GitHub repository.

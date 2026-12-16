@@ -79,24 +79,24 @@ export default function Footer() {
             </h3>
 
             <div className="flex justify-center gap-2 sm:gap-3 text-white/70">
-              <motion.a whileHover={{ scale: 1.1 }} href="https://www.facebook.com/share/1B8xo1mvwx" target="_blank" rel="noopener noreferrer">
+              <motion.a aria-label="Facebook" whileHover={{ scale: 1.1 }} href="https://www.facebook.com/share/1B8xo1mvwx" target="_blank" rel="noopener noreferrer">
                 <FaFacebookF className="text-sm sm:text-lg" />
               </motion.a>
 
-              <motion.a whileHover={{ scale: 1.1 }} href="https://www.instagram.com/musilmuham?igsh=MTR3OXQzZmxwY2Mxdw==" target="_blank" rel="noopener noreferrer">
+              <motion.a aria-label="Instagram" whileHover={{ scale: 1.1 }} href="https://www.instagram.com/musilmuham?igsh=MTR3OXQzZmxwY2Mxdw==" target="_blank" rel="noopener noreferrer">
                 <FaInstagram className="text-sm sm:text-lg" />
               </motion.a>
 
-              <motion.a whileHover={{ scale: 1.1 }} href="https://www.linkedin.com/in/muhammad-bin-naveed-236409252" target="_blank" rel="noopener noreferrer">
+              <motion.a aria-label="LinkedIn" whileHover={{ scale: 1.1 }} href="https://www.linkedin.com/in/muhammad-bin-naveed-236409252" target="_blank" rel="noopener noreferrer">
                 <FaLinkedinIn className="text-sm sm:text-lg" />
               </motion.a>
 
-              <motion.a whileHover={{ scale: 1.1 }} href="https://wa.me/923215081609?text=Hi%20Muhammad%20Bin%20Naveed,%20I%20want%20to%20connect%20with%20you" target="_blank" rel="noopener noreferrer">
+              <motion.a aria-label="WhatsApp" whileHover={{ scale: 1.1 }} href="https://wa.me/923215081609?text=Hi%20Muhammad%20Bin%20Naveed,%20I%20want%20to%20connect%20with%20you" target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp className="text-sm sm:text-lg" />
               </motion.a>
             </div>
 
-            <p className="text-white/40 text-[8px] sm:text-xs mt-1">
+            <p className="text-white/60 text-[9px] sm:text-xs mt-1">
               Connecting beyond code — sharing ideas & creativity.
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function Footer() {
 
         {/* availability */}
         <div className="flex justify-center mt-4 sm:mt-6">
-          <p className="text-white/40 text-[9px] sm:text-xs flex items-center gap-1">
+          <p className="text-white/60 text-[9px] sm:text-xs flex items-center gap-1">
             <FaRegClock className="text-purple-400 animate-pulse text-[10px]" />
             24/7 Mon–Sat
           </p>
@@ -122,7 +122,7 @@ export default function Footer() {
         </div>
 
         {/* bottom */}
-        <div className="text-center mt-5 sm:mt-10 text-white/40 text-[9px] sm:text-xs">
+        <div className="text-center mt-5 sm:mt-10 text-white/70 text-[11px] sm:text-xs">
           © {new Date().getFullYear()} Muhammad Bin Naveed
         </div>
 

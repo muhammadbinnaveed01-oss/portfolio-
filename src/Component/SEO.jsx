@@ -10,42 +10,42 @@
 
 import { useEffect } from "react";
 
-const SITE_URL = "https://muhammadbin-naveed.vercel.app";
-const SITE_NAME = "Muhammad Bin Naveed — MERN Stack Developer";
+const SITE_URL = "https://muhammad-bin-naveed.vercel.app";
+const SITE_NAME = "Muhammad Bin Naveed — Full Stack MERN & Frontend Developer";
 const OG_IMAGE = `${SITE_URL}/og-image.webp`;
 
 const PAGE_META = {
   home: {
-    title: "Muhammad Bin Naveed — Full Stack MERN Developer | Lahore, Pakistan",
+    title: "Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Lahore, Pakistan",
     description:
-      "Muhammad Bin Naveed is a Full Stack MERN Developer from Lahore, Pakistan. He builds modern, responsive, and production-ready web applications using React.js, Node.js, Express.js, and MongoDB.",
+      "Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer from Lahore, Pakistan with 1 year of experience. He builds modern, responsive, and production-ready web applications using React.js, Node.js, Express.js, and MongoDB.",
     canonical: `${SITE_URL}/`,
     keywords:
-      "Muhammad Bin Naveed, MERN Stack Developer, Full Stack Developer, React Developer, Node.js Developer, Lahore Pakistan, Web Developer Portfolio",
+      "Muhammad Bin Naveed, Full Stack MERN & Frontend Developer, React Developer, Node.js Developer, Lahore Pakistan, Web Developer Portfolio",
   },
   about: {
-    title: "About Muhammad Bin Naveed — MERN Stack Developer | Skills & Experience",
+    title: "About Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Skills & Experience",
     description:
-      "Learn about Muhammad Bin Naveed — a Full Stack MERN Developer with expertise in React.js, Node.js, MongoDB, and Tailwind CSS. Certified developer with real-world project experience.",
+      "Learn about Muhammad Bin Naveed — a Full Stack MERN & Frontend Developer with 1 year of experience and expertise in React.js, Node.js, MongoDB, and Tailwind CSS. Certified developer with real-world project experience.",
     canonical: `${SITE_URL}/About`,
     keywords:
-      "About Muhammad Bin Naveed, MERN Developer Skills, React.js Developer, Full Stack Developer Pakistan, Web Development Experience",
+      "About Muhammad Bin Naveed, Full Stack MERN & Frontend Developer, React.js Developer, Full Stack Developer Pakistan, Web Development Experience",
   },
   project: {
-    title: "Projects by Muhammad Bin Naveed — Real-World MERN Stack Applications",
+    title: "Projects by Muhammad Bin Naveed — Real-World MERN & Frontend Applications",
     description:
-      "Explore real-world web projects built by Muhammad Bin Naveed including e-commerce platforms, business websites, and web applications using the MERN stack.",
+      "Explore real-world web projects built by Muhammad Bin Naveed including MERN applications, business websites, and frontend experiences built with React, Vite, Node.js, and PHP-backed forms.",
     canonical: `${SITE_URL}/Project`,
     keywords:
-      "Muhammad Bin Naveed Projects, MERN Stack Projects, React Projects, Full Stack Web Apps, Click2Print, IQX World, Portfolio Projects",
+      "Muhammad Bin Naveed Projects, Full Stack MERN Projects, Frontend Projects, React Projects, Full Stack Web Apps, Click2Print, IQX World, Portfolio Projects",
   },
   contact: {
-    title: "Contact Muhammad Bin Naveed — Hire a MERN Stack Developer",
+    title: "Contact Muhammad Bin Naveed — Hire a Full Stack MERN & Frontend Developer",
     description:
-      "Get in touch with Muhammad Bin Naveed for web development projects, collaborations, or freelance work. Available for MERN stack development, React.js, and full stack projects.",
+      "Get in touch with Muhammad Bin Naveed for web development projects, collaborations, or freelance work. A Full Stack MERN & Frontend Developer with 1 year of experience, available for React.js and full stack projects.",
     canonical: `${SITE_URL}/Contact`,
     keywords:
-      "Contact Muhammad Bin Naveed, Hire MERN Developer, Freelance Web Developer Lahore, React Developer for Hire",
+      "Contact Muhammad Bin Naveed, Hire Full Stack MERN & Frontend Developer, Freelance Frontend Developer Lahore, React Developer for Hire",
   },
 };
 
@@ -56,9 +56,9 @@ const PERSON_SCHEMA = {
   name: "Muhammad Bin Naveed",
   url: SITE_URL,
   image: `${SITE_URL}/muhammad.webp`,
-  jobTitle: "Full Stack MERN Developer",
+  jobTitle: "Full Stack MERN & Frontend Developer",
   description:
-    "Full Stack MERN Developer specializing in React.js, Node.js, Express.js, and MongoDB. Based in Lahore, Pakistan.",
+    "Full Stack MERN & Frontend Developer with 1 year of experience specializing in React.js, Node.js, Express.js, and MongoDB. Based in Lahore, Pakistan.",
   email: "muhammadbinnaveed01@gmail.com",
   telephone: "+923215081609",
   address: {
@@ -109,7 +109,7 @@ const WEBSITE_SCHEMA = {
   name: SITE_NAME,
   url: SITE_URL,
   description:
-    "Portfolio website of Muhammad Bin Naveed — Full Stack MERN Developer from Lahore, Pakistan.",
+    "Portfolio website of Muhammad Bin Naveed — Full Stack MERN & Frontend Developer from Lahore, Pakistan with 1 year of experience.",
   author: { "@type": "Person", name: "Muhammad Bin Naveed" },
   inLanguage: "en",
 };
@@ -118,7 +118,7 @@ const PROJECTS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Web Development Projects by Muhammad Bin Naveed",
-  description: "Real-world web applications built by Muhammad Bin Naveed using the MERN stack.",
+  description: "Real-world web applications and websites built by Muhammad Bin Naveed with React, Vite, the MERN stack, and PHP-backed integrations.",
   itemListElement: [
     {
       "@type": "ListItem",
@@ -127,7 +127,7 @@ const PROJECTS_SCHEMA = {
         "@type": "CreativeWork",
         name: "Click2Print",
         url: "https://click2print.pk/",
-        description: "E-commerce printing platform built with MERN stack.",
+        description: "Printing services website built with React, Vite, and a PHP backend.",
         author: { "@type": "Person", name: "Muhammad Bin Naveed" },
       },
     },
@@ -138,7 +138,7 @@ const PROJECTS_SCHEMA = {
         "@type": "CreativeWork",
         name: "IQX World",
         url: "https://iqx.world/",
-        description: "Web application developed using React.js and Node.js.",
+        description: "Digital agency website built with React, Vite, and PHP server-side logic.",
         author: { "@type": "Person", name: "Muhammad Bin Naveed" },
       },
     },
@@ -149,7 +149,7 @@ const PROJECTS_SCHEMA = {
         "@type": "CreativeWork",
         name: "Faizalam Faizi Portfolio",
         url: "https://faizalamfaizi.com/",
-        description: "Personal portfolio website built with React.js.",
+        description: "Personal portfolio website built with the MERN stack (MongoDB, Express.js, React, Node.js).",
         author: { "@type": "Person", name: "Muhammad Bin Naveed" },
       },
     },
@@ -160,7 +160,7 @@ const PROJECTS_SCHEMA = {
         "@type": "CreativeWork",
         name: "AI Transport Ltd",
         url: "https://www.aitransportltd.co.uk/",
-        description: "Transport company website built with MERN stack.",
+        description: "UK transport and logistics company website built with React, Vite, and a PHP backend.",
         author: { "@type": "Person", name: "Muhammad Bin Naveed" },
       },
     },
@@ -176,7 +176,7 @@ const FAQ_SCHEMA = {
       name: "Who is Muhammad Bin Naveed?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Muhammad Bin Naveed is a Full Stack MERN Developer from Lahore, Pakistan, specializing in building modern, responsive, and production-ready web applications using React.js, Node.js, Express.js, and MongoDB.",
+        text: "Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer from Lahore, Pakistan with 1 year of experience, specializing in building modern, responsive, and production-ready web applications using React.js, Node.js, Express.js, and MongoDB.",
       },
     },
     {
@@ -184,7 +184,7 @@ const FAQ_SCHEMA = {
       name: "What services does Muhammad Bin Naveed offer?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Muhammad Bin Naveed offers full stack web development (MERN), frontend development with React.js and Tailwind CSS, backend API development with Node.js and Express.js, MongoDB database design, 3D web experiences with Three.js, and SEO/GEO/AEO optimization.",
+        text: "Muhammad Bin Naveed offers full stack MERN and frontend development, React.js and Tailwind CSS interfaces, backend API development with Node.js and Express.js, MongoDB database design, 3D web experiences with Three.js, and SEO/GEO/AEO optimization.",
       },
     },
     {
@@ -200,7 +200,7 @@ const FAQ_SCHEMA = {
       name: "What real projects has Muhammad Bin Naveed built?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Muhammad Bin Naveed has built Click2Print (e-commerce printing platform), IQX World (web application), Faizalam Faizi Portfolio, and AI Transport Ltd (UK transport company website), all using the MERN stack.",
+        text: "Muhammad Bin Naveed has built Click2Print, a printing services website built with React, Vite, and a PHP backend; IQX World, a digital agency website built with React, Vite, and PHP; Faizalam Faizi Portfolio, built with the MERN stack; and AI Transport Ltd, a UK transport and logistics website built with React, Vite, and a PHP backend.",
       },
     },
     {
@@ -244,7 +244,7 @@ function setLink(rel, href) {
 function injectSchema(schemas, pageKey) {
   // Remove previous schema scripts for this page
   document.querySelectorAll(`script[data-seo-page]`).forEach((s) => s.remove());
-  schemas.forEach((schema, i) => {
+  schemas.forEach((schema) => {
     const script = document.createElement("script");
     script.type = "application/ld+json";
     script.setAttribute("data-seo-page", pageKey);

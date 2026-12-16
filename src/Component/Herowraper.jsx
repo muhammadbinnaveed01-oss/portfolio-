@@ -1,18 +1,10 @@
 import Hero from "./hero";
 import MobileHero from "./MobileHero";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 export default function HeroWrapper() {
-  return (
-    <>
-      {/* 📱 Mobile Hero (≤ 760px) */}
-      <div className="block md:hidden">
-       <MobileHero/>
-      </div>
+  // Mount only the active hero so mobile never downloads the desktop frame sequence.
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
-      {/* 💻 Desktop Hero (> 760px) */}
-      <div className="hidden md:block">
-        <Hero/>
-      </div>
-    </>
-  );
+  return isDesktop ? <Hero /> : <MobileHero />;
 }

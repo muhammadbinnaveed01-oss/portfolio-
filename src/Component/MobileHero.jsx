@@ -28,7 +28,7 @@ export default function MobileHero() {
           <img
             src="/muhammad.webp"
             className="w-full h-full object-cover object-top"
-            alt="profile"
+            alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
           />
         </motion.div>
 
@@ -39,12 +39,12 @@ export default function MobileHero() {
           transition={{ delay: 0.2 }}
           className="text-3xl font-extrabold text-white tracking-wide drop-shadow-lg"
         >
-          MERN Stack Developer
+          Full Stack MERN &amp; Frontend Developer
         </motion.h1>
 
         {/* DESCRIPTION */}
         <p className="text-white/90 text-sm max-w-sm leading-relaxed">
-          Building fast, animated and modern web experiences.
+          1 year of experience building fast, animated and modern web experiences.
         </p>
 
         {/* CTA */}

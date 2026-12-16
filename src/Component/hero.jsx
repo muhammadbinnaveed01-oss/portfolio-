@@ -47,42 +47,46 @@ export default function Hero() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const isMobile =
-    typeof window !== "undefined" && window.innerWidth < 768;
-
   // Background parallax
   const frameY = useTransform(
     scrollYProgress,
     [0, 1],
-    isMobile ? [0, 40] : [0, 120]
+    [0, 120]
   );
   const frameScale = useTransform(
     scrollYProgress,
     [0, 1],
-    isMobile ? [1, 1.02] : [1, 1.08]
+    [1, 1.08]
   );
 
   // Profile parallax
   const profileY = useTransform(
     scrollYProgress,
     [0, 1],
-    isMobile ? [0, -20] : [0, -70]
+    [0, -70]
   );
   const profileScale = useTransform(
     scrollYProgress,
     [0, 1],
-    isMobile ? [1, 1.05] : [1, 1.12]
+    [1, 1.12]
   );
   const profileRotate = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    isMobile ? [0, 0] : [0, 1]
+    [0, 1]
   );
 
   // Content fades out only in the last 20% of the hero scroll
   const contentOpacity = useTransform(scrollYProgress, [0,0.2, 1], [1,0, 0]);
-  const contentblur = useTransform(scrollYProgress, [0,0.2, 1],["0px","3px","10px"])
-  const contentY = useTransform(scrollYProgress, [0,1], [0, isMobile ? -30 : -60]);
+  const contentBlur = useTransform(scrollYProgress, [0, 0.2, 1], [0, 3, 10]);
+  const contentFilter = useTransform(contentBlur, (value) => `blur(${value}px)`);
+  const contentY = useTransform(scrollYProgress, [0,1], [0, -60]);
+  const contentVisibility = useTransform(scrollYProgress, (value) =>
+    value >= 0.2 ? "hidden" : "visible"
+  );
+  const contentPointerEvents = useTransform(scrollYProgress, (value) =>
+    value >= 0.2 ? "none" : "auto"
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     const c = Math.max(0, Math.min(1, p));
@@ -106,16 +110,24 @@ export default function Hero() {
         <motion.img
           ref={frameRef}
           src={frameSrc(0)}
+          alt=""
+          aria-hidden="true"
           style={{ y: frameY, scale: frameScale }}
-          className="relative -z-10 inset-0 w-full h-full"
+          className="relative -z-10 inset-0 w-full h-full object-cover"
         />
         {/* Dark overlay */}
         <div className="relative z-0 inset-0 bg-black" />
 
         {/* CONTENT — centered, fades out near end of hero */}
         <motion.div
-        initial={{opacity:0 }}
-          style={{ opacity: contentOpacity, y: contentY,  filter: `blur(${contentblur}px)` }}
+          initial={{opacity:0 }}
+          style={{
+            opacity: contentOpacity,
+            y: contentY,
+            filter: contentFilter,
+            visibility: contentVisibility,
+            pointerEvents: contentPointerEvents,
+          }}
           exit={{opacity:0 ,filter: `blur(50px)`}}
           className="fixed inset-0 z-1 flex items-center justify-center px-6 pt-4 sm:px-10 md:px-16"
         >
@@ -140,8 +152,9 @@ export default function Hero() {
               </AnimatePresence>
 
               <p className="text-white/60 text-sm sm:text-base max-w-md mx-auto md:mx-0">
-                I'm Muhammad — a MERN Stack developer focused on building fast,
-                animated, and human-centered web apps.
+                I'm Muhammad — a Full Stack MERN &amp; Frontend Developer with 1
+                year of experience, focused on building fast, animated, and
+                human-centered web apps.
               </p>
 
               <Link
@@ -161,7 +174,7 @@ export default function Hero() {
                 <div className="w-32 h-40 sm:w-48 sm:h-56 md:w-64 md:h-80 rounded-full overflow-hidden border border-purple-400/40 shadow-lg shadow-purple-900/30">
                   <img
                     src={`${BASE}muhammad.webp`}
-                    alt="Muhammad Bin Naveed — MERN Stack Developer"
+                    alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
                     fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
