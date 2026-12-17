@@ -196,3 +196,9 @@ p {
   [data-loading="true"] { animation: portfolio-load 1.3s ease-in-out infinite alternate; }
 }
 @keyframes portfolio-load { to { transform: translateX(233%); } }
+
+/* Keep animation controls available to keyboard and screen reader users. */
+:is(.orbitSwitch, .pauseTags, .galleryToggle, .botScene > button):not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
