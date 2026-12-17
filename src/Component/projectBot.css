@@ -1,11 +1,10 @@
 .projectBanner {
   background:
-    radial-gradient(ellipse at 72% 53%, #6635b6, transparent 44%),
-    linear-gradient(130deg, #170d32, #371570 62%, #100a24);
+    radial-gradient(ellipse at 72% 50%, #301952, transparent 50%), #100b1a;
 }
 .botScene {
   position: relative;
-  width: min(100%, 580px);
+  width: 100%;
   aspect-ratio: 1.36;
   container-type: inline-size;
   isolation: isolate;
@@ -13,7 +12,7 @@
 .botScene > img,
 .orbit {
   position: absolute;
-  left: 21%;
+  left: 22%;
   width: 56%;
   height: auto;
   aspect-ratio: 1;
@@ -25,7 +24,7 @@
   box-shadow: 0 0 60px #66dfff33;
 }
 .orbit {
-  left: 14%;
+  left: 15%;
   width: 70%;
   top: 4%;
   border: 1px solid #ffffff35;
@@ -194,6 +193,71 @@
     animation: none;
   }
   .botScene button {
+    display: none;
+  }
+}
+
+.portraitStudy {
+  width: min(100%, 470px);
+  margin-inline: auto;
+}
+.portraitEffects,
+.portraitDrag {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portraitDrag {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.portraitLine {
+  position: absolute;
+  top: 5%;
+  height: 90%;
+  width: 2px;
+  background: #e2d4ff;
+}
+.portraitLine:after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #dec9ff;
+  color: #241336;
+  border-radius: 50%;
+  padding: 4px 9px;
+}
+.portraitControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #c8bdd8;
+  font-size: 14px;
+}
+.portraitControls input {
+  width: 38%;
+  accent-color: #ba91ff;
+  cursor: ew-resize;
+}
+.portraitControls button {
+  cursor: pointer;
+  min-height: 44px;
+}
+.portraitControls button[aria-pressed="true"] {
+  color: white;
+  font-weight: 600;
+}
+.portraitStudy:has(.portraitDrag:focus-visible) .botScene {
+  outline: 2px solid #be9bff;
+}
+@media (scripting: none) {
+  .portraitControls,
+  .portraitDrag {
     display: none;
   }
 }
