@@ -156,11 +156,11 @@ function BotShell({ side }) {
   }
   return (
     <>
-      <rect x="11" y="29" width="80" height="23" rx="10" fill="#373153" />
-      <rect x="17" y="16" width="68" height="46" rx="20" />
-      <path d="M23 40q2 15 18 15h21q14 0 17-15" fill="none" stroke="#796dbe" strokeWidth="2" />
-      <path d="M42 48h18" stroke="currentColor" strokeLinecap="round" />
-      <rect x="15" y="33" width="8" height="15" rx="4" fill="currentColor" />
+      <rect x="11" y="29" width="80" height="22" rx="10" />
+      <rect x="17" y="14" width="68" height="48" rx="20" />
+      <rect x="23" y="22" width="56" height="35" rx="14" fill="#0a2031" stroke="#344562" />
+      <path fill="currentColor" stroke="none"
+        d="M32 40a5 6 0 0 1 10 0q-5-2-10 0M60 40a5 6 0 0 1 10 0q-5-2-10 0M46 45h10a5 5 0 0 1-10 0" />
     </>
   );
 }
@@ -201,22 +201,30 @@ function OrbitBots() {
               <stop offset="1" stopColor="#7165ae" />
             </linearGradient>
           </defs>
-          <ellipse cx="53" cy={side === "center" ? 137 : 104} rx="35" ry="5" fill="currentColor" opacity=".23" />
-          <g fill={"url(#shell-" + side + ")"} stroke="#19172f" strokeWidth="3">
-            {side === "center" ? <DragonParts /> : (
+          <ellipse cx="53" cy={side === "center" ? 137 : side === "left" ? 112 : 104} rx="35" ry="5" fill="currentColor" opacity=".23" />
+          <g className={side === "left" ? "botFloat" : undefined} fill={"url(#shell-" + side + ")"} stroke="#19172f" strokeWidth="3">
+            {side === "center" && <DragonParts />}
+            {side === "right" && (
               <>
                 <rect x="32" y="87" width="17" height="16" rx="7" />
                 <rect x="57" y="87" width="17" height="16" rx="7" />
               </>
             )}
-            {side === "left" && (
+            {side !== "center" && (
               <>
-                <rect x="29" y="55" width="48" height="39" rx="17" />
-                <rect x="39" y="67" width="28" height="18" rx="6" fill="#25213e" />
-                <path d="M46 74h14m-12 5h10" stroke="currentColor" strokeLinecap="round" />
+                <path d="M31 62C18 54 9 78 10 90C11 100 21 98 24 87Z" />
+                <g className="botFin">
+                  <path d="M71 62C84 54 93 78 92 90C91 100 81 98 78 87Z" />
+                </g>
               </>
             )}
-            <rect x="17" y="61" width="14" height="26" rx="7" transform="rotate(16 24 74)" />
+            {side === "left" && (
+              <>
+                <path d="M51 52C9 52 28 103 51 103S93 52 51 52Z" />
+                <path d="M29 81Q51 90 73 81" fill="none" stroke="#8992bb" strokeWidth="1.6" />
+                <path d="M34 75Q34 68 39 66" stroke="white" strokeLinecap="round" />
+              </>
+            )}
             <g className="botLook">
               <path d="M54 22V9" stroke="currentColor" />
               <circle cx="54" cy="8" r="5" fill="currentColor" />
@@ -226,15 +234,6 @@ function OrbitBots() {
                 <path d="M35 -12 Q54 -28 73 -12" />
               </g>
               <BotShell side={side} />
-            </g>
-            <g className="botPoint">
-              <path d="M73 69l14-9" stroke="#7772ab" strokeWidth="11" strokeLinecap="round" />
-              <circle cx="87" cy="60" r="7" fill="#322952" />
-              <g className="botHand">
-                <rect x="81" y="40" width="14" height="21" rx="7" />
-                <path d="M83 44l-5-9q-1-5 5-2l2 2V21q1-7 7-3v13q12-2 6 11l-4 4Z" />
-                <circle cx="89" cy="12" r="3" stroke="none" fill="currentColor" />
-              </g>
             </g>
           </g>
         </svg>
