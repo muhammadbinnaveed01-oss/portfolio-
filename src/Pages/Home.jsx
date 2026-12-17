@@ -1,3 +1,4 @@
+import Studio from '../Component/Studio'
 import React from 'react'
 import Who_am_i from '../Component/Who_am_i'
 import Powerfull_line from '../Component/Powerfull_line'
@@ -20,6 +21,7 @@ const Home = () => {
         <What_you_do/>
         <Who_am_i/>
         <ParallaxGallery/>
+        <Studio/>
         <Projects_hom_intro/>
         <Contact_cta/>
         <FAQ/>

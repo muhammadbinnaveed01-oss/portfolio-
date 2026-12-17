@@ -1,4 +1,4 @@
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, readdirSync } from "node:fs";
 import { PAGE_META } from "../src/content/metadata.js";
 import { work } from "../src/content/work.js";
 const base = PAGE_META.home.canonical;
@@ -15,6 +15,11 @@ const images = {
   contact: [profile],
   home: [
     ...previews,
+    ...readdirSync("public/studio").map((file) => [
+      "/studio/" + file,
+      file.replace(".webp", "").replaceAll("-", " "),
+    ]),
+    ["/previews/click2print.pk.webp", "Click2Print design comparison"],
     profile,
     ["/og-image.webp", "Developer portfolio"],
     ["/project_logo/mobilehero.webp", "Mobile introduction"],
@@ -23,7 +28,10 @@ const images = {
     ["/project_logo/apps.webp", "Developer workspace"],
     ["/project_logo/fallback.jpg", "About page video poster"],
   ],
-  project: work.map(({preview,name}) => [preview, name + " homepage preview"]),
+  project: work.map(({ preview, name }) => [
+    preview,
+    name + " homepage preview",
+  ]),
 };
 writeFileSync(
   "public/image-sitemap.xml",
