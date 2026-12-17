@@ -1,20 +1,61 @@
-import React, { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
+import { ChevronsLeftRight } from "lucide-react";
+import "./studio.css";
 
-/* ---------------- IMAGES ---------------- */
-const images = [
-  { id: 1, src: "/parallex_home/Capture.webp", alt: "The Curved Monitor" },
-  { id: 2, src: "/parallex_home/mainframe.webp", alt: "The MERN Sculptures" },
-  { id: 3, src: "/parallex_home/Gemini_Generated_Image_gt8vr0gt8vr0gt8v.webp", alt: "The Keyboard/Tablet" },
-  { id: 4, src: "/parallex_home/mern_balance_desk_large.webp", alt: "Logic drives innovation." },
-  { id: 5, src: "/parallex_home/mernimg1.webp", alt: "Architecting complex systems." },
-  { id: 6, src: "/parallex_home/img6.webp", alt: "Built for scale." },
-];
+function Comparison() {
+  const [split, setSplit] = useState(50);
+  return (
+    <figure className="workCompare">
+      <figcaption className="flex justify-between items-center mb-4">
+        <strong>Click2Print</strong>
+        <span className="text-sm text-purple-300">Design comparison</span>
+      </figcaption>
+      <div className="frame" style={{ "--split": split + "%" }}>
+        <div className="draft">
+          <b>Click2Print</b>
+          <hr />
+          <strong>Welcome to our website</strong>Printing · Signage · Packaging
+          · Branding
+          <br />
+          About us · Services · Gallery · Contact
+        </div>
+        <img
+          src="/previews/click2print.pk.webp"
+          alt="Click2Print homepage with printing services and quote request"
+          loading="lazy"
+        />
+        <span className="divider">
+          <ChevronsLeftRight />
+        </span>
+        <input
+          aria-label="Move comparison divider"
+          type="range"
+          value={split}
+          aria-valuetext={100 - split + "% after"}
+          onChange={(e) => setSplit(+e.target.value)}
+        />
+      </div>
+
+      <div className="flex gap-4 items-center mt-4 text-sm font-medium">
+        <button onClick={() => setSplit(100)}>Before</button>
+        <input
+          className="flex-1 min-w-0"
+          type="range"
+          value={100 - split}
+          aria-label="Compare the sample draft and live design"
+          aria-valuetext={100 - split + "% after"}
+          onChange={(e) => setSplit(100 - Number(e.target.value))}
+        />
+        <button onClick={() => setSplit(0)}>After</button>
+      </div>
+      <p className="text-sm text-zinc-400">
+        Drag to compare a sample draft with the published homepage.
+      </p>
+    </figure>
+  );
+}
 
 /* ---------------- SKILLS ---------------- */
 const skillCategories = [
@@ -47,49 +88,14 @@ const whatIDo = [
   "Experiment with modern motion UI patterns",
 ];
 
-/* ---------------- ANIMATION VARIANTS ---------------- */
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 25, scale: 0.95 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
 export default function ParallaxGallery() {
-  /* ---------- REFS ---------- */
-  const sectionRef = useRef(null);
-
-  /* ---------- PARALLAX SCROLL ---------- */
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, -40]);
-
-  /* ---------- AUTO ZOOM PULSE — removed (was 60 concurrent loops) ---------- */
-
   return (
-    <section ref={sectionRef} className="bg-black text-white overflow-hidden">
+    <section id="work-skills" className="bg-black text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-16 py-20">
-
         {/* MAIN GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-
           {/* LEFT SIDE */}
           <div className="space-y-10">
-
             {/* ABOUT */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -97,7 +103,9 @@ export default function ParallaxGallery() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-2xl sm:text-3xl font-bold text-purple-300">My Work & Skills</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-purple-300">
+                My Work & Skills
+              </h2>
 
               <p className="text-white/60 mt-3 leading-relaxed">
                 I'm a Full Stack MERN &amp; Frontend Developer with 1 year of
@@ -106,46 +114,10 @@ export default function ParallaxGallery() {
               </p>
             </motion.div>
 
-            {/* IMAGE GRID */}
-            <motion.div
-              style={{ y }}
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="grid grid-cols-3 gap-2 sm:gap-3"
-            >
-              {images.map((img, i) => (
-                <motion.div
-                  key={img.id}
-                  custom={i}
-                  variants={item}
-                  initial={{ scale: 0.9 }}
-                  whileHover={{
-                    scale: 1.12,
-                    rotate: i % 2 === 0 ? 1 : -1,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 180,
-                    damping: 14,
-                  }}
-                  className="overflow-hidden rounded-md shadow-lg shadow-black/30"
-                >
-                  <motion.img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="w-full aspect-square object-cover"
-                    whileHover={{ scale: 1.15 }}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-
+            <Comparison />
+          </div>{" "}
           {/* RIGHT SIDE */}
           <div className="space-y-8">
-
             {/* WHAT I DO */}
             <div>
               <h3 className="text-2xl sm:text-3xl font-semibold mb-4">
@@ -185,7 +157,7 @@ export default function ParallaxGallery() {
                     {/* category label */}
                     <div className="flex items-center gap-2 mb-2.5">
                       <span className={`w-1.5 h-1.5 rounded-full ${cat.dot}`} />
-                      <span className="text-xs font-semibold tracking-widest uppercase text-white/40">
+                      <span className="text-xs font-semibold tracking-widest uppercase text-white/65">
                         {cat.label}
                       </span>
                     </div>
@@ -198,7 +170,10 @@ export default function ParallaxGallery() {
                           initial={{ opacity: 0, scale: 0.88 }}
                           whileInView={{ opacity: 1, scale: 1 }}
                           viewport={{ once: true }}
-                          transition={{ duration: 0.3, delay: ci * 0.1 + si * 0.04 }}
+                          transition={{
+                            duration: 0.3,
+                            delay: ci * 0.1 + si * 0.04,
+                          }}
                           whileHover={{ scale: 1.06 }}
                           className={`
                             px-3 py-1 rounded-full text-xs font-medium
@@ -216,7 +191,6 @@ export default function ParallaxGallery() {
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </div>

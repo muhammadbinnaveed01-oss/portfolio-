@@ -3,7 +3,7 @@ import { PAGE_META } from "../src/content/metadata.js";
 import { work } from "../src/content/work.js";
 const base = PAGE_META.home.canonical;
 const profile = ["/muhammad.webp", "Muhammad Bin Naveed"];
-const previews = ["projects_hom_intro", "ParallaxGallery"].flatMap((file) =>
+const previews = ["projects_hom_intro"].flatMap((file) =>
   Array.from(
     readFileSync("src/Component/" + file + ".jsx", "utf8").matchAll(
       /src: "([^"]+)", alt: "([^"]+)"/g,

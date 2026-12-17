@@ -1,7 +1,8 @@
 import { useState } from "react";
 import {
   ArrowRight,
-  ChevronsLeftRight,
+  ChevronLeft,
+  ChevronRight,
   Monitor,
   Search,
   Palette,
@@ -125,76 +126,12 @@ const steps = [
     "I verify the live URLs, redirects and metadata, then walk you through updates and support.",
   ],
 ];
-function Comparison() {
-  const [amount, set] = useState(48);
-  return (
-    <section className="studioWrap comparison">
-      <div>
-        <small>01 / Redesign study</small>
-        <h2>
-          Same business.
-          <br />
-          <em>Clearer choices.</em>
-        </h2>
-        <p>
-          See how a print shop can guide customers from a list of services to a
-          custom quote. Compare a sample draft with the Click2Print homepage.
-        </p>
-        <div className="flex flex-wrap items-center gap-3 mt-6">
-          <button onClick={() => set(0)}>Before</button>
-          <ArrowRight />
-          <button onClick={() => set(100)}>After</button>
-        </div>
-      </div>
-      <div>
-        <div className="flex justify-between font-serif italic text-2xl mb-3">
-          <span>Before ↘</span>
-          <em>↙ After</em>
-        </div>
-        <div className="frame" style={{ "--split": 100 - amount + "%" }}>
-          <div className="draft">
-            <b>Click2Print</b>
-            <hr />
-            <strong>Welcome to our website</strong>Printing · Signage ·
-            Packaging · Branding
-            <br />
-            About us · Services · Gallery · Contact
-          </div>
-          <img
-            src="/previews/click2print.pk.webp"
-            alt="Click2Print homepage with printing services and quote request"
-            loading="lazy"
-          />
-          <span className="divider">
-            <ChevronsLeftRight />
-          </span>
-          <input
-            aria-label="Reveal redesigned homepage"
-            type="range"
-            value={amount}
-            onChange={(e) => set(+e.target.value)}
-          />
-        </div>
-        <label className="flex justify-between mt-5 text-sm" htmlFor="compare">
-          Compare the designs <output>{amount}% after</output>
-        </label>
-        <input
-          className="w-full mt-4"
-          id="compare"
-          type="range"
-          value={amount}
-          onChange={(e) => set(+e.target.value)}
-        />
-      </div>
-    </section>
-  );
-}
 function Technologies() {
   const [open, toggle] = useState(false);
   return (
     <section className="techBand">
       <div className="studioWrap">
-        <small>02 / Technology</small>
+        <small>01 / Technology</small>
         <h2>
           Choosing the right <em>technology</em>
         </h2>
@@ -244,7 +181,7 @@ function Process() {
   const [paused, pause] = useState(false);
   return (
     <section className="process">
-      <small>04 / How I work</small>
+      <small>03 / How I work</small>
       <div className="machine">
         <div
           className={"ticker " + (paused ? "paused" : "")}
@@ -293,16 +230,35 @@ function Process() {
           </div>
         </div>
       </div>
-      <div className="stageControls">
-        {steps.map(([title], i) => (
-          <button
-            key={title}
-            aria-pressed={active === i}
-            onClick={() => select(i)}
-          >
-            {title}
-          </button>
-        ))}
+      <div className="stageControls" role="group" aria-label="Project stages">
+        <button
+          aria-label="Previous stage"
+          onClick={() => select((active + steps.length - 1) % steps.length)}
+        >
+          <ChevronLeft />
+        </button>
+        <div className="stageIndex">
+          <strong aria-live="polite">
+            0{active + 1} — {steps[active][0]}
+          </strong>
+          <div className="stageDashes">
+            {steps.map(([title], i) => (
+              <button
+                className="stageDash"
+                key={title}
+                aria-label={title}
+                aria-pressed={i === active}
+                onClick={() => select(i)}
+              />
+            ))}
+          </div>
+        </div>
+        <button
+          aria-label="Next stage"
+          onClick={() => select((active + 1) % steps.length)}
+        >
+          <ChevronRight />
+        </button>
         <button
           className="pauseTags"
           aria-label={paused ? "Play technology tags" : "Pause technology tags"}
@@ -319,10 +275,9 @@ function Process() {
 export default function Studio() {
   return (
     <div className="studio" id="studio">
-      <Comparison />
       <Technologies />
       <section className="studioWrap">
-        <small>03 / Explore by topic</small>
+        <small>02 / Explore by topic</small>
         <h2>What are you working on?</h2>
         <div className="studioGrid">
           {topics.map(([Icon, title, file, desc, name, host]) => (
@@ -340,7 +295,9 @@ export default function Studio() {
               <Icon />
               <h3>{title}</h3>
               <p>{desc}</p>
-              <span>View {name} <ArrowRight size={15} /></span>
+              <span>
+                View {name} <ArrowRight size={15} />
+              </span>
             </a>
           ))}
         </div>
