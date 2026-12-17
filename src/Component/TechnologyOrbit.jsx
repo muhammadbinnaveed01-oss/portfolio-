@@ -127,6 +127,12 @@ const tools = [
   ],
 ];
 
+const botMessages = [
+  ["We can do it!", "Let’s build!"],
+  ["Professionalism", "Perfection"],
+  ["Hire me", "Boost productivity"],
+];
+
 function OrbitBots() {
   return (
     <div className="orbitBots" aria-hidden="true">
@@ -150,6 +156,11 @@ function OrbitBots() {
             <g className="botLook">
               <path d="M54 22V9" stroke="currentColor" />
               <circle cx="54" cy="8" r="5" fill="currentColor" />
+              <g className="botSignal" fill="none" stroke="currentColor" strokeLinecap="round">
+                <path d="M47 0 Q54 -6 61 0" />
+                <path d="M41 -6 Q54 -17 67 -6" />
+                <path d="M35 -12 Q54 -28 73 -12" />
+              </g>
               <rect x="11" y="29" width="80" height="23" rx="10" fill="#373153" />
               <rect x="17" y="16" width="68" height="46" rx="20" />
               <path d="M23 40q2 15 18 15h21q14 0 17-15" fill="none" stroke="#796dbe" strokeWidth="2" />
@@ -167,6 +178,12 @@ function OrbitBots() {
             </g>
           </g>
         </svg>
+      ))}
+      {botMessages.map(([first, second]) => (
+        <div className="botSpeech" key={first}>
+          <span>{first}</span>
+          <span>{second}</span>
+        </div>
       ))}
     </div>
   );
