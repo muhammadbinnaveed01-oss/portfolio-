@@ -35,15 +35,15 @@ export function usePreloader() {
   useEffect(() => {
     if (window.__preloadDone) return;
 
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-    const images = isDesktop
-      ? [...BASE_IMAGES, ...DESKTOP_IMAGES]
-      : BASE_IMAGES;
-
+    const home = window.location.pathname === "/";
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
+    const images = home && desktop ? [...BASE_IMAGES, ...DESKTOP_IMAGES] : [BASE_IMAGES[0]];
+    let active = true;
     const total = images.length;
     let completed = 0;
 
     const onAssetDone = () => {
+      if (!active) return;
       completed += 1;
       setProgress(Math.min(95, Math.round((completed / total) * 95)));
     };
@@ -52,11 +52,17 @@ export function usePreloader() {
       preloadImage(src).then(onAssetDone)
     );
 
-    Promise.all(promises).then(() => {
+    const finish = () => {
+      if (!active) return;
+      active = false;
       setProgress(100);
       window.__preloadDone = true;
       setDone(true);
-    });
+    };
+    // A stalled image must not block access to the page.
+    const timer = window.setTimeout(finish, 3500);
+    Promise.all(promises).then(() => { window.clearTimeout(timer); finish(); });
+    return () => { active = false; window.clearTimeout(timer); };
   }, []);
 
   return { progress, done };

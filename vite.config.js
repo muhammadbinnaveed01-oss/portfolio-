@@ -41,6 +41,8 @@ export default defineConfig({
 
   build: {
     target: "es2020",
+    // Prerendered route markup must be styled before any JS runs.
+    cssCodeSplit: false,
     cssMinify: true,
     chunkSizeWarningLimit: 1000,
     // Report both gzip and brotli sizes so you can verify host compression

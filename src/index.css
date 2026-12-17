@@ -191,3 +191,8 @@ p {
     scroll-behavior: auto !important;
   }
 }
+/* First paint of the prerendered loader, before Motion hydrates. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-loading="true"] { animation: portfolio-load 1.3s ease-in-out infinite alternate; }
+}
+@keyframes portfolio-load { to { transform: translateX(233%); } }

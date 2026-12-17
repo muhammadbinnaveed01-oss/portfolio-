@@ -38,6 +38,11 @@ try {
     const markup = renderToString(tree);
     const dom = new JSDOM(template, { url: meta.canonical });
     const doc = dom.window.document;
+    const styles = [...doc.querySelectorAll('head link[rel="stylesheet"]')]
+      .map(link => readFileSync("dist" + new URL(link.href).pathname, "utf8")).join("\n");
+    for (const selector of [".studioWrap", ".botScene", ".projectBanner"]) {
+      assert(styles.includes(selector), "Missing initial CSS for " + selector);
+    }
     applySEO(doc, key);
     doc.querySelector("#root").innerHTML = markup;
     for (const a of doc.querySelectorAll("a[href]")) {

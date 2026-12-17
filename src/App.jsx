@@ -1,6 +1,6 @@
 import FAQ from './Component/FAQ'
 import SEO from './Component/SEO'
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import ScrollToTop from './Component/ScrollToTop'
@@ -17,8 +17,16 @@ const About   = lazy(() => import('./Pages/About'))
 const Contact = lazy(() => import('./Pages/Contact'))
 const Project = lazy(() => import('./Pages/Project'))
 
+// This effect runs only once the initial route has hydrated inside Suspense.
+function RouteReady({ onReady }) {
+  useEffect(() => { onReady(true); }, [onReady]);
+  return null;
+}
+
 function App() {
-  const { progress, done } = usePreloader();
+  const { progress, done: assetsReady } = usePreloader();
+  const [routeReady, setRouteReady] = useState(false);
+  const done = assetsReady && routeReady;
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -46,7 +54,7 @@ function App() {
   return (
     <>
       {/* Global preloader — blocks UI until all critical assets are ready */}
-      <GlobalPreloader progress={progress} visible={!done} />
+      <GlobalPreloader progress={routeReady ? progress : Math.min(95, progress)} visible={!done} />
 
       {/* Main site — rendered behind preloader, opacity-0 so WebGL initializes correctly */}
       <div
@@ -76,7 +84,6 @@ function App() {
         </header>
         <ScrollUI />
         <main id="main-content" tabIndex={-1}>
-          {/* No fallback needed — assets already loaded by preloader */}
           <Suspense fallback={
             <div className="min-h-screen flex items-center justify-center text-white">
               Loading experience...
@@ -94,6 +101,7 @@ function App() {
                 <a className="underline" href="/Project">View projects</a>
               </section>} />
             </Routes>
+            <RouteReady onReady={setRouteReady} />
           </Suspense>
         </main>
         <Footer />
