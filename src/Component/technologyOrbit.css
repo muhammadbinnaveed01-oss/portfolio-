@@ -77,6 +77,7 @@
   position: relative;
   grid-area: 1/2/3/3;
   container-type: inline-size;
+  margin-bottom: min(12%, 78px);
   isolation: isolate;
   justify-self: center;
   background: radial-gradient(circle, #9b5cff42, transparent 65%);
@@ -203,13 +204,50 @@
   background: #201936;
   color: #eadfff;
 }
+
+.orbitBots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orbitBots svg {
+  position: absolute;
+  overflow: visible;
+  width: 13%;
+  height: auto;
+  color: #63faff;
+  filter: drop-shadow(0 0 7px #987aff54);
+}
+.orbitBots .left { left: 6%; bottom: 1%; rotate: 10deg; }
+.orbitBots .center { left: 44%; bottom: -11%; width: 12%; color: #d1acff; --delay: -2s; }
+.orbitBots .right { right: 15%; bottom: -4%; transform: scaleX(-1); rotate: -10deg; --delay: -3.5s; }
+.botPoint, .botHand, .botLook {
+  transform-origin: 73px 69px;
+  animation: orbitPoint 5s ease-in-out var(--delay, 0s) infinite;
+}
+.botHand { transform-origin: 87px 60px; animation-name: orbitGesture; }
+.botLook { transform-origin: 51px 59px; animation-name: orbitLook; }
+@keyframes orbitPoint {
+  0%, 100% { transform: rotate(58deg); }
+  28%, 57% { transform: rotate(-6deg); }
+  75% { transform: rotate(20deg); }
+}
+@keyframes orbitGesture {
+  0%, 100% { transform: rotate(38deg); }
+  28%, 52% { transform: rotate(-8deg); }
+  40%, 68% { transform: rotate(14deg); }
+}
+@keyframes orbitLook {
+  0%, 100% { transform: rotate(-5deg); }
+  40%, 65% { transform: translateY(-3px) rotate(8deg); }
+}
 @keyframes revolve {
   to {
     transform: rotate(360deg);
   }
 }
 .system:is(.stopped, :has(.planet button:hover), :has(button:focus-visible))
-  :is(.path, .planet) {
+  :is(.path, .planet, .botPoint, .botHand, .botLook) {
   animation-play-state: paused;
 }
 @media (max-width: 820px) {
@@ -234,6 +272,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .system .path,
+  .system .orbitBots g,
   .system .planet {
     animation: none;
   }
