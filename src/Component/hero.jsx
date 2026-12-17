@@ -79,7 +79,33 @@ function loadAllFrames(onReady) {
     for (let i = EAGER_FRAMES; i < FRAME_COUNT; i++) loadFrame(i, onReady);
   });
 }
+// Ring position inside the video (0 to 1)
+const RING_X = 0.74;
+const RING_Y = 0.5;
+const RING_SIZE = 0.36; // photo size compared to video height
 
+function ringLayout(w, h) {
+  // Same "cover" sizing that the canvas uses (16:9 frames)
+  const scale = Math.max(w / 1920, h / 1080);
+  const videoW = 1920 * scale;
+  const videoH = 1080 * scale;
+
+  let focal = FOCAL_X;
+  // Below laptop width: move the ring to the center
+  if (w < 1024 && videoW - w > 1) {
+    focal = (videoW * RING_X - w / 2) / (videoW - w);
+    focal = Math.min(1, Math.max(0, focal));
+  }
+
+  return {
+    focal,
+    ring: {
+      cx: (w - videoW) * focal + videoW * RING_X,
+      cy: (h - videoH) * 0.5 + videoH * RING_Y,
+      d: videoH * RING_SIZE,
+    },
+  };
+} 
 function Stage({ stage, index, progress, reduced }) {
   const [input, output] = stageOpacityKeyframes(index);
   // Function transform: Framer can't hardware-accelerate it, so opacity tracks the section scroll.
