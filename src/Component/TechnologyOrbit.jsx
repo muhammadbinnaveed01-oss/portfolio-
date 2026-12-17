@@ -165,6 +165,30 @@ function BotShell({ side }) {
   );
 }
 
+function DragonParts() {
+  return (
+    <>
+      <g className="dragonTail" strokeLinejoin="round">
+        <path d="M44 79C66 115 27 128 1 104" fill="none" stroke="#4c288b" strokeWidth="13" />
+        <path d="M44 79C66 115 27 128 1 104" fill="none" stroke="#d0acff" strokeWidth="9" strokeDasharray="8 3" />
+        <path d="M8 105L-10 88L-8 111L0 106L9 114Z" fill="#73f6ff" stroke="#855deb" />
+      </g>
+      {[false, true].map((mirror) => (
+        <g key={String(mirror)} transform={mirror ? "translate(102 0) scale(-1 1)" : undefined}>
+          <g className="dragonWing" strokeLinejoin="round">
+            <path d="M24 50L-12 23L-50 44Q-27 48-38 73Q-16 65-13 87Q2 70 23 74Z"
+              fill="#6931c4" stroke="#ceaaff" strokeWidth="3" />
+            <path d="M23 54L-12 23L-37 72M-12 23L-13 86M-12 23L-50 44"
+              stroke="#94efff" fill="none" />
+            <path d="M-12 23L-9 12L-25 30Z" fill="#efffff" stroke="none" />
+            <circle cx="-12" cy="24" r="5" fill="#82ffff" />
+          </g>
+        </g>
+      ))}
+    </>
+  );
+}
+
 function OrbitBots() {
   return (
     <div className="orbitBots" aria-hidden="true">
@@ -177,10 +201,14 @@ function OrbitBots() {
               <stop offset="1" stopColor="#7165ae" />
             </linearGradient>
           </defs>
-          <ellipse cx="53" cy="104" rx="35" ry="5" fill="currentColor" opacity=".23" />
+          <ellipse cx="53" cy={side === "center" ? 137 : 104} rx="35" ry="5" fill="currentColor" opacity=".23" />
           <g fill={"url(#shell-" + side + ")"} stroke="#19172f" strokeWidth="3">
-            <rect x="32" y="87" width="17" height="16" rx="7" />
-            <rect x="57" y="87" width="17" height="16" rx="7" />
+            {side === "center" ? <DragonParts /> : (
+              <>
+                <rect x="32" y="87" width="17" height="16" rx="7" />
+                <rect x="57" y="87" width="17" height="16" rx="7" />
+              </>
+            )}
             {side === "left" && (
               <>
                 <rect x="29" y="55" width="48" height="39" rx="17" />
