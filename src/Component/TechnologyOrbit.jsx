@@ -133,6 +133,38 @@ const botMessages = [
   ["Hire me", "Boost productivity"],
 ];
 
+function BotShell({ side }) {
+  if (side === "center") {
+    return (
+      <>
+        <circle cx="51" cy="53" r="38" />
+        <circle cx="51" cy="53" r="30" fill="#26134e" stroke="#8062bb" />
+        <circle cx="51" cy="53" r="26" stroke="currentColor" strokeWidth="2" fill="none" />
+        <text x="51" y="64" textAnchor="middle" fontSize="31" fontWeight="900" fill="white" stroke="none">AI</text>
+      </>
+    );
+  }
+  if (side === "right") {
+    return (
+      <g strokeLinejoin="round">
+        <path d="M31 17H71L91 51 71 85H31L11 51Z" />
+        <path d="M36 26H66L81 51 66 76H36L21 51Z" fill="#111c3c" stroke="currentColor" />
+        <path d="M54 32 36 55H49L45 70 66 46H53Z" fill="currentColor" stroke="none" />
+        <path d="M26 35 17 51 26 66M76 35 85 51 76 66" fill="none" stroke="#7886c7" />
+      </g>
+    );
+  }
+  return (
+    <>
+      <rect x="11" y="29" width="80" height="23" rx="10" fill="#373153" />
+      <rect x="17" y="16" width="68" height="46" rx="20" />
+      <path d="M23 40q2 15 18 15h21q14 0 17-15" fill="none" stroke="#796dbe" strokeWidth="2" />
+      <path d="M42 48h18" stroke="currentColor" strokeLinecap="round" />
+      <rect x="15" y="33" width="8" height="15" rx="4" fill="currentColor" />
+    </>
+  );
+}
+
 function OrbitBots() {
   return (
     <div className="orbitBots" aria-hidden="true">
@@ -149,9 +181,13 @@ function OrbitBots() {
           <g fill={"url(#shell-" + side + ")"} stroke="#19172f" strokeWidth="3">
             <rect x="32" y="87" width="17" height="16" rx="7" />
             <rect x="57" y="87" width="17" height="16" rx="7" />
-            <rect x="29" y="55" width="48" height="39" rx="17" />
-            <rect x="39" y="67" width="28" height="18" rx="6" fill="#25213e" />
-            <path d="M46 74h14m-12 5h10" stroke="currentColor" strokeLinecap="round" />
+            {side === "left" && (
+              <>
+                <rect x="29" y="55" width="48" height="39" rx="17" />
+                <rect x="39" y="67" width="28" height="18" rx="6" fill="#25213e" />
+                <path d="M46 74h14m-12 5h10" stroke="currentColor" strokeLinecap="round" />
+              </>
+            )}
             <rect x="17" y="61" width="14" height="26" rx="7" transform="rotate(16 24 74)" />
             <g className="botLook">
               <path d="M54 22V9" stroke="currentColor" />
@@ -161,11 +197,7 @@ function OrbitBots() {
                 <path d="M41 -6 Q54 -17 67 -6" />
                 <path d="M35 -12 Q54 -28 73 -12" />
               </g>
-              <rect x="11" y="29" width="80" height="23" rx="10" fill="#373153" />
-              <rect x="17" y="16" width="68" height="46" rx="20" />
-              <path d="M23 40q2 15 18 15h21q14 0 17-15" fill="none" stroke="#796dbe" strokeWidth="2" />
-              <path d="M42 48h18" stroke="currentColor" strokeLinecap="round" />
-              <rect x="15" y="33" width="8" height="15" rx="4" fill="currentColor" />
+              <BotShell side={side} />
             </g>
             <g className="botPoint">
               <path d="M73 69l14-9" stroke="#7772ab" strokeWidth="11" strokeLinecap="round" />
