@@ -1,3 +1,4 @@
+import OrbitSnake from "./OrbitSnake";
 import { useState } from "react";
 import { ArrowUpRight, Pause, Play, Layers } from "lucide-react";
 import {
@@ -354,6 +355,7 @@ export default function TechnologyOrbit() {
               })}
             </div>
           ))}
+          <OrbitSnake paused={paused} />
           <OrbitBots />
           <button
             className="orbitSwitch"
