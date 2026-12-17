@@ -20,7 +20,7 @@ const images = {
     ["/project_logo/mobilehero.webp", "Mobile introduction"],
   ],
   about: [
-    ["/project_logo/apps.webp", "Developer workspace"],
+    profile,
     ["/project_logo/fallback.jpg", "About page video poster"],
   ],
   project: [

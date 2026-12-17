@@ -43,6 +43,14 @@ try {
     for (const selector of [".studioWrap", ".botScene", ".projectBanner"]) {
       assert(styles.includes(selector), "Missing initial CSS for " + selector);
     }
+    if (key === "home") {
+      const poster = doc.createElement("link");
+      poster.rel = "preload";
+      poster.setAttribute("as", "image");
+      poster.media = "(min-width: 768px)";
+      poster.href = "/hero_frames/frame_000.webp";
+      doc.head.append(poster);
+    }
     applySEO(doc, key);
     doc.querySelector("#root").innerHTML = markup;
     for (const a of doc.querySelectorAll("a[href]")) {

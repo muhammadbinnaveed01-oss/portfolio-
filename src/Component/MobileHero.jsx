@@ -21,7 +21,7 @@ export default function MobileHero() {
 
         {/* PROFILE */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="w-32 h-32 rounded-full overflow-hidden border border-purple-400/40"
@@ -34,14 +34,14 @@ export default function MobileHero() {
         </motion.div>
 
         {/* TITLE */}
-        <motion.h1
-          initial={{ opacity: 0 }}
+        <motion.h2
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
           className="text-3xl font-extrabold text-white tracking-wide drop-shadow-lg"
         >
           Full-Stack Developer &amp; AI SEO Specialist
-        </motion.h1>
+        </motion.h2>
 
         {/* DESCRIPTION */}
         <p className="text-white/90 text-sm max-w-sm leading-relaxed">

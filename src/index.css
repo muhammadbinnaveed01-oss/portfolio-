@@ -191,11 +191,12 @@ p {
     scroll-behavior: auto !important;
   }
 }
-/* First paint of the prerendered loader, before Motion hydrates. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-loading="true"] { animation: portfolio-load 1.3s ease-in-out infinite alternate; }
+img[src="/muhammad.webp"] {
+  background: radial-gradient(circle at 50% 36%, #53c4df, #325092 62%, #231242);
 }
-@keyframes portfolio-load { to { transform: translateX(233%); } }
+@media (min-width: 768px) {
+  .heroCanvas { background: url("/hero_frames/frame_000.webp") 70% center / cover; }
+}
 
 /* Keep animation controls available to keyboard and screen reader users. */
 :is(.orbitSwitch, .pauseTags, .galleryToggle, .botScene > button):not(:focus-visible) {

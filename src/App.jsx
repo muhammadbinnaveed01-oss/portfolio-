@@ -1,6 +1,6 @@
 import FAQ from './Component/FAQ'
 import SEO from './Component/SEO'
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import ScrollToTop from './Component/ScrollToTop'
@@ -8,26 +8,13 @@ import Navbar from './Component/Navbar'
 import Lenis from "lenis";
 import Footer from './Component/Footer';
 import ScrollUI from './Component/ScrollUI';
-import GlobalPreloader from './Component/GlobalPreloader';
-import { usePreloader } from './hooks/usePreloader';
-
 // Lazy-load pages — three.js chunk only downloads when Contact is visited
 const Home    = lazy(() => import('./Pages/Home'))
 const About   = lazy(() => import('./Pages/About'))
 const Contact = lazy(() => import('./Pages/Contact'))
 const Project = lazy(() => import('./Pages/Project'))
 
-// This effect runs only once the initial route has hydrated inside Suspense.
-function RouteReady({ onReady }) {
-  useEffect(() => { onReady(true); }, [onReady]);
-  return null;
-}
-
 function App() {
-  const { progress, done: assetsReady } = usePreloader();
-  const [routeReady, setRouteReady] = useState(false);
-  const done = assetsReady && routeReady;
-
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.1,
@@ -53,18 +40,7 @@ function App() {
 
   return (
     <>
-      {/* Global preloader — blocks UI until all critical assets are ready */}
-      <GlobalPreloader progress={routeReady ? progress : Math.min(95, progress)} visible={!done} />
-
-      {/* Main site — rendered behind preloader, opacity-0 so WebGL initializes correctly */}
-      <div
-        className="relative bg-[#0a0a0f] min-h-screen"
-        style={{
-          opacity: done ? 1 : 0,
-          pointerEvents: done ? "auto" : "none",
-          transition: done ? "opacity 0.4s ease" : "none",
-        }}
-      >
+      <div className="relative bg-[#0a0a0f] min-h-screen">
         <ScrollToTop />
         <header>
           <a
@@ -101,7 +77,6 @@ function App() {
                 <a className="underline" href="/Project">View projects</a>
               </section>} />
             </Routes>
-            <RouteReady onReady={setRouteReady} />
           </Suspense>
         </main>
         <Footer />

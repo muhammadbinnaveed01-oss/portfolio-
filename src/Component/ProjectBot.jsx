@@ -9,7 +9,7 @@ import {
 import { Pause, Play } from "lucide-react";
 import "./projectBot.css";
 
-export default function ProjectBot() {
+export default function ProjectBot({ preview = false }) {
   const [paused, setPaused] = useState(false);
   return (
     <div className={"botScene " + (paused ? "still" : "")}>
@@ -19,7 +19,8 @@ export default function ProjectBot() {
         alt="Muhammad Bin Naveed"
         width="300"
         height="300"
-        fetchPriority="high"
+        loading={preview ? "lazy" : "eager"}
+        fetchPriority={preview ? "low" : "high"}
       />
       {[FaReact, FaHtml5, FaNodeJs, FaCss3Alt, FaJsSquare].map((Icon, i) => (
         <span key={i} className={"techCube cube" + i} aria-hidden="true">

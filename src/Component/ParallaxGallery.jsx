@@ -13,7 +13,7 @@ function HeroPreview({ animated = false }) {
         <p>I build websites that help people compare services, verify documents and request quotes.</p>
         <b>View Projects</b>
       </div>
-      {animated ? <ProjectBot /> : (
+      {animated ? <ProjectBot preview /> : (
         <div className="botScene">
           <img src="/muhammad.webp" alt="" width="300" height="300" loading="lazy" />
         </div>

@@ -20,7 +20,7 @@ import {
 const BASE = import.meta.env.BASE_URL;
 const FRAME_COUNT = heroFrames.count;
 const FOCAL_X = 0.7; // object-position: 70% center — keeps the ring in view
-const EAGER_FRAMES = 6;
+const LOOKAHEAD = 5;
 
 const frameSrc = (i) =>
   `${BASE}${heroFrames.dir}/frame_${String(i).padStart(heroFrames.pad, "0")}.webp`;
@@ -52,33 +52,31 @@ const HERO_STAGES = [
 // ── Frame cache shared across mounts ──
 const images = new Array(FRAME_COUNT).fill(null);
 const loaded = new Array(FRAME_COUNT).fill(false);
-let loadingStarted = false;
 
-function loadFrame(i, onReady) {
-  if (images[i]) return;
+
+// Request only the current pose and nearby frames in the scroll direction.
+const pending = new Map();
+function loadFrame(i) {
+  if (loaded[i]) return Promise.resolve();
+  if (pending.has(i)) return pending.get(i);
   const img = new Image();
   img.decoding = "async";
   img.src = frameSrc(i);
-  images[i] = img;
-  img
-    .decode()
-    .catch(() => {})
-    .finally(() => {
-      if (img.naturalWidth) {
-        loaded[i] = true;
-        onReady?.(i);
-      }
-    });
+  const request = img.decode().then(() => {
+    images[i] = img;
+    loaded[i] = true;
+  }).catch(() => {
+    // Keep the poster visible and allow a retry when the frame is revisited.
+  }).finally(() => pending.delete(i));
+  pending.set(i, request);
+  return request;
 }
 
-function loadAllFrames(onReady) {
-  if (loadingStarted) return;
-  loadingStarted = true;
-  for (let i = 0; i < Math.min(EAGER_FRAMES, FRAME_COUNT); i++) loadFrame(i, onReady);
-  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
-  idle(() => {
-    for (let i = EAGER_FRAMES; i < FRAME_COUNT; i++) loadFrame(i, onReady);
-  });
+function warmFrames(index, direction) {
+  for (let step = 1; step <= LOOKAHEAD; step++) {
+    const next = index + direction * step;
+    if (next >= 0 && next < FRAME_COUNT) loadFrame(next);
+  }
 }
 // Ring position inside the video (0 to 1)
 const RING_X = 0.74;
@@ -147,7 +145,7 @@ function Stage({ stage, index, progress, reduced }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ active }) {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const currentFrame = useRef(0);
@@ -176,6 +174,7 @@ export default function Hero() {
 
   // Size canvas to its box (DPR-aware, capped at 2x)
   useEffect(() => {
+    if (!active) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const resize = () => {
@@ -192,25 +191,28 @@ export default function Hero() {
     resize();
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
+  }, [draw, active]);
+
+  const showFrame = useCallback((index) => {
+    currentFrame.current = index;
+    draw(index);
+    if (!loaded[index]) loadFrame(index).then(() => {
+      if (currentFrame.current === index) draw(index);
+    });
   }, [draw]);
 
   useEffect(() => {
-    if (reduced) currentFrame.current = FRAME_COUNT - 1;
-    loadAllFrames((i) => {
-      // Redraw when the frame we want (or a closer one) arrives
-      if (Math.abs(i - currentFrame.current) <= 1 || i === currentFrame.current) {
-        draw(currentFrame.current);
-      }
-    });
-    draw(currentFrame.current);
-  }, [draw, reduced]);
+    if (!active) return;
+    showFrame(reduced ? FRAME_COUNT - 1 : frameIndexForProgress(scrollYProgress.get(), FRAME_COUNT));
+  }, [active, reduced, scrollYProgress, showFrame]);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (reduced) return;
+    if (!active || reduced) return;
     const idx = frameIndexForProgress(p, FRAME_COUNT);
     if (idx === currentFrame.current) return;
-    currentFrame.current = idx;
-    requestAnimationFrame(() => draw(currentFrame.current));
+    const direction = Math.sign(idx - currentFrame.current);
+    showFrame(idx);
+    warmFrames(idx, direction);
   });
 
   const photoOpacity = useTransform(scrollYProgress, (p) => interpolate(p, [0.72, 0.85], [0, 1]));
@@ -223,13 +225,10 @@ export default function Hero() {
       className={`relative w-full bg-black ${reduced ? "h-screen" : "h-[250vh]"}`}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <h1 className="sr-only">
-          Muhammad Bin Naveed — Full Stack MERN Developer &amp; AI SEO Specialist
-        </h1>
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full"
+          className="heroCanvas absolute inset-0 h-full w-full"
         />
 
         {/* Left dark fade keeps text readable over the bright beam */}
@@ -277,6 +276,7 @@ export default function Hero() {
           >
             <img
               src={`${BASE}muhammad.webp`}
+              width="700" height="700"
               alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
               className="h-full w-full object-cover object-top"
             />

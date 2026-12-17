@@ -3,8 +3,14 @@ import MobileHero from "./MobileHero";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 
 export default function HeroWrapper() {
-  // Mount only the active hero so mobile never downloads the desktop frame sequence.
+  // CSS shows the correct prerendered layout before hydration.
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
-  return isDesktop ? <Hero /> : <MobileHero />;
+  return (
+    <>
+      <h1 className="sr-only">Muhammad Bin Naveed — Full Stack MERN Developer &amp; AI SEO Specialist</h1>
+      <div className="md:hidden"><MobileHero /></div>
+      <div className="hidden md:block"><Hero active={isDesktop} /></div>
+    </>
+  );
 }
