@@ -1,16 +1,20 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
-import { ChevronsLeftRight } from "lucide-react";
+import { ArrowDownLeft, ArrowDownRight, ChevronsLeftRight } from "lucide-react";
 import "./studio.css";
 
 function Comparison() {
   const [split, setSplit] = useState(50);
   return (
     <figure className="workCompare">
-      <figcaption className="flex justify-between items-center mb-4">
-        <strong>Click2Print</strong>
-        <span className="text-sm text-purple-300">Design comparison</span>
+      <figcaption className="flex justify-between items-center mb-3">
+        <button type="button" onClick={() => setSplit(100)} aria-label="Before — sample draft">
+          Before <ArrowDownRight size={20} aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => setSplit(0)} aria-label="After — published homepage">
+          <ArrowDownLeft size={20} aria-hidden="true" /> After
+        </button>
       </figcaption>
       <div className="frame" style={{ "--split": split + "%" }}>
         <div className="draft">
@@ -38,21 +42,14 @@ function Comparison() {
         />
       </div>
 
-      <div className="flex gap-4 items-center mt-4 text-sm font-medium">
-        <button onClick={() => setSplit(100)}>Before</button>
-        <input
-          className="flex-1 min-w-0"
-          type="range"
-          value={100 - split}
-          aria-label="Compare the sample draft and live design"
-          aria-valuetext={100 - split + "% after"}
-          onChange={(e) => setSplit(100 - Number(e.target.value))}
-        />
-        <button onClick={() => setSplit(0)}>After</button>
-      </div>
-      <p className="text-sm text-zinc-400">
-        Drag to compare a sample draft with the published homepage.
-      </p>
+      <input
+        className="block w-full mt-5"
+        type="range"
+        value={100 - split}
+        aria-label="Compare the Click2Print sample draft and live design"
+        aria-valuetext={100 - split + "% after"}
+        onChange={(e) => setSplit(100 - Number(e.target.value))}
+      />
     </figure>
   );
 }

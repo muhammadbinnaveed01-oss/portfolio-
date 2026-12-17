@@ -493,8 +493,15 @@
   cursor: pointer;
 }
 .workCompare button {
-  color: #dfceff;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: italic 27px/1.2 Georgia, serif;
+  color: #faf7ff;
   min-height: 44px;
+}
+.workCompare button:last-child {
+  color: #ffd16d;
 }
 .workCompare button:hover {
   text-decoration: underline;
