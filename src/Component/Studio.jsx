@@ -1,93 +1,8 @@
 import { useState } from "react";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Monitor,
-  Search,
-  Palette,
-  ShoppingBag,
-  Workflow,
-  Megaphone,
-  CodeXml,
-  Atom,
-  Database,
-  Pause,
-  Play,
-  Check,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Check } from "lucide-react";
 import "./studio.css";
+import TechnologyOrbit from "./TechnologyOrbit";
 
-const topics = [
-  [
-    Monitor,
-    "Website development",
-    "website-development",
-    "Mobile layouts and clear paths to a quote.",
-    "Click2Print",
-    "click2print.pk",
-  ],
-  [
-    Search,
-    "Search visibility",
-    "seo-services",
-    "Searchable pages for local and global audiences.",
-    "Tralionex",
-    "tralionex.pk",
-  ],
-  [
-    Palette,
-    "Brand identity",
-    "branding",
-    "Consistent typography, imagery and colour.",
-    "IQX Solutions",
-    "iqx.world",
-  ],
-  [
-    ShoppingBag,
-    "E-commerce",
-    "ecommerce-development",
-    "Product discovery, shopping carts and checkout.",
-    "EcoPure",
-    "ecopure.com.pk",
-  ],
-  [
-    Workflow,
-    "Business systems",
-    "business-automation",
-    "Connect leads, tasks, time logs and invoices.",
-    "H9CRM",
-    "h9crm.com",
-  ],
-  [
-    Megaphone,
-    "Social media",
-    "social-media-marketing",
-    "Campaign pages that connect posts to event signups.",
-    "Tralionex Events",
-    "event.tralionex.pk",
-  ],
-];
-const stacks = [
-  [
-    CodeXml,
-    "PHP & WordPress",
-    "Business sites, blogs and custom forms.",
-    "Choose this when editors need to publish pages regularly. Plan for plugin updates and backups.",
-  ],
-  [
-    Atom,
-    "React & MERN",
-    "Interactive interfaces with MongoDB and Node.js.",
-    "Choose this for interactive apps with flexible records, such as a catalog with different attributes per product.",
-  ],
-  [
-    Database,
-    "React & SQL",
-    "Portals, dashboards and reporting tools.",
-    "Choose a relational database when customers, orders and payments must stay linked across reports.",
-  ],
-];
 const steps = [
   [
     "Discover",
@@ -126,36 +41,6 @@ const steps = [
     "I verify the live URLs, redirects and metadata, then walk you through updates and support.",
   ],
 ];
-function Technologies() {
-  return (
-    <section className="studioWrap techBand">
-      <div>
-        <small>01 / Technology</small>
-        <h2>
-          What fits your <em>project?</em>
-        </h2>
-        <p>
-          Compare tools for publishing content, building interactive features
-          and managing data.
-        </p>
-      </div>
-      <div>
-        {stacks.map(([Icon, title, desc, detail], i) => (
-          <details key={title} open={i === 0}>
-            <summary>
-              <Icon aria-hidden="true" />
-              <span>{title}</span>
-              <ChevronRight aria-hidden="true" />
-            </summary>
-            <p>
-              {desc} {detail}
-            </p>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
-}
 const tags = [
   "React",
   "Node.js",
@@ -179,7 +64,7 @@ function Process() {
   const [paused, pause] = useState(false);
   return (
     <section className="process">
-      <small>03 / How I work</small>
+      <small>02 / How I work</small>
       <div className="machine">
         <div
           className={"ticker " + (paused ? "paused" : "")}
@@ -273,37 +158,7 @@ function Process() {
 export default function Studio() {
   return (
     <div className="studio" id="studio">
-      <Technologies />
-      <section className="studioWrap">
-        <small>02 / Explore by topic</small>
-        <h2>
-          Explore my work <em>by topic</em>
-        </h2>
-        <div className="studioGrid">
-          {topics.map(([Icon, title, file, desc, name, host]) => (
-            <a
-              key={title}
-              href={"https://" + host + "/"}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                loading="lazy"
-                alt=""
-                src={"/studio/service-hero-" + file + "-v1.webp"}
-              />
-              <h3>
-                <Icon aria-hidden="true" />
-                {title}
-              </h3>
-              <p>{desc}</p>
-              <span>
-                View {name} <ArrowRight size={15} />
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
+      <TechnologyOrbit />
       <Process />
     </div>
   );
