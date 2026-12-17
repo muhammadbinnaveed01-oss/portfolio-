@@ -265,7 +265,7 @@ export default function ProjectGallery() {
         ))}
         <Link
           to="/Project"
-          className="mt-10 inline-flex rounded-full bg-purple-700 px-6 py-3 font-medium hover:bg-purple-600"
+          className="mx-auto mt-10 flex w-fit rounded-full bg-purple-700 px-6 py-3 font-medium hover:bg-purple-600"
         >
           View all {work.length} projects →
         </Link>
