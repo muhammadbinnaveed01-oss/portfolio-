@@ -1,16 +1,12 @@
-import { writeFileSync, readFileSync, readdirSync } from "node:fs";
+import { writeFileSync, readdirSync } from "node:fs";
 import { PAGE_META } from "../src/content/metadata.js";
 import { work } from "../src/content/work.js";
 const base = PAGE_META.home.canonical;
 const profile = ["/muhammad.webp", "Muhammad Bin Naveed"];
-const previews = ["projects_hom_intro"].flatMap((file) =>
-  Array.from(
-    readFileSync("src/Component/" + file + ".jsx", "utf8").matchAll(
-      /src: "([^"]+)", alt: "([^"]+)"/g,
-    ),
-    (m) => [m[1], m[2]],
-  ),
-);
+const previews = work.map(({ preview, name }) => [
+  preview,
+  name + " homepage preview",
+]);
 const images = {
   contact: [profile],
   home: [

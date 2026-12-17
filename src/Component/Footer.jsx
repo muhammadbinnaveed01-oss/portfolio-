@@ -1,3 +1,4 @@
+import { address } from "../content/address";
 import { Link } from "react-router-dom";
 import {
   FaFacebookF,
@@ -61,10 +62,8 @@ export default function Footer() {
               📞 92321 5081609
             </p>
 
-            <p className="text-white/50 text-[8px] px-1 sm:text-sm mt-1 leading-tight">
-              E-858 D-2 Bilal Street,<br />
-              Abusar Chowk, Ali Park<br />
-              Badia Road, Lahore Cantt
+            <p className="text-white/75 text-xs px-1 sm:text-sm mt-1 leading-tight">
+              {address}
             </p>
           </div>
 

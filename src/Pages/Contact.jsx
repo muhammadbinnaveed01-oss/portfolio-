@@ -1,3 +1,4 @@
+import { address } from "../content/address";
 import { useState, useRef, lazy, Suspense, useEffect } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { FaLinkedinIn, FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
@@ -290,8 +291,7 @@ const handleSubmit = async (e) => {
           <div className="flex items-start gap-3">
             <MapPin className="text-purple-400 w-6 h-6 sm:w-6 sm:h-6 mt-1" />
             <span className="leading-relaxed text-sm sm:text-base">
-              E-858 D-2 Bilal Street, Abusar Chowk, Ali Park,
-              Badia Road, Lahore, Pakistan
+              {address}
             </span>
           </div>
 

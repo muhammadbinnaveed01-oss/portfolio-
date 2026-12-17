@@ -1,0 +1,88 @@
+.projectGallery {
+  background: #090710;
+  color: white;
+}
+.galleryGroup {
+  margin-top: 42px;
+}
+.galleryGroup button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1d152f;
+  color: #dccaff;
+  border: 1px solid #41305d;
+  cursor: pointer;
+}
+.galleryGroup button:hover {
+  background: #6232a9;
+}
+.galleryRail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #574274 transparent;
+  padding-bottom: 10px;
+}
+.galleryRail li {
+  flex: 0 0 83%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.galleryRail a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #332845;
+  border-radius: 16px;
+  background: #14111f;
+  height: 100%;
+}
+.galleryRail a:hover {
+  border-color: #ad80ff;
+}
+.galleryRail a:focus-visible {
+  outline: 3px solid #c7aaff;
+  outline-offset: -4px;
+}
+.galleryRail img {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  object-position: top;
+  height: auto;
+}
+.galleryRail span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.galleryRail svg {
+  color: #c5a5ff;
+  flex: none;
+}
+@media (min-width: 580px) {
+  .galleryRail li {
+    flex-basis: calc(50% - 8px);
+  }
+}
+@media (min-width: 840px) {
+  .galleryRail li {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+@media (min-width: 1120px) {
+  .galleryRail li {
+    flex-basis: calc(25% - 12px);
+  }
+}

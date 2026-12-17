@@ -1,3 +1,4 @@
+import { street, locality } from "./address.js";
 import { work } from "./work.js";
 import { faqSchema } from "./faq.js";
 
@@ -64,8 +65,8 @@ const PERSON_SCHEMA = {
   telephone: "+923215081609",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "E-858 D-2 Bilal Street, Abusar Chowk, Ali Park, Badia Road",
-    addressLocality: "Lahore",
+    streetAddress: street,
+    addressLocality: locality,
     addressCountry: "PK",
   },
   sameAs: [

@@ -127,33 +127,31 @@ const steps = [
   ],
 ];
 function Technologies() {
-  const [open, toggle] = useState(false);
   return (
-    <section className="techBand">
-      <div className="studioWrap">
+    <section className="studioWrap techBand">
+      <div>
         <small>01 / Technology</small>
         <h2>
-          Choosing the right <em>technology</em>
+          What fits your <em>project?</em>
         </h2>
         <p>
-          Start with what visitors need to do and who will maintain the site.
+          Compare tools for publishing content, building interactive features
+          and managing data.
         </p>
-        <div className="studioGrid">
-          {stacks.map(([Icon, title, desc, detail]) => (
-            <article key={title} className="flex gap-4">
-              <Icon />
-              <div>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-                {open && <p>{detail}</p>}
-              </div>
-            </article>
-          ))}
-        </div>
-        <button aria-expanded={open} onClick={() => toggle(!open)}>
-          {open ? "Hide comparison" : "Compare technologies"}{" "}
-          <ArrowRight size={18} />
-        </button>
+      </div>
+      <div>
+        {stacks.map(([Icon, title, desc, detail], i) => (
+          <details key={title} open={i === 0}>
+            <summary>
+              <Icon aria-hidden="true" />
+              <span>{title}</span>
+              <ChevronRight aria-hidden="true" />
+            </summary>
+            <p>
+              {desc} {detail}
+            </p>
+          </details>
+        ))}
       </div>
     </section>
   );
@@ -278,7 +276,9 @@ export default function Studio() {
       <Technologies />
       <section className="studioWrap">
         <small>02 / Explore by topic</small>
-        <h2>What are you working on?</h2>
+        <h2>
+          Explore my work <em>by topic</em>
+        </h2>
         <div className="studioGrid">
           {topics.map(([Icon, title, file, desc, name, host]) => (
             <a
@@ -292,8 +292,10 @@ export default function Studio() {
                 alt=""
                 src={"/studio/service-hero-" + file + "-v1.webp"}
               />
-              <Icon />
-              <h3>{title}</h3>
+              <h3>
+                <Icon aria-hidden="true" />
+                {title}
+              </h3>
               <p>{desc}</p>
               <span>
                 View {name} <ArrowRight size={15} />
