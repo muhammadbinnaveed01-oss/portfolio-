@@ -25,7 +25,7 @@ export const PAGE_META = {
     title:
       "About Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Skills & Experience",
     description:
-      "Learn about Muhammad Bin Naveed — a Full Stack MERN & Frontend Developer with 1 year of experience and expertise in React.js, Node.js, MongoDB, and Tailwind CSS. Certified developer with real-world project experience.",
+      "Meet Muhammad Bin Naveed, a full-stack developer in Lahore. Explore his MERN and PERN work at IQX, Click2Print internship and computer science studies.",
     canonical: `${SITE_URL}/About`,
     keywords:
       "About Muhammad Bin Naveed, Full Stack MERN & Frontend Developer, React.js Developer, Full Stack Developer Pakistan, Web Development Experience",

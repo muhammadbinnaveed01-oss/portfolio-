@@ -27,7 +27,7 @@ import {
 import { motion } from "framer-motion";
 
 import { MdSecurity } from "react-icons/md";
-const animation = "Full Stack MERN & Frontend Developer • 1 Year Experience"
+const animation = "MERN & PERN Developer"
 const text= animation.split(" ")
 
 
@@ -114,10 +114,7 @@ const Skilldata = [
         <span className="text-purple-300 font-semibold">
           Muhammad Bin Naveed
         </span>
-        , a Full Stack MERN &amp; Frontend Developer with 1 year of experience,
-        focused on building modern, responsive, and production-ready web
-        applications with clean UI, scalable architecture, and strong backend
-        systems.
+        , a full-stack developer in Lahore, Pakistan. I work part-time at IQX Intelligence Quotient while studying computer science. I build React interfaces and the APIs behind them, from product catalogues to event registration forms.
       </p>
 
       {/* Optional Highlight Badge */}
@@ -215,9 +212,7 @@ const Skilldata = [
                   deployment.
                 </p>
                 <p className="text-white/80 mt-4 leading-relaxed text-sm sm:text-base">
-                  In 2026, I completed certifications in MERN Stack, Full Stack
-                  Development, and Frontend Development while actively building
-                  live production projects.
+                  I trained at EVS Professional Training Institute in Lahore from October 2024 to January 2026. At Click2Print, I worked on client websites. At IQX, I also work with PostgreSQL and automate repetitive tasks with Google Apps Script.
                 </p>
               </section>
 
@@ -255,43 +250,27 @@ variants={item}
             <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
               <h2 className="inline-flex items-center gap-3 text-2xl sm:text-3xl font-semibold text-purple-300">
                 <FaBriefcase />
-                Internship Experience
+                Work Experience
               </h2>
 
               <div className="mt-6 space-y-3">
-                <h3 className="text-lg sm:text-xl font-semibold">
+                <h3 className="text-lg sm:text-xl font-semibold">Full-Stack Web Developer</h3>
+                <p className="text-white/80">IQX Intelligence Quotient &middot; Part-time</p>
+                <p className="text-white/70">October 2026 to present &middot; Hybrid in Lahore</p>
+                <ul className="list-disc pl-5 space-y-2 text-white/85">
+                  <li>I build responsive React components with Tailwind CSS and Framer Motion.</li>
+                  <li>I design REST APIs with Node.js and Express and model data in MongoDB and PostgreSQL.</li>
+                  <li>I manage changes in GitHub and deploy sites through Vercel, Hostinger and Namecheap.</li>
+                </ul>
+                <h3 className="border-t border-white/10 pt-6 text-lg sm:text-xl font-semibold">
                   MERN Stack Web Developer Intern
                 </h3>
 
                 <p className="text-white/75">Click2Print.pk</p>
 
-                <p className="text-white/60">Duration: 6-Month Internship</p>
-
-                <p className="text-white/60">Completion Date: 6 May 2026</p>
-
-                <ul className="text-white/85 mt-4 list-disc list-inside space-y-2 text-sm sm:text-base leading-relaxed">
-                  <li>Worked on real production-level MERN stack applications.</li>
-                  <li>
-                    Developed responsive UI components using React and Tailwind
-                    CSS.
-                  </li>
-                  <li>
-                    Integrated backend APIs and handled authentication systems.
-                  </li>
-                  <li>
-                    Participated in live deployment workflows and hosting
-                    environments.
-                  </li>
-                  <li>
-                    Collaborated on real client-based projects and feature
-                    development.
-                  </li>
-                </ul>
-
-                <p className="text-white/75 mt-4 text-sm sm:text-base leading-relaxed">
-                  This internship provided hands-on industry experience and
-                  strengthened practical development skills, teamwork, and
-                  production deployment understanding.
+                <p className="text-white/60">On-site in Lahore &middot; Started October 2025</p>
+                <p className="text-white/85 leading-relaxed">
+                  I built responsive pages with React and Tailwind CSS, connected them to backend APIs, and worked on authentication and deployment.
                 </p>
               </div>
             </section>
@@ -339,23 +318,22 @@ variants={item}
                   </h3>
 
                   <p className="text-white/70 mt-2">
-                    Rise Group of Colleges, Lahore
+                    Government College University, Faisalabad
                   </p>
 
                   <p className="text-white/60 mt-1">
-                    Status: Ongoing, Currently 4th Semester
+                    October 2024 to 2028 (expected)
                   </p>
 
                   <ul className="text-white/85 mt-3 space-y-1 list-disc list-inside text-sm sm:text-base">
                     <li>Semester 1 CGPA: 3.40 / 4.00</li>
                     <li>Semester 2 CGPA: 3.37 / 4.00</li>
                     <li>Semester 3 CGPA: 3.0 / 4.00</li>
+                    <li>Semester 4 result: 3.38 / 4.00</li>
                   </ul>
 
                   <p className="text-white/75 mt-3 text-sm sm:text-base leading-relaxed">
-                    Focused on software development, programming fundamentals,
-                    and modern web technologies while building real-world
-                    projects alongside academic studies.
+                    I also studied web and multimedia management at Rise Group of Colleges in Lahore.
                   </p>
                 </div>
 
@@ -366,7 +344,7 @@ variants={item}
                   </h3>
 
                   <p className="text-white/70 mt-2">
-                    EVS Training Institute, Lahore
+                    EVS Professional Training Institute, Lahore
                   </p>
 
                   <p className="text-white/60 mt-1">
@@ -390,7 +368,7 @@ variants={item}
                     Fazaia Inter College, PAF Base Minhas
                   </p>
 
-                  <p className="text-white/60 mt-1">Duration: 2022 to 2024</p>
+                  <p className="text-white/60 mt-1">January 2022 to October 2024 &middot; Grade A+</p>
                 </div>
 
                 <div>
@@ -399,10 +377,16 @@ variants={item}
                   </h3>
 
                   <p className="text-white/70 mt-2">
-                    Fazaia Inter College, PAF Base Minhas
+                    Fazaia Degree College
                   </p>
 
-                  <p className="text-white/60 mt-1">Duration: 2019 to 2022</p>
+                  <p className="text-white/60 mt-1">January 2019 to October 2021 &middot; Grade A+</p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-lg sm:text-xl">FamilyCon 2026</h3>
+                  <p className="text-white/75 mt-1">Certificate of Participation &middot; November 2026</p>
+                  <p className="text-white/75 mt-2">I joined healthcare professionals for the FamilyCon 2026 launch ceremony and annual group photo.</p>
                 </div>
               </div>
             </section>
