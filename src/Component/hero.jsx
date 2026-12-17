@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   motion,
@@ -131,6 +131,9 @@ export default function Hero() {
     offset: ["start start", "end end"],
   });
 
+  const focalRef = useRef(FOCAL_X);
+  const [ring, setRing] = useState(null);
+
   const draw = useCallback((target) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -139,7 +142,7 @@ export default function Hero() {
     const img = images[i];
     const ctx = canvas.getContext("2d");
     const { sx, sy, sw, sh } = coverRect(
-      img.naturalWidth, img.naturalHeight, canvas.width, canvas.height, FOCAL_X, 0.5
+      img.naturalWidth, img.naturalHeight, canvas.width, canvas.height, focalRef.current, 0.5
     );
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
   }, []);
@@ -150,8 +153,13 @@ export default function Hero() {
     if (!canvas) return;
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const { focal, ring: r } = ringLayout(w, h);
+      focalRef.current = focal;
+      setRing(r);
       draw(currentFrame.current);
     };
     resize();
@@ -207,9 +215,10 @@ export default function Hero() {
           className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent"
         />
 
-        <div className="relative z-10 flex h-full items-center px-10 md:px-16">
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-2 items-center gap-10 pt-16">
-            <div className="grid">
+        {/* Text: left column on laptop+, bottom-centred on tablet (ring sits centre) */}
+        <div className="relative z-10 flex h-full items-end justify-center px-8 pb-16 lg:items-center lg:justify-start lg:px-16 lg:pb-0">
+          <div className="mx-auto w-full max-w-7xl">
+            <div className="grid max-w-xl lg:max-w-[46%] mx-auto lg:mx-0">
               {HERO_STAGES.map((stage, i) => (
                 <Stage
                   key={stage.hook}
@@ -220,21 +229,28 @@ export default function Hero() {
                 />
               ))}
             </div>
-
-            <motion.div
-              style={reduced ? undefined : { opacity: photoOpacity, scale: photoScale }}
-              className="flex justify-end"
-            >
-              <div className="h-80 w-64 overflow-hidden rounded-full border border-purple-400/40 shadow-lg shadow-purple-900/30">
-                <img
-                  src={`${BASE}muhammad.webp`}
-                  alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </motion.div>
           </div>
         </div>
+
+        {/* Photo anchored to the ring in the video frame */}
+        {ring && (
+          <motion.div
+            style={{
+              left: ring.cx - ring.d / 2,
+              top: ring.cy - ring.d / 2,
+              width: ring.d,
+              height: ring.d,
+              ...(reduced ? {} : { opacity: photoOpacity, scale: photoScale }),
+            }}
+            className="absolute z-[5] overflow-hidden rounded-full border border-purple-300/40 shadow-[0_0_60px_rgba(139,92,246,0.45)]"
+          >
+            <img
+              src={`${BASE}muhammad.webp`}
+              alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
+              className="h-full w-full object-cover object-top"
+            />
+          </motion.div>
+        )}
       </div>
     </section>
   );
