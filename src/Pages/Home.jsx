@@ -7,6 +7,7 @@ import Projects_hom_intro from '../Component/projects_hom_intro'
 import Contact_cta from '../Component/Contact_cta'
 import SEO from '../Component/SEO'
 import HeroWrapper from '../Component/Herowraper'
+import FAQ from '../Component/FAQ'
 
 const Home = () => {
   return (
@@ -21,6 +22,7 @@ const Home = () => {
         <ParallaxGallery/>
         <Projects_hom_intro/>
         <Contact_cta/>
+        <FAQ/>
       </div>
      
      

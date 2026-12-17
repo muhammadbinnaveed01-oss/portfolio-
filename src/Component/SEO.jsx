@@ -9,6 +9,7 @@
  */
 
 import { useEffect } from "react";
+import { faqSchema } from "../content/faq";
 
 const SITE_URL = "https://muhammad-bin-naveed.vercel.app";
 const SITE_NAME = "Muhammad Bin Naveed — Full Stack MERN & Frontend Developer";
@@ -16,12 +17,12 @@ const OG_IMAGE = `${SITE_URL}/og-image.webp`;
 
 const PAGE_META = {
   home: {
-    title: "Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Lahore, Pakistan",
+    title: "Muhammad Bin Naveed | Full Stack MERN & AI SEO Developer",
     description:
-      "Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer from Lahore, Pakistan with 1 year of experience. He builds modern, responsive, and production-ready web applications using React.js, Node.js, Express.js, and MongoDB.",
+      "Portfolio of Muhammad Bin Naveed — Full Stack MERN & React developer specializing in SEO, GEO, AEO, and workflow automation for UK and global brands.",
     canonical: `${SITE_URL}/`,
     keywords:
-      "Muhammad Bin Naveed, Full Stack MERN & Frontend Developer, React Developer, Node.js Developer, Lahore Pakistan, Web Developer Portfolio",
+      "Muhammad Bin Naveed, Full Stack MERN Developer, Frontend Developer, AI SEO Specialist, GEO, AEO, Generative Engine Optimization, Answer Engine Optimization, React Developer, Lahore Pakistan",
   },
   about: {
     title: "About Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Skills & Experience",
@@ -53,12 +54,13 @@ const PAGE_META = {
 const PERSON_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: "Muhammad Bin Naveed",
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   image: `${SITE_URL}/muhammad.webp`,
-  jobTitle: "Full Stack MERN & Frontend Developer",
+  jobTitle: "Full Stack MERN Developer & AI-Augmented SEO Specialist",
   description:
-    "Full Stack MERN & Frontend Developer with 1 year of experience specializing in React.js, Node.js, Express.js, and MongoDB. Based in Lahore, Pakistan.",
+    "Full Stack MERN & Frontend Developer and AI-augmented SEO, GEO & AEO specialist with 1+ year of experience, building fast React and Node.js web applications. Based in Lahore, Pakistan.",
   email: "muhammadbinnaveed01@gmail.com",
   telephone: "+923215081609",
   address: {
@@ -75,7 +77,8 @@ const PERSON_SCHEMA = {
   knowsAbout: [
     "React.js", "Node.js", "Express.js", "MongoDB", "MERN Stack",
     "Tailwind CSS", "Vite", "Three.js", "REST APIs", "Full Stack Development",
-    "SEO", "Web Performance Optimization",
+    "SEO", "Generative Engine Optimization (GEO)", "Answer Engine Optimization (AEO)",
+    "Web Performance Optimization", "Workflow Automation",
   ],
   alumniOf: [
     {
@@ -167,52 +170,7 @@ const PROJECTS_SCHEMA = {
   ],
 };
 
-const FAQ_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Who is Muhammad Bin Naveed?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer from Lahore, Pakistan with 1 year of experience, specializing in building modern, responsive, and production-ready web applications using React.js, Node.js, Express.js, and MongoDB.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What services does Muhammad Bin Naveed offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Muhammad Bin Naveed offers full stack MERN and frontend development, React.js and Tailwind CSS interfaces, backend API development with Node.js and Express.js, MongoDB database design, 3D web experiences with Three.js, and SEO/GEO/AEO optimization.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What technologies does Muhammad Bin Naveed use?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Muhammad Bin Naveed uses React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Vite, Three.js, React Three Fiber, Framer Motion, REST APIs, and Git for version control and Vercel for deployment.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What real projects has Muhammad Bin Naveed built?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Muhammad Bin Naveed has built Click2Print, a printing services website built with React, Vite, and a PHP backend; IQX World, a digital agency website built with React, Vite, and PHP; Faizalam Faizi Portfolio, built with the MERN stack; and AI Transport Ltd, a UK transport and logistics website built with React, Vite, and a PHP backend.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How can I hire Muhammad Bin Naveed?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You can contact Muhammad Bin Naveed via email at muhammadbinnaveed01@gmail.com, by phone at +92 321 5081609, or through his LinkedIn profile at linkedin.com/in/muhammad-bin-naveed-236409252.",
-      },
-    },
-  ],
-};
+const FAQ_SCHEMA = faqSchema();
 
 const PAGE_SCHEMAS = {
   home: [PERSON_SCHEMA, WEBSITE_SCHEMA, FAQ_SCHEMA],

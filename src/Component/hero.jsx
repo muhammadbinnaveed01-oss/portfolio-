@@ -1,190 +1,240 @@
-import { useRef, useState, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  useScroll,
-  useMotionValueEvent,
   motion,
-  AnimatePresence,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
   useTransform,
 } from "framer-motion";
+import heroFrames from "./heroFrames.json";
+import {
+  coverRect,
+  frameIndexForProgress,
+  interpolate,
+  nearestLoaded,
+  stageOpacityKeyframes,
+} from "./heroMath";
 
-const TOTAL_FRAMES = 50;
 const BASE = import.meta.env.BASE_URL;
+const FRAME_COUNT = heroFrames.count;
+const FOCAL_X = 0.7; // object-position: 70% center — keeps the ring in view
+const EAGER_FRAMES = 6;
 
 const frameSrc = (i) =>
-  `${BASE}Home_frames/frame_${String(i).padStart(6, "0")}.webp`;
+  `${BASE}${heroFrames.dir}/frame_${String(i).padStart(heroFrames.pad, "0")}.webp`;
 
-const HEADLINES = [
-  "I build digital experiences that feel alive.",
-  "Feel the flow... break the speed of light...",
-  "Evolving the standard... redefining what's possible.",
-  "Logic drives every motion.",
-  "Build • Animate • Inspire",
+// All four stages stay in the DOM (crawler + screen-reader friendly);
+// only opacity / transform animate.
+const HERO_STAGES = [
+  {
+    hook: "Hi, I'm Muhammad Bin Naveed",
+    text: "I engineer fast, full-stack web applications and AI-powered search growth systems for ambitious brands worldwide.",
+  },
+  {
+    hook: "Full Stack MERN & Frontend Developer",
+    lead: "1+ Year of Experience",
+    text: "Building responsive React, Next.js, Node.js, and interactive 3D web platforms engineered for speed, clarity, and conversion.",
+  },
+  {
+    hook: "AI-Augmented SEO, GEO & AEO Specialist",
+    lead: "Applied Search & Growth Strategy",
+    text: "Optimizing websites to rank on Google and earn citations across ChatGPT, Perplexity, and AI Overviews.",
+  },
+  {
+    hook: "I build digital experiences that feel alive—and get found.",
+    text: "Where clean MERN architecture, interactive motion, and AI search optimization turn visits into measurable business growth.",
+    cta: true,
+  },
 ];
 
-let preloadStarted = false;
-function startPreload() {
-  if (preloadStarted) return;
-  preloadStarted = true;
-  for (let i = 1; i < TOTAL_FRAMES; i++) {
-    const img = new Image();
-    img.src = frameSrc(i);
-  }
+// ── Frame cache shared across mounts ──
+const images = new Array(FRAME_COUNT).fill(null);
+const loaded = new Array(FRAME_COUNT).fill(false);
+let loadingStarted = false;
+
+function loadFrame(i, onReady) {
+  if (images[i]) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = frameSrc(i);
+  images[i] = img;
+  img
+    .decode()
+    .catch(() => {})
+    .finally(() => {
+      if (img.naturalWidth) {
+        loaded[i] = true;
+        onReady?.(i);
+      }
+    });
+}
+
+function loadAllFrames(onReady) {
+  if (loadingStarted) return;
+  loadingStarted = true;
+  for (let i = 0; i < Math.min(EAGER_FRAMES, FRAME_COUNT); i++) loadFrame(i, onReady);
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+  idle(() => {
+    for (let i = EAGER_FRAMES; i < FRAME_COUNT; i++) loadFrame(i, onReady);
+  });
+}
+
+function Stage({ stage, index, progress, reduced }) {
+  const [input, output] = stageOpacityKeyframes(index);
+  // Function transform: Framer can't hardware-accelerate it, so opacity tracks the section scroll.
+  const opacity = useTransform(progress, (p) => interpolate(p, input, output));
+  const y = useTransform(opacity, [0, 1], [24, 0]);
+  const filter = useTransform(opacity, (o) => `blur(${(1 - o) * 8}px)`);
+  const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? "auto" : "none"));
+
+  const isFinal = index === HERO_STAGES.length - 1;
+  const style = reduced
+    ? { opacity: isFinal ? 1 : 0 }
+    : { opacity, y, filter, pointerEvents };
+
+  return (
+    <motion.div
+      style={style}
+      className="col-start-1 row-start-1 space-y-4 text-center md:text-left"
+      aria-hidden={reduced && !isFinal ? true : undefined}
+    >
+      <h2 className="text-3xl lg:text-5xl font-bold text-white leading-tight">
+        {stage.hook}
+      </h2>
+      <p className="text-white/75 text-base lg:text-lg max-w-xl mx-auto md:mx-0">
+        {stage.lead && (
+          <strong className="text-purple-200 font-semibold">{stage.lead} — </strong>
+        )}
+        {stage.text}
+      </p>
+      {stage.cta && (
+        <Link
+          to="/Project"
+          className="inline-block rounded-full bg-purple-600/30 border border-purple-400/40 px-6 py-2.5 text-sm text-white hover:bg-purple-600/50 transition-colors"
+        >
+          Explore My Work
+        </Link>
+      )}
+    </motion.div>
+  );
 }
 
 export default function Hero() {
   const sectionRef = useRef(null);
-  const frameRef = useRef(null);
-  const [sceneIdx, setSceneIdx] = useState(0);
+  const canvasRef = useRef(null);
+  const currentFrame = useRef(0);
+  const reduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => startPreload());
-    return () => cancelAnimationFrame(id);
+  const draw = useCallback((target) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const i = nearestLoaded(target, loaded);
+    if (i < 0) return;
+    const img = images[i];
+    const ctx = canvas.getContext("2d");
+    const { sx, sy, sw, sh } = coverRect(
+      img.naturalWidth, img.naturalHeight, canvas.width, canvas.height, FOCAL_X, 0.5
+    );
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
   }, []);
 
-  // Background parallax
-  const frameY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, 120]
-  );
-  const frameScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, 1.08]
-  );
+  // Size canvas to its box (DPR-aware, capped at 2x)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      draw(currentFrame.current);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, [draw]);
 
-  // Profile parallax
-  const profileY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, -70]
-  );
-  const profileScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, 1.12]
-  );
-  const profileRotate = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [0, 1]
-  );
-
-  // Content fades out only in the last 20% of the hero scroll
-  const contentOpacity = useTransform(scrollYProgress, [0,0.2, 1], [1,0, 0]);
-  const contentBlur = useTransform(scrollYProgress, [0, 0.2, 1], [0, 3, 10]);
-  const contentFilter = useTransform(contentBlur, (value) => `blur(${value}px)`);
-  const contentY = useTransform(scrollYProgress, [0,1], [0, -60]);
-  const contentVisibility = useTransform(scrollYProgress, (value) =>
-    value >= 0.2 ? "hidden" : "visible"
-  );
-  const contentPointerEvents = useTransform(scrollYProgress, (value) =>
-    value >= 0.2 ? "none" : "auto"
-  );
+  useEffect(() => {
+    if (reduced) currentFrame.current = FRAME_COUNT - 1;
+    loadAllFrames((i) => {
+      // Redraw when the frame we want (or a closer one) arrives
+      if (Math.abs(i - currentFrame.current) <= 1 || i === currentFrame.current) {
+        draw(currentFrame.current);
+      }
+    });
+    draw(currentFrame.current);
+  }, [draw, reduced]);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const c = Math.max(0, Math.min(1, p));
-    const idx = Math.min(TOTAL_FRAMES - 1, Math.floor(c * (TOTAL_FRAMES - 1)));
-    if (frameRef.current) {
-      frameRef.current.src = frameSrc(idx);
-    }
-    const si = Math.floor(c * (HEADLINES.length - 1));
-    setSceneIdx(si);
+    if (reduced) return;
+    const idx = frameIndexForProgress(p, FRAME_COUNT);
+    if (idx === currentFrame.current) return;
+    currentFrame.current = idx;
+    requestAnimationFrame(() => draw(currentFrame.current));
   });
+
+  const photoOpacity = useTransform(scrollYProgress, (p) => interpolate(p, [0.72, 0.85], [0, 1]));
+  const photoScale = useTransform(scrollYProgress, [0.72, 0.85], [0.9, 1]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[200vh] w-full  bg-black"
+      aria-label="Introduction"
+      className={`relative w-full bg-black ${reduced ? "h-screen" : "h-[250vh]"}`}
     >
-      {/* Sticky container — pins for the full 250vh then releases */}
-      <div className="sticky top-0 h-[200vh] w-full overflow-hidden">
-
-        {/* BACKGROUND FRAME */}
-        <motion.img
-          ref={frameRef}
-          src={frameSrc(0)}
-          alt=""
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <h1 className="sr-only">
+          Muhammad Bin Naveed — Full Stack MERN Developer &amp; AI SEO Specialist
+        </h1>
+        <canvas
+          ref={canvasRef}
           aria-hidden="true"
-          style={{ y: frameY, scale: frameScale }}
-          className="relative -z-10 inset-0 w-full h-full object-cover"
+          className="absolute inset-0 h-full w-full"
         />
-        {/* Dark overlay */}
-        <div className="relative z-0 inset-0 bg-black" />
 
-        {/* CONTENT — centered, fades out near end of hero */}
-        <motion.div
-          initial={{opacity:0 }}
-          style={{
-            opacity: contentOpacity,
-            y: contentY,
-            filter: contentFilter,
-            visibility: contentVisibility,
-            pointerEvents: contentPointerEvents,
-          }}
-          exit={{opacity:0 ,filter: `blur(50px)`}}
-          className="fixed inset-0 z-1 flex items-center justify-center px-6 pt-4 sm:px-10 md:px-16"
-        >
-          {/* offset wrapper accounts for fixed navbar (~64px) without breaking centering */}
-          <div className="w-full max-w-7xl translate-y-8">
-            <div className="grid w-full grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center">
+        {/* Left dark fade keeps text readable over the bright beam */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent"
+        />
 
-            {/* LEFT — text */}
-            <div className="text-center md:text-left space-y-4 order-2 md:order-1">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={sceneIdx}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-                    {HEADLINES[sceneIdx]}
-                  </h1>
-                </motion.div>
-              </AnimatePresence>
-
-              <p className="text-white/60 text-sm sm:text-base max-w-md mx-auto md:mx-0">
-                I'm Muhammad — a Full Stack MERN &amp; Frontend Developer with 1
-                year of experience, focused on building fast, animated, and
-                human-centered web apps.
-              </p>
-
-              <Link
-                to="/Project"
-                className="inline-block rounded-full bg-purple-600/30 border border-purple-400/40 px-5 py-2 text-sm text-white hover:bg-purple-600/50 transition-colors"
-              >
-                Explore My Work
-              </Link>
+        <div className="relative z-10 flex h-full items-center px-10 md:px-16">
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-2 items-center gap-10 pt-16">
+            <div className="grid">
+              {HERO_STAGES.map((stage, i) => (
+                <Stage
+                  key={stage.hook}
+                  stage={stage}
+                  index={i}
+                  progress={scrollYProgress}
+                  reduced={reduced}
+                />
+              ))}
             </div>
 
-            {/* RIGHT — profile image */}
-            <div className="flex justify-center md:justify-end order-1 md:order-2">
-              <motion.div
-                style={{ y: profileY, scale: profileScale, rotate: profileRotate }}
-                className="relative"
-              >
-                <div className="w-32 h-40 sm:w-48 sm:h-56 md:w-64 md:h-80 rounded-full overflow-hidden border border-purple-400/40 shadow-lg shadow-purple-900/30">
-                  <img
-                    src={`${BASE}muhammad.webp`}
-                    alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </motion.div>
-            </div>
-
+            <motion.div
+              style={reduced ? undefined : { opacity: photoOpacity, scale: photoScale }}
+              className="flex justify-end"
+            >
+              <div className="h-80 w-64 overflow-hidden rounded-full border border-purple-400/40 shadow-lg shadow-purple-900/30">
+                <img
+                  src={`${BASE}muhammad.webp`}
+                  alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </motion.div>
           </div>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

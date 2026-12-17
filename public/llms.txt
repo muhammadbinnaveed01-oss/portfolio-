@@ -1,65 +1,33 @@
-# Muhammad Bin Naveed — Portfolio
+# Muhammad Bin Naveed
 
-## Who is Muhammad Bin Naveed?
-Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer based in Lahore, Pakistan
-with 1 year of experience. He specializes in building modern, responsive, and
-production-ready web applications using React.js, Node.js, Express.js, and MongoDB.
+> Full Stack MERN & Frontend Developer and AI-Augmented SEO, GEO & AEO Specialist based in Lahore, Pakistan, with 1+ year of experience building fast React, Node.js and interactive 3D web applications that rank on Google and get cited by AI search engines.
 
-## Role
-Full Stack MERN & Frontend Developer
+## Core Services
+- Full-Stack Web Development (React.js, Node.js, Express.js, MongoDB, PHP integrations)
+- Interactive Frontend & 3D Web Experiences (Tailwind CSS, Framer Motion, Three.js, React Three Fiber)
+- Search & AI Visibility (Technical SEO, Generative Engine Optimization, Answer Engine Optimization)
+- Workflow Automation (Google APIs, PHP, REST APIs)
+- Production Deployment and Hosting (Vercel)
 
-## Experience
-1 year of experience building web applications
+## Notable Projects
+- [Click2Print](https://click2print.pk/): Printing services website built with React, Vite and a PHP backend.
+- [IQX World](https://iqx.world/): Digital agency website built with React, Vite and PHP server-side logic.
+- [Faizalam Faizi Portfolio](https://faizalamfaizi.com/): Personal portfolio built with the MERN stack.
+- [AI Transport Ltd](https://www.aitransportltd.co.uk/): UK transport and logistics website built with React, Vite and a PHP backend.
 
-## Location
-Lahore, Pakistan
+## Experience & Education
+- MERN Stack Web Developer Intern — Click2Print.pk (6-month internship, completed May 2026)
+- MERN Stack Certification — EVS Training Institute, Lahore (January 2026)
+- BSCS — Rise Group of Colleges, Lahore (ongoing)
+
+## Pages
+- [Home](https://muhammad-bin-naveed.vercel.app/): Hero, skills, projects intro, FAQ
+- [About](https://muhammad-bin-naveed.vercel.app/About): Bio, skills, education, experience
+- [Projects](https://muhammad-bin-naveed.vercel.app/Project): Real-world client projects
+- [Contact](https://muhammad-bin-naveed.vercel.app/Contact): Contact form and social links
 
 ## Contact
 - Email: muhammadbinnaveed01@gmail.com
 - Phone: +92 321 5081609
 - LinkedIn: https://www.linkedin.com/in/muhammad-bin-naveed-236409252
 - GitHub: https://github.com/muhammadbinnaveed01-oss
-
-## Technologies Used
-- Frontend: React.js, Vite, Tailwind CSS, Framer Motion
-- Backend: Node.js, Express.js, REST APIs
-- Database: MongoDB
-- Tools: Git, Vercel, Vite, Three.js, React Three Fiber
-- Other: SEO, GEO, AEO, Google APIs, Auth Systems, Deployment
-
-## Services Offered
-- Full Stack Web Development (MERN)
-- Frontend Development (React.js, Tailwind CSS)
-- Backend API Development (Node.js, Express.js)
-- Database Design (MongoDB)
-- 3D Web Experiences (Three.js, React Three Fiber)
-- SEO, GEO, and AEO Optimization
-- Production Deployment and Hosting
-
-## Education
-- BSCS — Rise Group of Colleges, Lahore (Ongoing, 4th Semester)
-- MERN Stack Certification — EVS Training Institute, Lahore (January 2026)
-
-## Experience
-- MERN Stack Web Developer Intern — Click2Print.pk (6-Month Internship, completed May 2026)
-
-## Live Projects
-- https://click2print.pk/ — E-commerce printing platform
-- https://iqx.world/ — Web application
-- https://faizalamfaizi.com/ — Personal portfolio
-- https://www.aitransportltd.co.uk/ — Transport company website
-
-## Site Pages
-- / — Home (portfolio overview, hero, skills, projects intro)
-- /About — About page (bio, skills, education, experience)
-- /Project — Projects page (real-world client projects)
-- /Contact — Contact page (form, social links, 3D scene)
-
-## Site URL
-https://muhammad-bin-naveed.vercel.app/
-
-## Summary
-Muhammad Bin Naveed is a Full Stack MERN & Frontend Developer with 1 year of
-experience building production-level web applications. He has completed a 6-month
-internship, holds a MERN Stack certification, and has delivered real client projects
-across e-commerce, transport, and personal branding domains.

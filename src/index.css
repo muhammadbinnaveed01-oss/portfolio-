@@ -71,7 +71,9 @@
 /* ── Global base ── */
 html,
 body {
-  overflow-x: hidden;
+  /* `clip` (not `hidden`) — hidden turns <body> into a scroll container,
+     which silently breaks position: sticky (the scroll hero). */
+  overflow-x: clip;
   background-color: #0a0a0f;          /* near-black with a faint blue-black tint */
   color: #d1d5db;                     /* gray-300 — readable without eye-strain */
   font-weight: 400;

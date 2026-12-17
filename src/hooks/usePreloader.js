@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import heroFrames from "../Component/heroFrames.json";
 
 // Only preload assets that are needed on the INITIAL page load.
 // GLB models (telephone + earth) are Contact-page-only — they load
@@ -8,7 +9,11 @@ const BASE_IMAGES = [
   `${BASE}muhammad.webp`,
   `${BASE}project_logo/apps.webp`,
 ];
-const DESKTOP_IMAGES = [`${BASE}Home_frames/frame_000000.webp`];
+// First few scroll-hero frames so the canvas paints instantly; the rest stream in idle time.
+const DESKTOP_IMAGES = Array.from(
+  { length: Math.min(6, heroFrames.count) },
+  (_, i) => `${BASE}${heroFrames.dir}/frame_${String(i).padStart(heroFrames.pad, "0")}.webp`
+);
 
 function preloadImage(src) {
   return new Promise((resolve) => {
