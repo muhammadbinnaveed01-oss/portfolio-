@@ -218,7 +218,7 @@
   color: #63faff;
   filter: drop-shadow(0 0 7px #987aff54);
 }
-.orbitBots .left { left: 3%; bottom: -16%; rotate: -5deg; }
+.orbitBots .left { left: 3%; bottom: -16%; rotate: 8deg; }
 .orbitBots .center { left: 44%; bottom: -29%; width: 12%; color: #d1acff; --delay: -2s; }
 .orbitBots .right { right: 3%; bottom: -16%; transform: scaleX(-1); rotate: -10deg; --delay: -3.5s; }
 .dragonWing {
@@ -236,6 +236,14 @@
 @keyframes dragonSway {
   from { transform: rotate(-17deg); }
   to { transform: rotate(20deg); }
+}
+.orbitCape {
+  transform-origin: 54px 54px;
+  animation: capeFlutter 1.7s ease-in-out infinite alternate;
+}
+@keyframes capeFlutter {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(12deg) scaleY(.72); }
 }
 .botFloat { animation: orbitHover 2.6s ease-in-out infinite alternate; }
 .botFin, .botLook {
@@ -341,7 +349,7 @@
   }
 }
 .system:is(.stopped, :has(.planet button:hover), :has(button:focus-visible))
-  :is(.path, .planet, .dragonWing, .dragonTail, .botFloat, .botFin, .botLook, .botSignal path, .botSpeech span) {
+  :is(.path, .planet, .dragonWing, .dragonTail, .orbitCape, .botFloat, .botFin, .botLook, .botSignal path, .botSpeech span) {
   animation-play-state: paused;
 }
 @media (max-width: 820px) {

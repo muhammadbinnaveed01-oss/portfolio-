@@ -147,10 +147,9 @@ function BotShell({ side }) {
   if (side === "right") {
     return (
       <g strokeLinejoin="round">
-        <path d="M31 17H71L91 51 71 85H31L11 51Z" />
-        <path d="M36 26H66L81 51 66 76H36L21 51Z" fill="#111c3c" stroke="currentColor" />
-        <path d="M54 32 36 55H49L45 70 66 46H53Z" fill="currentColor" stroke="none" />
-        <path d="M26 35 17 51 26 66M76 35 85 51 76 66" fill="none" stroke="#7886c7" />
+        <path d="M25 18H77L88 35 74 55H28L14 35Z" />
+        <path d="M30 23H72L80 35 70 49H32L22 35Z" fill="#143148" stroke="currentColor" />
+        <path d="M55 24 40 38H50L46 48 63 33H53Z" fill="currentColor" stroke="none" />
       </g>
     );
   }
@@ -158,9 +157,9 @@ function BotShell({ side }) {
     <>
       <rect x="11" y="29" width="80" height="22" rx="10" />
       <rect x="17" y="14" width="68" height="48" rx="20" />
-      <rect x="23" y="22" width="56" height="35" rx="14" fill="#0a2031" stroke="#344562" />
-      <path fill="currentColor" stroke="none"
-        d="M32 40a5 6 0 0 1 10 0q-5-2-10 0M60 40a5 6 0 0 1 10 0q-5-2-10 0M46 45h10a5 5 0 0 1-10 0" />
+      <path d="M21 35Q22 55 40 55H64Q80 55 81 35" fill="none" stroke="#7478ad" strokeWidth="2" />
+      <path d="M40 48H62" stroke="currentColor" strokeLinecap="round" />
+      <path d="M14 33V44M88 33V44" stroke="currentColor" strokeWidth="4" />
     </>
   );
 }
@@ -206,8 +205,13 @@ function OrbitBots() {
             {side === "center" && <DragonParts />}
             {side === "right" && (
               <>
-                <rect x="32" y="87" width="17" height="16" rx="7" />
-                <rect x="57" y="87" width="17" height="16" rx="7" />
+                <g fill="#0c8797">
+                  <rect x="32" y="80" width="17" height="23" rx="7" />
+                  <rect x="54" y="80" width="17" height="23" rx="7" />
+                  <path d="M24 55Q51 43 78 55L70 81H32Z" />
+                </g>
+                <path d="M30 75H72L70 90 51 86 32 90Z" fill="#ff304d" />
+                <path d="M31 75H71" stroke="#ffe58a" strokeWidth="5" />
               </>
             )}
             {side !== "center" && (
@@ -224,6 +228,13 @@ function OrbitBots() {
                 <path d="M29 81Q51 90 73 81" fill="none" stroke="#8992bb" strokeWidth="1.6" />
                 <path d="M34 75Q34 68 39 66" stroke="white" strokeLinecap="round" />
               </>
+            )}
+            {side === "right" && (
+              <g className="orbitCape" strokeLinejoin="round">
+                <path d="M74 54C54 53 26 41 11 62Q0 78-17 71Q-9 95 14 89C35 87 29 58 74 58Z" fill="#e42246" />
+                <path d="M50 54C15 47 27 89-10 77Q9 99 26 75Q34 60 50 54Z" fill="#941039" stroke="none" />
+                <path d="M43 50Q25 46 12 65" stroke="#ff8092" fill="none" />
+              </g>
             )}
             <g className="botLook">
               <path d="M54 22V9" stroke="currentColor" />
