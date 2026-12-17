@@ -2,11 +2,6 @@ import { writeFileSync, readFileSync } from "node:fs";
 import { PAGE_META } from "../src/content/metadata.js";
 import { work } from "../src/content/work.js";
 const base = PAGE_META.home.canonical;
-const files = [
-  ...readFileSync("src/Component/Projectcomp.jsx", "utf8").matchAll(
-    /"(\/[^"]+\.webp)"/g,
-  ),
-];
 const profile = ["/muhammad.webp", "Muhammad Bin Naveed"];
 const previews = ["projects_hom_intro", "ParallaxGallery"].flatMap((file) =>
   Array.from(
@@ -28,10 +23,7 @@ const images = {
     ["/project_logo/apps.webp", "Developer workspace"],
     ["/project_logo/fallback.jpg", "About page video poster"],
   ],
-  project: files.map(([, src], i) => [
-    src,
-    work[Math.floor(i / 5)].name + " website view " + ((i % 5) + 1),
-  ]),
+  project: work.map(({preview,name}) => [preview, name + " homepage preview"]),
 };
 writeFileSync(
   "public/image-sitemap.xml",

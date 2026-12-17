@@ -129,11 +129,12 @@ const WEBSITE_SCHEMA = {
 const PROJECTS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  itemListElement: work.map(({ name, url, description }, index) => ({
+  itemListElement: work.map(({ name, url, description, preview }, index) => ({
     "@type": "ListItem",
     position: index + 1,
     item: {
       "@type": "CreativeWork",
+        image: SITE_URL + preview,
       name,
       url,
       description,
