@@ -192,14 +192,13 @@ const handleSubmit = async (e) => {
             </p>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-              Build <span className="text-purple-500">Modern</span>
+              Hire a <span className="text-purple-500">React</span>
               <br />
-              Digital Experiences
+              Developer
             </h1>
 
             <p className="text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto md:mx-0">
-              I design and develop high-performance websites and web apps with clean UI,
-              smooth UX, and futuristic visuals.
+              I’m Muhammad Bin Naveed, a freelance web developer and SEO specialist in Lahore. I’m available for MERN projects, technical SEO audits and AI search marketing worldwide.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start">
@@ -264,8 +263,7 @@ const handleSubmit = async (e) => {
           Contact <span className="text-purple-400">Me</span>
         </h2>
         <p className="text-gray-400 mt-2 text-sm sm:text-base">
-          Have a project idea, collaboration, or question?
-          Let's build something amazing together.
+          Share your website, target audience and timeline. I’ll help you decide where to start.
         </p>
       </div>
 
@@ -323,7 +321,7 @@ const handleSubmit = async (e) => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-600/20 border border-green-500/30 text-green-300 text-xs hover:bg-green-600/40 transition-colors">
-              <FaWhatsapp /> WhatsApp
+              <FaWhatsapp /> Hire Me on WhatsApp
             </a>
 
           </div>

@@ -1,3 +1,3 @@
-Muhammad Bin Naveed | Independent web developer, Lahore, Pakistan
+Muhammad Bin Naveed | Full-stack developer and AI-augmented SEO, GEO and AEO specialist, Lahore, Pakistan
 Built with React, Vite, Tailwind CSS and Motion. Static HTML with React hydration.
 Contact: muhammadbinnaveed01@gmail.com

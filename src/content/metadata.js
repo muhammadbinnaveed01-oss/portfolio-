@@ -3,7 +3,7 @@ import { work } from "./work.js";
 import { faqSchema } from "./faq.js";
 
 const SITE_URL = "https://muhammad-bin-naveed.vercel.app";
-const SITE_NAME = "Muhammad Bin Naveed — Full Stack MERN & Frontend Developer";
+const SITE_NAME = "Muhammad Bin Naveed";
 const OG_IMAGE = `${SITE_URL}/og-image.webp`;
 
 export const PAGE_META = {
@@ -14,36 +14,33 @@ export const PAGE_META = {
     keywords: "",
   },
   home: {
-    title: "Muhammad Bin Naveed | Full Stack MERN & AI SEO Developer",
+    title: "Muhammad Bin Naveed | MERN Developer & AI SEO Specialist",
     description:
-      "Portfolio of Muhammad Bin Naveed — Full Stack MERN & React developer specializing in SEO, GEO, AEO, and workflow automation for UK and global brands.",
+      "Lahore-based full-stack developer offering React websites, technical SEO audits, GEO and AEO for businesses in Pakistan, the UK and worldwide.",
     canonical: `${SITE_URL}/`,
     keywords:
       "Muhammad Bin Naveed, Full Stack MERN Developer, Frontend Developer, AI SEO Specialist, GEO, AEO, Generative Engine Optimization, Answer Engine Optimization, React Developer, Lahore Pakistan",
   },
   about: {
-    title:
-      "About Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Skills & Experience",
+    title: "About Muhammad Bin Naveed | Full-Stack Developer in Lahore",
     description:
-      "Meet Muhammad Bin Naveed, a full-stack developer in Lahore. Explore his MERN and PERN work at IQX, Click2Print internship and computer science studies.",
+      "Meet Muhammad Bin Naveed. Learn about his MERN and PERN work at IQX, computer science studies and approach to AI-augmented SEO and content marketing.",
     canonical: `${SITE_URL}/About`,
     keywords:
       "About Muhammad Bin Naveed, Full Stack MERN & Frontend Developer, React.js Developer, Full Stack Developer Pakistan, Web Development Experience",
   },
   project: {
-    title:
-      "Projects by Muhammad Bin Naveed — Real-World MERN & Frontend Applications",
+    title: "Web Development Portfolio | Muhammad Bin Naveed",
     description:
-      "Explore real-world web projects built by Muhammad Bin Naveed including MERN applications, business websites, and frontend experiences built with React, Vite, Node.js, and PHP-backed forms.",
+      "Explore business websites, online verification tools, conference registration and e-commerce projects with live previews and notes on my contributions.",
     canonical: `${SITE_URL}/Project`,
     keywords:
       "Muhammad Bin Naveed Projects, Full Stack MERN Projects, Frontend Projects, React Projects, Full Stack Web Apps, Click2Print, IQX World, Portfolio Projects",
   },
   contact: {
-    title:
-      "Contact Muhammad Bin Naveed — Hire a Full Stack MERN & Frontend Developer",
+    title: "Hire Muhammad Bin Naveed | React Development & SEO Audits",
     description:
-      "Get in touch with Muhammad Bin Naveed for web development projects, collaborations, or freelance work. A Full Stack MERN & Frontend Developer with 1 year of experience, available for React.js and full stack projects.",
+      "Contact Muhammad Bin Naveed in Lahore for freelance MERN development, technical SEO or AI search marketing. Send your project brief directly on WhatsApp.",
     canonical: `${SITE_URL}/Contact`,
     keywords:
       "Contact Muhammad Bin Naveed, Hire Full Stack MERN & Frontend Developer, Freelance Frontend Developer Lahore, React Developer for Hire",
@@ -59,8 +56,7 @@ const PERSON_SCHEMA = {
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/muhammad.webp`,
   jobTitle: "Full Stack MERN Developer & AI-Augmented SEO Specialist",
-  description:
-    "Full Stack MERN & Frontend Developer and AI-augmented SEO, GEO & AEO specialist with 1+ year of experience, building fast React and Node.js web applications. Based in Lahore, Pakistan.",
+  description: PAGE_META.home.description,
   email: "muhammadbinnaveed01@gmail.com",
   telephone: "+923215081609",
   address: {
@@ -74,7 +70,12 @@ const PERSON_SCHEMA = {
     "https://www.facebook.com/share/1B8xo1mvwx",
     "https://www.instagram.com/musilmuham",
   ],
+  worksFor: { "@type": "Organization", name: "IQX Intelligence Quotient" },
   knowsAbout: [
+    "PERN Stack",
+    "PostgreSQL",
+    "AI-augmented SEO",
+    "Technical SEO audits",
     "React.js",
     "Node.js",
     "Express.js",
@@ -94,7 +95,7 @@ const PERSON_SCHEMA = {
   alumniOf: [
     {
       "@type": "EducationalOrganization",
-      name: "EVS Training Institute",
+      name: "EVS Professional Training Institute",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Lahore",
@@ -106,12 +107,14 @@ const PERSON_SCHEMA = {
     "@type": "EducationalOccupationalCredential",
     name: "MERN Stack Full Stack Web Development Certification",
     credentialCategory: "Certificate",
-    recognizedBy: { "@type": "Organization", name: "EVS Training Institute" },
+    recognizedBy: { "@type": "Organization", name: "EVS Professional Training Institute" },
     dateCreated: "2026-01-25",
   },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Project inquiries",
+    url: "https://wa.me/923215081609",
+    telephone: "+923215081609",
     email: "muhammadbinnaveed01@gmail.com",
   },
 };
@@ -121,8 +124,7 @@ const WEBSITE_SCHEMA = {
   "@type": "WebSite",
   name: SITE_NAME,
   url: SITE_URL,
-  description:
-    "Portfolio website of Muhammad Bin Naveed — Full Stack MERN & Frontend Developer from Lahore, Pakistan with 1 year of experience.",
+  description: PAGE_META.home.description,
   author: { "@type": "Person", name: "Muhammad Bin Naveed" },
   inLanguage: "en",
 };
@@ -144,23 +146,20 @@ const PROJECTS_SCHEMA = {
   })),
 };
 
-const FAQ_SCHEMA = faqSchema();
-
 const PAGE_SCHEMAS = {
   home: [
     PERSON_SCHEMA,
     WEBSITE_SCHEMA,
-    FAQ_SCHEMA,
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      serviceType: "Full-stack web development and technical SEO",
+      serviceType: ["Full-stack web development", "Technical SEO audits", "Generative engine optimization", "Answer engine optimization"],
       provider: { "@id": SITE_URL + "/#person" },
       areaServed: "Worldwide",
     },
   ],
   about: [PERSON_SCHEMA],
-  project: [PROJECTS_SCHEMA],
+  project: [PROJECTS_SCHEMA, PERSON_SCHEMA],
   contact: [PERSON_SCHEMA],
 };
 
@@ -233,7 +232,8 @@ export function applySEO(document, page) {
   const schemas = PAGE_SCHEMAS[page] || [];
   const webPage = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": page === "about" ? "ProfilePage" : page === "contact" ? "ContactPage" : "WebPage",
+    ...(page === "about" && { mainEntity: { "@id": PERSON_SCHEMA["@id"] } }),
     url: meta.canonical,
     name: meta.title,
     description: meta.description,
@@ -261,7 +261,7 @@ export function applySEO(document, page) {
     },
   };
   injectSchema(
-    page === "missing" ? [] : [...new Set([...schemas, FAQ_SCHEMA, webPage])],
+    page === "missing" ? [] : [...schemas, faqSchema(page), webPage],
     page,
   );
 }

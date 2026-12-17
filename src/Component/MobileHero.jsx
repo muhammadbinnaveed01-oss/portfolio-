@@ -39,12 +39,12 @@ export default function MobileHero() {
           transition={{ delay: 0.2 }}
           className="text-3xl font-extrabold text-white tracking-wide drop-shadow-lg"
         >
-          Full Stack MERN &amp; Frontend Developer
+          Full-Stack Developer &amp; AI SEO Specialist
         </motion.h1>
 
         {/* DESCRIPTION */}
         <p className="text-white/90 text-sm max-w-sm leading-relaxed">
-          1 year of experience building fast, animated and modern web experiences.
+          I’m Muhammad Bin Naveed, a MERN developer in Lahore. I build React websites and help businesses reach customers through Google and AI search.
         </p>
 
         {/* CTA */}

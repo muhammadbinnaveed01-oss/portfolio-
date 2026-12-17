@@ -29,21 +29,21 @@ const frameSrc = (i) =>
 const HERO_STAGES = [
   {
     hook: "Hi, I'm Muhammad Bin Naveed",
-    text: "I engineer fast, full-stack web applications and AI-powered search growth systems for ambitious brands worldwide.",
+    text: "I’m a full-stack developer in Lahore, Pakistan. I build React websites and help businesses reach customers through Google and AI search.",
   },
   {
     hook: "Full Stack MERN & Frontend Developer",
     lead: "1+ Year of Experience",
-    text: "Building responsive React, Next.js, Node.js, and interactive 3D web platforms engineered for speed, clarity, and conversion.",
+    text: "I connect responsive React interfaces to Node.js APIs, MongoDB and PostgreSQL.",
   },
   {
     hook: "AI-Augmented SEO, GEO & AEO Specialist",
-    lead: "Applied Search & Growth Strategy",
-    text: "Optimizing websites to rank on Google and earn citations across ChatGPT, Perplexity, and AI Overviews.",
+    lead: "Technical SEO & content marketing",
+    text: "I research the questions your customers ask and make the answers easy to find in your page content and HTML.",
   },
   {
-    hook: "I build digital experiences that feel alive—and get found.",
-    text: "Where clean MERN architecture, interactive motion, and AI search optimization turn visits into measurable business growth.",
+    hook: "From search to enquiry",
+    text: "See how visitors compare services, request print quotes and register for events on sites I’ve worked on.",
     cta: true,
   },
 ];

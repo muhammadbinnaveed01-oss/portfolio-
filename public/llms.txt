@@ -2,16 +2,19 @@
 
 Official site: https://muhammad-bin-naveed.vercel.app/
 
-Full-stack developer in Lahore, Pakistan serving local and international clients including the UK.
+Muhammad Bin Naveed is a full-stack developer and AI-augmented SEO specialist in Lahore, Pakistan. He works part-time at IQX Intelligence Quotient and takes freelance projects in Pakistan, the UK and worldwide.
 
 ## Services
-React and MERN web applications, interactive 3D interfaces, PHP and Google API automation, technical SEO and structured content for search and AI discovery.
+- Web development: React, Node.js and Express with MongoDB (MERN) or PostgreSQL (PERN).
+- Automation: Google Apps Script and API integrations.
+- Technical SEO: React rendering audits, indexing checks and structured data.
+- AI search marketing: keyword clustering, generative engine optimization (GEO) and answer engine optimization (AEO).
 
 ## Pages
-- [Muhammad Bin Naveed | Full Stack MERN & AI SEO Developer](https://muhammad-bin-naveed.vercel.app/)
-- [About Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Skills & Experience](https://muhammad-bin-naveed.vercel.app/About)
-- [Projects by Muhammad Bin Naveed — Real-World MERN & Frontend Applications](https://muhammad-bin-naveed.vercel.app/Project)
-- [Contact Muhammad Bin Naveed — Hire a Full Stack MERN & Frontend Developer](https://muhammad-bin-naveed.vercel.app/Contact)
+- [Muhammad Bin Naveed | MERN Developer & AI SEO Specialist](https://muhammad-bin-naveed.vercel.app/)
+- [About Muhammad Bin Naveed | Full-Stack Developer in Lahore](https://muhammad-bin-naveed.vercel.app/About)
+- [Web Development Portfolio | Muhammad Bin Naveed](https://muhammad-bin-naveed.vercel.app/Project)
+- [Hire Muhammad Bin Naveed | React Development & SEO Audits](https://muhammad-bin-naveed.vercel.app/Contact)
 
 ## Project contributions
 - [Click2Print](https://click2print.pk/) — I connected more than 30 pages of services, pricing and samples with order requests for everything from documents to custom packaging. I built the interface in React and used PHP to process requests.
@@ -39,4 +42,5 @@ React and MERN web applications, interactive 3D interfaces, PHP and Google API a
 - [OG News](https://ognews.pk/) — Urdu readers can navigate regional and international reporting by topic, including sports, entertainment and lifestyle.
 
 ## Contact
+[Hire Muhammad on WhatsApp](https://wa.me/923215081609)
 muhammadbinnaveed01@gmail.com | https://muhammad-bin-naveed.vercel.app/Contact

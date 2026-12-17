@@ -26,7 +26,7 @@ export default function Footer() {
             Build • Animate • Inspire
           </h2>
           <p className="text-white/50 text-[10px] sm:text-sm mt-1 sm:mt-2">
-            Crafting modern web experiences with motion and meaning
+            Web development and AI search marketing from Lahore, Pakistan
           </p>
         </div>
 

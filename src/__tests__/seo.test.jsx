@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import SEO from '../Component/SEO';
+import FAQ from '../Component/FAQ';
 
 function jsonLd() {
   return [...document.querySelectorAll('script[type="application/ld+json"]')].map(
@@ -24,7 +25,7 @@ describe('SEO', () => {
     expect(jsonLd().map((schema) => schema['@type'])).toEqual([
       'Person',
       'WebSite',
-      'FAQPage', 'Service', 'WebPage',
+      'Service', 'FAQPage', 'WebPage',
     ]);
   });
 
@@ -37,7 +38,18 @@ describe('SEO', () => {
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://muhammad-bin-naveed.vercel.app/About'
     );
-    expect(jsonLd().map((schema) => schema['@type'])).toEqual(['Person', 'FAQPage', 'WebPage']);
+    expect(jsonLd().map((schema) => schema['@type'])).toEqual(['Person', 'FAQPage', 'ProfilePage']);
+    expect(jsonLd()[2].mainEntity['@id']).toBe(jsonLd()[0]['@id']);
+  });
+
+  it.each(['home', 'about', 'project', 'contact'])('matches visible questions and answers on %s', (page) => {
+    const { container } = render(<><SEO page={page} /><FAQ page={page} /></>);
+    const schema = jsonLd().find((entry) => entry['@type'] === 'FAQPage');
+    expect(schema.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(
+      [...container.querySelectorAll('details')].map((item) => [
+        item.querySelector('h3').textContent, item.querySelector('p').textContent,
+      ])
+    );
   });
 
   it('describes each project with its actual stack', () => {

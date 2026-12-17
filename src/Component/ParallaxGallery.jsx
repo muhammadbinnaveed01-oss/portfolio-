@@ -79,7 +79,7 @@ const skillCategories = [
     label: "Tools & Workflow",
     accent: "border-indigo-500/40 text-indigo-300",
     dot: "bg-indigo-400",
-    skills: ["Git", "Postman", "Vite", "Namecheap", "Google Sheets"],
+    skills: ["Git", "Postman", "Vite", "PostgreSQL", "Apps Script"],
   },
 ];
 
@@ -87,9 +87,9 @@ const skillCategories = [
 const whatIDo = [
   "Build responsive web applications using React",
   "Create interactive UI with Framer Motion animations",
-  "Design clean modern interfaces with Tailwind CSS",
-  "Focus on performance and usability",
-  "Experiment with modern motion UI patterns",
+  "Audit React websites for technical SEO issues",
+  "Group related searches into content topics",
+  "Write direct answers for AI search and add structured data",
 ];
 
 export default function ParallaxGallery() {
@@ -112,9 +112,7 @@ export default function ParallaxGallery() {
               </h2>
 
               <p className="text-white/60 mt-3 leading-relaxed">
-                I'm a Full Stack MERN &amp; Frontend Developer with 1 year of
-                experience, crafting modern interactive web experiences using
-                React, Tailwind CSS, and advanced motion design.
+                I build websites for businesses in Pakistan, the UK and beyond. My work combines React development with AI-augmented SEO, so customers can find the right service and take the next step.
               </p>
             </motion.div>
 

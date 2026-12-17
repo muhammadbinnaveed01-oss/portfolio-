@@ -394,13 +394,10 @@ variants={item}
             {/* Approach */}
             <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-semibold text-purple-300">
-                My Approach
+                My approach to AI-augmented SEO
               </h2>
               <p className="text-white/80 mt-4 leading-relaxed text-sm sm:text-base max-w-4xl">
-                I build in three steps: functionality first, then structure,
-                then design refinement. My focus is on real-world usability,
-                performance, and scalable architecture rather than only static
-                interface design.
+                I use AI to group related customer questions, then check them against the business and its services. For a print shop, a customer asking about packaging needs material options and a path to a quote. I put those details on the page, check the rendered HTML and match the structured data to the visible copy.
               </p>
             </section>
           </div>

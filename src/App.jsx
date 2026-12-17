@@ -91,9 +91,9 @@ function App() {
           }>
             <Routes>
               <Route path='/'        element={<Home />} />
-              <Route path='/About'   element={<> <About /><FAQ /></>} />
-              <Route path='/Contact' element={<> <Contact /><FAQ /></>} />
-              <Route path='/Project' element={<> <Project /><FAQ /></>} />
+              <Route path='/About'   element={<> <About /><FAQ page="about" /></>} />
+              <Route path='/Contact' element={<> <Contact /><FAQ page="contact" /></>} />
+              <Route path='/Project' element={<> <Project /><FAQ page="project" /></>} />
               <Route path="*" element={<section className="mx-auto max-w-4xl py-40 px-6 text-white">
                 <SEO page="missing" />
                 <h1 className="text-4xl font-bold">Page not found</h1>

@@ -1,8 +1,8 @@
-import { FAQ_ITEMS } from "../content/faq";
+import { FAQ_BY_PAGE } from "../content/faq";
 
 // Answer-first FAQ (AEO). Uses native <details> so every answer is in the HTML
 // for crawlers, keyboard-accessible, and works without JavaScript.
-export default function FAQ() {
+export default function FAQ({ page = "home" }) {
   return (
     <section
       aria-labelledby="faq-heading"
@@ -15,7 +15,7 @@ export default function FAQ() {
         Frequently Asked Questions
       </h2>
       <div className="space-y-4">
-        {FAQ_ITEMS.map(({ q, a }, i) => (
+        {FAQ_BY_PAGE[page].map(({ q, a }, i) => (
           <details
             key={q}
             open={i === 0}

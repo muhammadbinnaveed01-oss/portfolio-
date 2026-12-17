@@ -22,9 +22,7 @@ function Project() {
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-purple-100 max-w-xl mx-auto lg:mx-0 px-2 lg:px-0">
-              I build websites that help people compare services, verify
-              documents and request quotes. Explore my frontend and backend work
-              across {work.length} projects.
+              Explore my contributions to {work.length} web projects, from print quote requests and conference registration to online document verification.
             </p>
 
             <a

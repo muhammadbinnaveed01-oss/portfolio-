@@ -82,7 +82,7 @@ save(
 );
 save(
   "public/humans.txt",
-  "Muhammad Bin Naveed | Independent web developer, Lahore, Pakistan\nBuilt with React, Vite, Tailwind CSS and Motion. Static HTML with React hydration.\nContact: muhammadbinnaveed01@gmail.com\n",
+  "Muhammad Bin Naveed | Full-stack developer and AI-augmented SEO, GEO and AEO specialist, Lahore, Pakistan\nBuilt with React, Vite, Tailwind CSS and Motion. Static HTML with React hydration.\nContact: muhammadbinnaveed01@gmail.com\n",
 );
 const png = await sharp("public/faveicon.png").resize(64, 64).png().toBuffer();
 const header = Buffer.from(
