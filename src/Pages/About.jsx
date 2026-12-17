@@ -190,7 +190,7 @@ const Skilldata = [
       <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-blue-500/20 blur-2xl rounded-2xl opacity-70 group-hover:opacity-100 transition" />
 
       <img
-        src="/project_logo/apps.webp"
+        src="/project_logo/apps.webp" loading="lazy"
         alt="Developer workspace"
         className="relative rounded-2xl w-full h-full object-cover border border-white/10 shadow-lg"
       />

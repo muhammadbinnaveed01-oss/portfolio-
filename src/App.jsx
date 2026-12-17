@@ -1,3 +1,5 @@
+import FAQ from './Component/FAQ'
+import SEO from './Component/SEO'
 import { lazy, Suspense, useEffect } from "react";
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
@@ -82,9 +84,15 @@ function App() {
           }>
             <Routes>
               <Route path='/'        element={<Home />} />
-              <Route path='/About'   element={<About />} />
-              <Route path='/Contact' element={<Contact />} />
-              <Route path='/Project' element={<Project />} />
+              <Route path='/About'   element={<> <About /><FAQ /></>} />
+              <Route path='/Contact' element={<> <Contact /><FAQ /></>} />
+              <Route path='/Project' element={<> <Project /><FAQ /></>} />
+              <Route path="*" element={<section className="mx-auto max-w-4xl py-40 px-6 text-white">
+                <SEO page="missing" />
+                <h1 className="text-4xl font-bold">Page not found</h1>
+                <p className="my-6">Check the address or browse my web development projects.</p>
+                <a className="underline" href="/Project">View projects</a>
+              </section>} />
             </Routes>
           </Suspense>
         </main>

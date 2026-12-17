@@ -1,10 +1,37 @@
+import { readFileSync } from "node:fs";
+import { PAGE_META } from "./src/content/metadata.js";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-    base: "/",
-  plugins: [react(), tailwindcss()],
+  base: "/",
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "static-route-preview",
+      configurePreviewServer(server) {
+        const routes = new Set(
+          Object.values(PAGE_META).map((p) => new URL(p.canonical).pathname),
+        );
+        routes.delete("/404");
+        server.middlewares.use((req, res, next) => {
+          const path = new URL(req.url, "http://localhost").pathname;
+          if (routes.has(path) || path === "/index.html") return next();
+          if (path.endsWith("/") && routes.has(path.slice(0, -1))) {
+            res.writeHead(308, { Location: path.slice(0, -1) });
+            return res.end();
+          }
+          if (path.includes(".") && !path.endsWith(".html")) return next();
+          if (path.endsWith(".html") && routes.has(path.slice(0, -5)))
+            return next();
+          res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+          res.end(readFileSync("dist/404.html"));
+        });
+      },
+    },
+  ],
 
   test: {
     environment: "jsdom",

@@ -1,3 +1,4 @@
+import { work } from "../content/work"
 import React from 'react'
 import Ball_animation from '../Component/ball_animation'
 import Projectcomp from '../Component/Projectcomp'
@@ -24,8 +25,7 @@ function Project() {
       </h1>
 
       <p className="text-sm sm:text-base lg:text-lg opacity-80 px-2 lg:px-0">
-        I build real-world web applications using MERN stack, transforming ideas
-        into scalable, user-focused digital products.
+        I build websites that help people compare services, verify documents and request quotes. Explore my frontend and backend work across {work.length} projects.
       </p>
 
       <a

@@ -6,7 +6,7 @@ Personal portfolio of **Muhammad Bin Naveed**, a **Full Stack MERN & Frontend De
 
 ## About
 
-I build fast, animated, and human-centered web experiences with React, Node.js, Express.js, and MongoDB. This repository contains the portfolio front end — a React single-page application built with Vite. The contact form posts to a Google Apps Script endpoint and is protected with reCAPTCHA; there is no application-owned server or database in this repository.
+I build fast, animated, and human-centered web experiences with React, Node.js, Express.js, and MongoDB. This repository contains the portfolio front end — a statically generated React site with Vite and client hydration. The contact form posts to a Google Apps Script endpoint and is protected with reCAPTCHA; there is no application-owned server or database in this repository.
 
 ## Highlights
 
@@ -14,7 +14,7 @@ I build fast, animated, and human-centered web experiences with React, Node.js, 
 - Motion and smooth scrolling powered by Framer Motion and Lenis
 - Responsive project gallery with swipeable mobile galleries
 - Contact page with interactive Three.js 3D models
-- Clean path routing (`/`, `/About`, `/Project`, `/Contact`) with Vercel SPA rewrites
+- Clean path routing (`/`, `/About`, `/Project`, `/Contact`) with Vercel clean URLs
 - SEO metadata, JSON-LD structured data, `sitemap.xml`, `robots.txt`, and `llms.txt`
 
 ## Tech Stack
@@ -25,7 +25,7 @@ I build fast, animated, and human-centered web experiences with React, Node.js, 
 - **Database:** MongoDB
 - **Tools:** Git, GitHub, Vercel
 
-## Featured Projects
+## Featured Projects (selection)
 
 | Project | Stack | Link |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ npm test          # Vitest
 | `/Project` | Projects — client case studies |
 | `/Contact` | Contact — 3D scenes, details, and the contact form |
 
-`vercel.json` rewrites unknown paths to `/index.html` so clean URLs work on direct loads.
+Run npm run build to generate the discovery files, build the client, and prerender the four public routes plus 404.html. Deploy dist with clean URLs and no SPA fallback. The source template is for development. Inspect dist/*.html for the production source. Change project descriptions in src/content/work.js and update the last modification date in scripts/generate-sitemap.mjs when publishing substantive edits.
 
 ## Project Structure
 
@@ -76,7 +76,7 @@ src/
   Pages/             Home, About, Project, Contact
   App.jsx            app shell, navigation, routing, smooth scroll
   main.jsx           entry point with BrowserRouter and icon context
-vercel.json          SPA rewrite rule
+vercel.json          clean URL configuration
 ```
 
 ## Contact

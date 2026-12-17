@@ -1,33 +1,42 @@
 # Muhammad Bin Naveed
 
-> Full Stack MERN & Frontend Developer and AI-Augmented SEO, GEO & AEO Specialist based in Lahore, Pakistan, with 1+ year of experience building fast React, Node.js and interactive 3D web applications that rank on Google and get cited by AI search engines.
+Official site: https://muhammad-bin-naveed.vercel.app/
 
-## Core Services
-- Full-Stack Web Development (React.js, Node.js, Express.js, MongoDB, PHP integrations)
-- Interactive Frontend & 3D Web Experiences (Tailwind CSS, Framer Motion, Three.js, React Three Fiber)
-- Search & AI Visibility (Technical SEO, Generative Engine Optimization, Answer Engine Optimization)
-- Workflow Automation (Google APIs, PHP, REST APIs)
-- Production Deployment and Hosting (Vercel)
+Full-stack developer in Lahore, Pakistan serving local and international clients including the UK.
 
-## Notable Projects
-- [Click2Print](https://click2print.pk/): Printing services website built with React, Vite and a PHP backend.
-- [IQX World](https://iqx.world/): Digital agency website built with React, Vite and PHP server-side logic.
-- [Faizalam Faizi Portfolio](https://faizalamfaizi.com/): Personal portfolio built with the MERN stack.
-- [AI Transport Ltd](https://www.aitransportltd.co.uk/): UK transport and logistics website built with React, Vite and a PHP backend.
-
-## Experience & Education
-- MERN Stack Web Developer Intern — Click2Print.pk (6-month internship, completed May 2026)
-- MERN Stack Certification — EVS Training Institute, Lahore (January 2026)
-- BSCS — Rise Group of Colleges, Lahore (ongoing)
+## Services
+React and MERN web applications, interactive 3D interfaces, PHP and Google API automation, technical SEO and structured content for search and AI discovery.
 
 ## Pages
-- [Home](https://muhammad-bin-naveed.vercel.app/): Hero, skills, projects intro, FAQ
-- [About](https://muhammad-bin-naveed.vercel.app/About): Bio, skills, education, experience
-- [Projects](https://muhammad-bin-naveed.vercel.app/Project): Real-world client projects
-- [Contact](https://muhammad-bin-naveed.vercel.app/Contact): Contact form and social links
+- [Muhammad Bin Naveed | Full Stack MERN & AI SEO Developer](https://muhammad-bin-naveed.vercel.app/)
+- [About Muhammad Bin Naveed — Full Stack MERN & Frontend Developer | Skills & Experience](https://muhammad-bin-naveed.vercel.app/About)
+- [Projects by Muhammad Bin Naveed — Real-World MERN & Frontend Applications](https://muhammad-bin-naveed.vercel.app/Project)
+- [Contact Muhammad Bin Naveed — Hire a Full Stack MERN & Frontend Developer](https://muhammad-bin-naveed.vercel.app/Contact)
+
+## Project contributions
+- [Click2Print](https://click2print.pk/) — I connected more than 30 pages of services, pricing and samples with order requests for everything from documents to custom packaging. I built the interface in React and used PHP to process requests.
+- [Faiz Alam Faizi Portfolio](https://faizalamfaizi.com/) — For the original MERN portfolio, I paired React with an Express API and MongoDB. The practice now highlights legal work for software companies, including intellectual property and cybersecurity.
+- [AI Transport Ltd](https://www.aitransportltd.co.uk/) — UK customers can explore haulage and freight services before sending a transport inquiry. I connected the React interface to a PHP handler that processes each inquiry.
+- [IQX World](https://iqx.world/) — I built a React site presenting design, e-commerce and search services to UK businesses working with a remote team in Lahore. PHP handles incoming inquiries.
+- [FamilyCon 2026](https://familycon.org/) — I brought the dates, location and participation details for Lahore’s 36th annual family medicine conference onto one site for visiting delegates.
+- [NexChem](https://nexchem.pk/) — I organised the catalog by product family so industrial buyers can browse solvents, white oils, specialty lubricants and adhesives without searching by brand.
+- [International Human Rights Movement](https://internationalhumanrightsmovement.org/) — The Pakistan chapter presents its leadership, explains its advocacy work and offers a route to membership.
+- [IHRM Verification](https://verify.internationalhumanrightsmovement.org/) — I separated verification from the main membership site so visitors can check one card or document without going through the application process.
+- [GAAINS](https://gaains.com/) — The company introduces its investment advisory practice and explains mutual fund services for visitors in Pakistan.
+- [Tralionex](https://tralionex.pk/) — The Lahore team presents website development alongside business systems and visibility in search and AI answers.
+- [Tralionex Events](https://event.tralionex.pk/) — I built a workflow for organisers to request branded event pages. The Women Empowerment Ride page, for example, gives riders the event details and Lahore venue.
+- [Legal Bridge LLP](https://legalbridge.pk/) — The Lahore firm explains its legal services for local businesses, individuals and Pakistanis living abroad.
+- [LegalBridge Directory](https://legalbridge.com.pk/) — I designed the directory around two questions people ask before contacting a lawyer. Does this person cover my issue, and when are they available?
+- [H9CRM](https://h9crm.com/) — Small teams need to trace billed hours back to client work. H9CRM links lead tracking, project records, time entries and invoicing in one workflow.
+- [Boltmore](https://boltmore.com/) — Combat sports fans and athletes can discover fighters, training academies, events and community campaigns.
+- [Click2Print Pakistan](https://click2print.com.pk/) — This printing storefront introduces design and print services through visual examples of finished work.
+- [Elder Care Pakistan](https://eldercarepakistan.org/) — Families can explore home support and medical assistance options for older relatives.
+- [FarmStay](https://farmstay.pk/) — The Barki Road project presents farmhouse plot categories, payment details and a way to request project documents.
+- [Moringa Slimming Tea](https://moringaslimmingtea.com/) — The product page covers a 60 g loose tea pack and gives retail and wholesale buyers a direct inquiry channel.
+- [EcoPure](https://ecopure.com.pk/) — A product catalog groups pantry staples such as ghee and honey with natural oils and specialty products.
+- [Namewise](https://namewise.me/) — Corporate gift buyers can compare branded office essentials, tech accessories and reusable drinkware.
+- [Zara’s Organic](https://zaraorganic.com/) — A grocery storefront pairs a shopping cart with a focused range of desi ghee, Sidr honey and figs.
+- [OG News](https://ognews.pk/) — Urdu readers can navigate regional and international reporting by topic, including sports, entertainment and lifestyle.
 
 ## Contact
-- Email: muhammadbinnaveed01@gmail.com
-- Phone: +92 321 5081609
-- LinkedIn: https://www.linkedin.com/in/muhammad-bin-naveed-236409252
-- GitHub: https://github.com/muhammadbinnaveed01-oss
+muhammadbinnaveed01@gmail.com | https://muhammad-bin-naveed.vercel.app/Contact

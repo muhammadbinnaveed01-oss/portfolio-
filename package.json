@@ -5,13 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run generate:seo && vite build && npm run prerender",
     "preview": "vite preview",
     "lint": "eslint .",
     "optimize-models": "node scripts/optimize-glb.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "frames": "node scripts/extract-hero-frames.mjs"
+    "frames": "node scripts/extract-hero-frames.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "generate:seo": "node scripts/generate-sitemap.mjs && node scripts/generate-image-sitemap.mjs && node scripts/generate-llms.mjs",
+    "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "generate:image-sitemap": "node scripts/generate-image-sitemap.mjs",
+    "generate:llms": "node scripts/generate-llms.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
@@ -46,7 +51,7 @@
     "globals": "^17.4.0",
     "jsdom": "^29.1.1",
     "postcss": "^8.5.10",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.10",
     "vitest": "^4.1.5"

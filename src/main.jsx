@@ -1,11 +1,11 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { IconContext } from 'react-icons'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { hydrateRoot, createRoot } from "react-dom/client";
+import { IconContext } from "react-icons";
+import "./index.css";
+import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 
-createRoot(document.getElementById('root')).render(
+const app = (
   <StrictMode>
     <BrowserRouter>
       <IconContext.Provider
@@ -14,5 +14,9 @@ createRoot(document.getElementById('root')).render(
         <App />
       </IconContext.Provider>
     </BrowserRouter>
-  </StrictMode>,
-)
+  </StrictMode>
+);
+
+const root = document.getElementById("root");
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

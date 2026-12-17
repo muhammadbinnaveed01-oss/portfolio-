@@ -34,6 +34,7 @@ export default function LandingPage() {
   const recaptchaWidgetRef = useRef(null);
   const container1Ref = useRef(null);
   const container2Ref = useRef(null);
+  const mounted = useMediaQuery("all");
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
   // Explicitly render reCAPTCHA once its script is ready. This covers both a
@@ -186,7 +187,7 @@ const handleSubmit = async (e) => {
           {/* LEFT CONTENT */}
           <div className="space-y-4 sm:space-y-6 text-center md:text-left">
             <p className="text-purple-500 tracking-widest uppercase text-[10px] sm:text-sm">
-              Welcome to My World
+              <img src="/muhammad.webp" width="40" height="40" className="inline-block mr-3 rounded-full object-cover size-10" alt="Muhammad Bin Naveed" loading="lazy" />Welcome to My World
             </p>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
@@ -250,7 +251,7 @@ const handleSubmit = async (e) => {
       className="w-full h-60 sm:h-80 md:h-125 rounded-full overflow-hidden bg-purple-600/10 border border-white/60"
     >
       <Suspense fallback={<SceneFallback />}>
-        <ContactScene model="earth" containerRef={container2Ref} />
+        {mounted && <ContactScene model="earth" containerRef={container2Ref} />}
       </Suspense>
     </div>
 

@@ -24,7 +24,7 @@ describe('SEO', () => {
     expect(jsonLd().map((schema) => schema['@type'])).toEqual([
       'Person',
       'WebSite',
-      'FAQPage',
+      'FAQPage', 'Service', 'WebPage',
     ]);
   });
 
@@ -37,7 +37,7 @@ describe('SEO', () => {
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://muhammad-bin-naveed.vercel.app/About'
     );
-    expect(jsonLd().map((schema) => schema['@type'])).toEqual(['Person']);
+    expect(jsonLd().map((schema) => schema['@type'])).toEqual(['Person', 'FAQPage', 'WebPage']);
   });
 
   it('describes each project with its actual stack', () => {
@@ -50,7 +50,7 @@ describe('SEO', () => {
 
     expect(byName.Click2Print).toContain('PHP');
     expect(byName['IQX World']).toContain('PHP');
-    expect(byName['Faizalam Faizi Portfolio']).toContain('MERN');
+    expect(byName['Faiz Alam Faizi Portfolio']).toContain('MERN');
     expect(byName['AI Transport Ltd']).toContain('PHP');
   });
 });

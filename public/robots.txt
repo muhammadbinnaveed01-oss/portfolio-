@@ -1,26 +1,12 @@
 User-agent: *
 Allow: /
-
-# Block build artifacts and source maps
+Disallow: /admin/
+Disallow: /private/
+Disallow: /test/
+Disallow: /staging/
+Disallow: /drafts/
 Disallow: /assets/*.map
 
-# AI search & answer engines (GEO / AEO) — explicitly allowed
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
+Sitemap: https://muhammad-bin-naveed.vercel.app/sitemap-index.xml
 Sitemap: https://muhammad-bin-naveed.vercel.app/sitemap.xml
+Sitemap: https://muhammad-bin-naveed.vercel.app/image-sitemap.xml
