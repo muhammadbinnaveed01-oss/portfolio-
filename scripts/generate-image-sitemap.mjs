@@ -28,10 +28,10 @@ const images = {
     ["/project_logo/apps.webp", "Developer workspace"],
     ["/project_logo/fallback.jpg", "About page video poster"],
   ],
-  project: work.map(({ preview, name }) => [
-    preview,
-    name + " homepage preview",
-  ]),
+  project: [
+    profile,
+    ...work.map(({ preview, name }) => [preview, name + " homepage preview"]),
+  ],
 };
 writeFileSync(
   "public/image-sitemap.xml",

@@ -1,0 +1,199 @@
+.projectBanner {
+  background:
+    radial-gradient(ellipse at 72% 53%, #6635b6, transparent 44%),
+    linear-gradient(130deg, #170d32, #371570 62%, #100a24);
+}
+.botScene {
+  position: relative;
+  width: min(100%, 580px);
+  aspect-ratio: 1.36;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.botScene > img,
+.orbit {
+  position: absolute;
+  left: 21%;
+  width: 56%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 14%;
+  object-fit: cover;
+  object-position: 50% top;
+  border: 4px solid #d3c2ff88;
+  box-shadow: 0 0 60px #66dfff33;
+}
+.orbit {
+  left: 14%;
+  width: 70%;
+  top: 4%;
+  border: 1px solid #ffffff35;
+  box-shadow:
+    0 0 0 3cqw #ffffff06,
+    inset 0 0 4cqw #bb87ff44;
+}
+.projectBot {
+  position: absolute;
+  width: 26%;
+  left: 53%;
+  top: 27%;
+  filter: drop-shadow(0 6px 5px #10052a66);
+}
+.nod {
+  transform-origin: 91px 110px;
+  animation: nod 4s ease-in-out infinite;
+}
+.wave {
+  transform-origin: 125px 128px;
+  animation: wave 3s ease-in-out infinite;
+}
+.blink {
+  transform-origin: 91px 70px;
+  animation: blink 3.7s infinite;
+  filter: drop-shadow(0 0 4px #00cfff);
+}
+.hello {
+  position: absolute;
+  top: 16%;
+  left: 69%;
+  color: #24134a;
+  background: white;
+  border-radius: 3cqw 3cqw 3cqw 0;
+  padding: 1.1cqw 2.3cqw;
+  font-size: 3cqw;
+  font-weight: 750;
+  animation: greet 6s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+.techCube {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 25%;
+  background: linear-gradient(145deg, #413666, #0d0820 75%);
+  border: 1px solid #ffffff55;
+  box-shadow:
+    0 1cqw #110828,
+    0 2.5cqw 3cqw #0a042855,
+    inset 0 1px 4px #ffffff42;
+  font-size: 7cqw;
+  animation: floatCube 4s ease-in-out infinite;
+}
+.cube0 {
+  top: 7%;
+  left: 14%;
+  color: #5de2ff;
+}
+.cube1 {
+  top: 42%;
+  left: 1%;
+  color: #ff774a;
+  animation-delay: -1s;
+}
+.cube2 {
+  top: 72%;
+  left: 13%;
+  color: #97e776;
+  animation-delay: -2s;
+}
+.cube3 {
+  top: 34%;
+  right: 1%;
+  color: #62aeff;
+  animation-delay: -3s;
+}
+.cube4 {
+  top: 66%;
+  right: 10%;
+  color: #ffe565;
+  animation-delay: -1.5s;
+}
+.botScene button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 12px;
+  background: #14093499;
+  border: 1px solid #ffffff44;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+}
+@keyframes floatCube {
+  0%,
+  100% {
+    transform: perspective(400px) rotateY(-18deg) rotate(-9deg);
+  }
+  50% {
+    transform: perspective(400px) translateY(-1.8cqw) rotateY(20deg)
+      rotate(8deg);
+  }
+}
+@keyframes wave {
+  0%,
+  40%,
+  100% {
+    transform: rotate(14deg);
+  }
+  10%,
+  30% {
+    transform: rotate(-19deg);
+  }
+  20% {
+    transform: rotate(8deg);
+  }
+  65%,
+  85% {
+    transform: rotate(41deg);
+  }
+}
+@keyframes nod {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  25% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+}
+@keyframes blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.09);
+  }
+}
+@keyframes greet {
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+  15%,
+  55% {
+    transform: scale(1.06);
+  }
+}
+.botScene.still * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .botScene * {
+    animation: none;
+  }
+  .botScene button {
+    display: none;
+  }
+}

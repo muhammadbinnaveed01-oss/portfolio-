@@ -1,4 +1,11 @@
-import { ArrowRight, ArrowUpRight, Layers } from "lucide-react";
+import {
+  CircleAlert,
+  CircleCheck,
+  Lightbulb,
+  ArrowRight,
+  ArrowUpRight,
+  Layers,
+} from "lucide-react";
 import { work } from "../content/work";
 
 function ProjectCard({ project, number }) {
@@ -41,6 +48,31 @@ function ProjectCard({ project, number }) {
           <ArrowUpRight size={15} aria-hidden="true" />
         </span>
       </a>
+      <details className="mx-2 border-b border-purple-200/15 text-zinc-300">
+        <summary className="cursor-pointer py-3 text-sm font-semibold text-purple-200">
+          Project details<span className="sr-only"> for {name}</span>
+        </summary>
+        <dl className="pb-4">
+          {[
+            [CircleAlert, "Problem", project.problem, "text-amber-300"],
+            [CircleCheck, "Solution", project.solution, "text-emerald-300"],
+            [
+              Lightbulb,
+              "What visitors can do",
+              project.action,
+              "text-amber-300",
+            ],
+          ].map(([Icon, title, text, color]) => (
+            <div key={title} className="mb-3">
+              <dt className="flex items-center gap-2 font-semibold text-white">
+                <Icon size={17} className={color} />
+                {title}
+              </dt>
+              <dd className="pl-6 text-sm leading-relaxed">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </article>
   );
 }

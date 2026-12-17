@@ -1,5 +1,8 @@
 export const work = [
   {
+    "action": "Choose a print format and request a custom quote.",
+    "problem": "Print options can be hard to compare.",
+    "solution": "Group products by format with samples and quote requests.",
     "name": "Click2Print",
     "url": "https://click2print.pk/",
     "category": "Printing",
@@ -8,6 +11,9 @@ export const work = [
     "preview": "/previews/click2print.pk.webp"
   },
   {
+    "action": "Check the lawyer’s background in technology and corporate law.",
+    "problem": "Clients need to find relevant legal experience quickly.",
+    "solution": "Organise the profile around practice areas and credentials.",
     "name": "Faiz Alam Faizi Portfolio",
     "url": "https://faizalamfaizi.com/",
     "category": "Legal practice",
@@ -16,6 +22,9 @@ export const work = [
     "preview": "/previews/faizalamfaizi.com.webp"
   },
   {
+    "action": "Send a haulage inquiry for a specific delivery.",
+    "problem": "A freight quote depends on the type of shipment.",
+    "solution": "Pair each transport service with a direct inquiry route.",
     "name": "AI Transport Ltd",
     "url": "https://www.aitransportltd.co.uk/",
     "category": "Logistics",
@@ -24,6 +33,9 @@ export const work = [
     "preview": "/previews/www.aitransportltd.co.uk.webp"
   },
   {
+    "action": "Brief the team about a website or online store.",
+    "problem": "Remote clients need a clear way to brief the team.",
+    "solution": "Connect the agency’s service pages to a shared inquiry form.",
     "name": "IQX World",
     "url": "https://iqx.world/",
     "category": "Digital agency",
@@ -32,6 +44,9 @@ export const work = [
     "preview": "/previews/iqx.world.webp"
   },
   {
+    "action": "Check session times and register for the conference.",
+    "problem": "Delegates need to plan their visit before registering.",
+    "solution": "Bring dates, venue and programme together on the conference site.",
     "name": "FamilyCon 2026",
     "url": "https://familycon.org/",
     "category": "Medical conference",
@@ -40,6 +55,9 @@ export const work = [
     "preview": "/previews/familycon.org.webp"
   },
   {
+    "action": "Find the right class of solvent or lubricant.",
+    "problem": "Industrial buyers may know the material but not its brand.",
+    "solution": "Group chemicals by product family.",
     "name": "NexChem",
     "url": "https://nexchem.pk/",
     "category": "Industrial supplies",
@@ -48,6 +66,9 @@ export const work = [
     "preview": "/previews/nexchem.pk.webp"
   },
   {
+    "action": "Review the leadership team and apply for membership.",
+    "problem": "Potential members need to understand the organisation first.",
+    "solution": "Present leadership and advocacy alongside membership information.",
     "name": "International Human Rights Movement",
     "url": "https://internationalhumanrightsmovement.org/",
     "category": "Nonprofit",
@@ -56,6 +77,9 @@ export const work = [
     "preview": "/previews/internationalhumanrightsmovement.org.webp"
   },
   {
+    "action": "Enter a reference number to check a card or document.",
+    "problem": "Checking a document should not require a new application.",
+    "solution": "Provide a dedicated reference lookup.",
     "name": "IHRM Verification",
     "url": "https://verify.internationalhumanrightsmovement.org/",
     "category": "Verification",
@@ -64,6 +88,9 @@ export const work = [
     "preview": "/previews/verify.internationalhumanrightsmovement.org.webp"
   },
   {
+    "action": "Explore mutual funds and contact an adviser.",
+    "problem": "Investors need to distinguish advice from fund information.",
+    "solution": "Present advisory services and fund information separately.",
     "name": "GAAINS",
     "url": "https://gaains.com/",
     "category": "Financial services",
@@ -72,6 +99,9 @@ export const work = [
     "preview": "/previews/gaains.com.webp"
   },
   {
+    "action": "Choose a service and discuss a project with the team.",
+    "problem": "Clients may need a website, marketing support or both.",
+    "solution": "Offer distinct paths for development and marketing services.",
     "name": "Tralionex",
     "url": "https://tralionex.pk/",
     "category": "Technology",
@@ -80,6 +110,9 @@ export const work = [
     "preview": "/previews/tralionex.pk.webp"
   },
   {
+    "action": "Find the venue and registration details for a ride.",
+    "problem": "Each organiser needs a recognisable event page.",
+    "solution": "Give each event a branded page with its own attendance details.",
     "name": "Tralionex Events",
     "url": "https://event.tralionex.pk/",
     "category": "Event management",
@@ -88,6 +121,9 @@ export const work = [
     "preview": "/previews/event.tralionex.pk.webp"
   },
   {
+    "action": "Identify a practice area and request a consultation.",
+    "problem": "Local and overseas clients have different legal questions.",
+    "solution": "Group legal services by need and explain consultation options.",
     "name": "Legal Bridge LLP",
     "url": "https://legalbridge.pk/",
     "category": "Law firm",
@@ -96,6 +132,9 @@ export const work = [
     "preview": "/previews/legalbridge.pk.webp"
   },
   {
+    "action": "Compare lawyers and select someone to contact.",
+    "problem": "Expertise alone does not indicate availability.",
+    "solution": "Show practice areas and availability together.",
     "name": "LegalBridge Directory",
     "url": "https://legalbridge.com.pk/",
     "category": "Legal directory",
@@ -104,6 +143,9 @@ export const work = [
     "preview": "/previews/legalbridge.com.pk.webp"
   },
   {
+    "action": "Explore how a lead becomes a project and an invoice.",
+    "problem": "Teams need to trace billable time back to client work.",
+    "solution": "Link projects, time entries and invoices.",
     "name": "H9CRM",
     "url": "https://h9crm.com/",
     "category": "Business software",
@@ -112,6 +154,9 @@ export const work = [
     "preview": "/previews/h9crm.com.webp"
   },
   {
+    "action": "Look up fighters and discover upcoming competitions.",
+    "problem": "Athletes need a place to find both training and competition.",
+    "solution": "Bring academy profiles and events into one community.",
     "name": "Boltmore",
     "url": "https://boltmore.com/",
     "category": "Combat sports",
@@ -120,6 +165,9 @@ export const work = [
     "preview": "/previews/boltmore.com.webp"
   },
   {
+    "action": "Browse print examples before contacting the shop.",
+    "problem": "Print buyers need to visualise the finished product.",
+    "solution": "Show examples alongside the available print services.",
     "name": "Click2Print Pakistan",
     "url": "https://click2print.com.pk/",
     "category": "Print services",
@@ -128,6 +176,9 @@ export const work = [
     "preview": "/previews/click2print.com.pk.webp"
   },
   {
+    "action": "Compare care options for an older relative.",
+    "problem": "Families need to distinguish home support from medical care.",
+    "solution": "Explain each care option in its own section.",
     "name": "Elder Care Pakistan",
     "url": "https://eldercarepakistan.org/",
     "category": "Community care",
@@ -136,6 +187,9 @@ export const work = [
     "preview": "/previews/eldercarepakistan.org.webp"
   },
   {
+    "action": "Review payment terms and request project documents.",
+    "problem": "Buyers need more than photographs to evaluate a plot.",
+    "solution": "Pair plot categories with payment information and document requests.",
     "name": "FarmStay",
     "url": "https://farmstay.pk/",
     "category": "Real estate",
@@ -144,6 +198,9 @@ export const work = [
     "preview": "/previews/farmstay.pk.webp"
   },
   {
+    "action": "Check the 60 g pack or ask about a wholesale order.",
+    "problem": "Retail shoppers and wholesale buyers need different order sizes.",
+    "solution": "Present pack details alongside a bulk inquiry route.",
     "name": "Moringa Slimming Tea",
     "url": "https://moringaslimmingtea.com/",
     "category": "Specialty tea",
@@ -152,6 +209,9 @@ export const work = [
     "preview": "/previews/moringaslimmingtea.com.webp"
   },
   {
+    "action": "Browse honey, ghee and oils by category.",
+    "problem": "A broad grocery range can slow down product discovery.",
+    "solution": "Separate pantry essentials from oils and specialty goods.",
     "name": "EcoPure",
     "url": "https://ecopure.com.pk/",
     "category": "Organic products",
@@ -160,6 +220,9 @@ export const work = [
     "preview": "/previews/ecopure.com.pk.webp"
   },
   {
+    "action": "Shortlist customised gifts for a company event.",
+    "problem": "Gift buyers need to compare options across budgets and uses.",
+    "solution": "Group branded products by everyday use.",
     "name": "Namewise",
     "url": "https://namewise.me/",
     "category": "Corporate gifts",
@@ -168,6 +231,9 @@ export const work = [
     "preview": "/previews/namewise.me.webp"
   },
   {
+    "action": "Select groceries and review the cart before ordering.",
+    "problem": "Shoppers need a short route from browsing to ordering.",
+    "solution": "Connect a focused grocery catalog to a shopping cart.",
     "name": "Zara’s Organic",
     "url": "https://zaraorganic.com/",
     "category": "Groceries",
@@ -176,6 +242,9 @@ export const work = [
     "preview": "/previews/zaraorganic.com.webp"
   },
   {
+    "action": "Jump straight to Urdu sports or international coverage.",
+    "problem": "Readers need to find relevant stories in a changing feed.",
+    "solution": "Organise Urdu reporting by region and topic.",
     "name": "OG News",
     "url": "https://ognews.pk/",
     "category": "Urdu journalism",
