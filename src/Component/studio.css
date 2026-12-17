@@ -79,7 +79,6 @@
     0 0 0 4px #211633,
     0 0 0 5px #8159ad;
 }
-.frame img,
 .frame input,
 .studioGrid a img,
 .stages img {
@@ -89,26 +88,11 @@
   height: 100%;
   object-fit: cover;
 }
-.frame img {
-  clip-path: inset(0 0 0 var(--split));
-  object-position: top;
-}
+
 .frame input {
   opacity: 0;
   cursor: ew-resize;
   touch-action: pan-y;
-}
-.draft {
-  padding: 3%;
-  font: 2.1cqw/1.7 Arial;
-}
-.draft hr {
-  margin: 2% 0 5%;
-  opacity: 0.3;
-}
-.draft strong {
-  display: block;
-  font-size: 4cqw;
 }
 .divider {
   position: absolute;
@@ -506,12 +490,25 @@
 .workCompare button:hover {
   text-decoration: underline;
 }
-.workCompare .draft {
-  font-size: 2.6cqw;
-}
-.workCompare .draft strong {
-  margin-top: 10%;
-}
 .process > p {
   min-height: 4.7em;
 }
+
+.heroPreview {
+  position:absolute; inset:0;
+  display:grid; grid-template-columns:44% 56%; align-items:center;
+  padding:0 3cqw 0 5cqw; color:white;
+}
+.plainHero {background:#191725;color:#f5f3ff}
+.heroPreview.projectBanner {clip-path:inset(0 0 0 var(--split))}
+.heroPreview strong {display:block;font-size:4.45cqw;line-height:1.16;letter-spacing:-.035em}
+.heroPreview.projectBanner strong span {color:#d9bdff}
+.heroPreview p {font-size:2.18cqw;line-height:1.45;margin:2.5cqw 0;color:#e2dfef}
+.heroPreview b {display:inline-block;font-size:2.1cqw;background:#494557;padding:1.2cqw 2cqw;border-radius:1cqw}
+.heroPreview.projectBanner b {background:#7c3aed}
+.heroPreview .botScene button {display:none}
+.heroPreview .botScene>img {border-width:0.65cqw}
+.plainHero .botScene>img {box-shadow:none;border:0}
+.workCompare[data-static="true"] .botScene * {animation-play-state:paused}
+.workCompare .frame input {cursor:ew-resize}
+.workCompare .divider svg {width:clamp(22px,6cqw,32px);height:auto;padding:4px}

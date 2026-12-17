@@ -19,7 +19,6 @@ const images = {
       "/studio/" + file,
       file.replace(".webp", "").replaceAll("-", " "),
     ]),
-    ["/previews/click2print.pk.webp", "Click2Print design comparison"],
     profile,
     ["/og-image.webp", "Developer portfolio"],
     ["/project_logo/mobilehero.webp", "Mobile introduction"],

@@ -2,35 +2,42 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
 import { ArrowDownLeft, ArrowDownRight, ChevronsLeftRight } from "lucide-react";
+import ProjectBot from "./ProjectBot";
 import "./studio.css";
+
+function HeroPreview({ animated = false }) {
+  return (
+    <div aria-hidden="true" inert className={"heroPreview " + (animated ? "projectBanner" : "plainHero")}>
+      <div>
+        <strong>Real Projects.<br/><span>Real Problems.</span><br/>Real Solutions</strong>
+        <p>I build websites that help people compare services, verify documents and request quotes.</p>
+        <b>View Projects</b>
+      </div>
+      {animated ? <ProjectBot /> : (
+        <div className="botScene">
+          <img src="/muhammad.webp" alt="" width="300" height="300" loading="lazy" />
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Comparison() {
   const [split, setSplit] = useState(50);
   return (
-    <figure className="workCompare">
+    <figure className="workCompare" data-static={split === 100}>
       <figcaption className="flex justify-between items-center mb-3">
-        <button type="button" onClick={() => setSplit(100)} aria-label="Before — sample draft">
+        <button type="button" onClick={() => setSplit(100)} aria-label="Before — static portrait">
           Before <ArrowDownRight size={20} aria-hidden="true" />
         </button>
-        <button type="button" onClick={() => setSplit(0)} aria-label="After — published homepage">
+        <button type="button" onClick={() => setSplit(0)} aria-label="After — animated robot and technology icons">
           <ArrowDownLeft size={20} aria-hidden="true" /> After
         </button>
       </figcaption>
       <div className="frame" style={{ "--split": split + "%" }}>
-        <div className="draft">
-          <b>Click2Print</b>
-          <hr />
-          <strong>Welcome to our website</strong>Printing · Signage · Packaging
-          · Branding
-          <br />
-          About us · Services · Gallery · Contact
-        </div>
-        <img
-          src="/previews/click2print.pk.webp"
-          alt="Click2Print homepage with printing services and quote request"
-          loading="lazy"
-        />
-        <span className="divider">
+        <HeroPreview />
+        <HeroPreview animated />
+        <span className="divider" hidden={split === 0 || split === 100}>
           <ChevronsLeftRight />
         </span>
         <input
@@ -46,7 +53,7 @@ function Comparison() {
         className="block w-full mt-5"
         type="range"
         value={100 - split}
-        aria-label="Compare the Click2Print sample draft and live design"
+        aria-label="Compare the static and animated Projects hero"
         aria-valuetext={100 - split + "% after"}
         onChange={(e) => setSplit(100 - Number(e.target.value))}
       />
