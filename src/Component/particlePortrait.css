@@ -1,0 +1,43 @@
+.portraitStudio {
+  position: relative;
+  width: min(100%, 330px);
+  margin: auto;
+  aspect-ratio: 9 / 16;
+  background: black;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #b495ff55, 0 10px 54px #6c37db30;
+}
+.portraitStudio img, .portraitStudio canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: auto;
+  height: auto;
+}
+.portraitStudio canvas { cursor: pointer; }
+.portraitStudio:not([data-phase]) :is(canvas,label,button),
+.portraitStudio[data-custom="true"] label,
+.portraitStudio[data-phase="playing"] button,
+.portraitStudio:not([data-phase="done"]) .portraitCompanion,
+.portraitStudio[data-custom="true"] .portraitCompanion { display: none; }
+.portraitStudio label, .portraitStudio button {
+  position: absolute;
+  padding: 10px 15px;
+  font: 600 13px/1.35 system-ui;
+  border-radius: 30px;
+  background: #191624;
+  border: 1px solid #a98ae477;
+  color: white;
+  cursor: pointer;
+}
+.portraitStudio label { left: 14px; top: 14px; overflow: hidden; }
+.portraitStudio input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+.portraitStudio label:focus-within { outline: 2px solid white; }
+.portraitStudio button { bottom: 8%; left: 50%; transform: translateX(-50%); }
+.portraitStudio output { position:absolute; top: 68px; left:14px; color:white; }
+.portraitCompanion { position:absolute; width:35%; left:66%; top:46%; pointer-events:none; }
+@media (prefers-reduced-motion: reduce) {
+  .portraitCompanion * { animation: none; }
+}
+

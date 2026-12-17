@@ -1,0 +1,162 @@
+// Self-contained so the recording page can inline the same renderer.
+export function mountPortrait(container) {
+  const canvas = container.querySelector("canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const input = container.querySelector("input");
+  const action = container.querySelector("button");
+  const status = container.querySelector("output");
+  const original = container.querySelector("img");
+  const width = canvas.width, height = canvas.height;
+  const count = 15000;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame, photo, dust, atlas, version = 0, visible = false;
+
+  function clear() {
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function prepare(image) {
+    const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+    const w = Math.round(image.naturalWidth * scale);
+    const h = Math.round(image.naturalHeight * scale);
+    const nextPhoto = document.createElement("canvas");
+    nextPhoto.width = width;
+    nextPhoto.height = height;
+    const source = nextPhoto.getContext("2d");
+    source.drawImage(image, (width-w)/2, (height-h)/2, w, h);
+    const pixels = source.getImageData(0, 0, width, height).data;
+    const candidates = new Uint32Array(width * height);
+    let n = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i+3] > 24) candidates[n++] = i / 4;
+    }
+    if (!n) throw new Error("Empty image");
+
+    photo = nextPhoto;
+    // Cache each colored glow once, avoiding thousands of gradients per frame.
+    atlas = document.createElement("canvas");
+    atlas.width = 125 * 16;
+    atlas.height = 120 * 16;
+    const brush = atlas.getContext("2d");
+    dust = new Float32Array(count * 6);
+    for (let i = 0; i < count; i++) {
+      const pixel = candidates[Math.floor((i + Math.random()) * n / count)];
+      const k = i * 6;
+      dust[k] = pixel % width;
+      dust[k+1] = Math.floor(pixel / width);
+      dust[k+2] = Math.random() * width;
+      dust[k+3] = height - 5 - Math.random() ** 3 * 65;
+      dust[k+4] = Math.random() * .22;
+      dust[k+5] = Math.random() * Math.PI * 2;
+      const p = pixel * 4;
+      brush.fillStyle = "rgb(" + pixels[p] + "," + pixels[p+1] + "," + pixels[p+2] + ")";
+      const x = i % 125 * 16, y = Math.floor(i / 125) * 16;
+      brush.globalAlpha = .12;
+      brush.fillRect(x+2, y+2, 12, 12);
+      brush.globalAlpha = .32;
+      brush.fillRect(x+4, y+4, 8, 8);
+      brush.globalAlpha = 1;
+      brush.fillRect(x+6, y+6, 4, 4);
+    }
+  }
+
+  function paint(t) {
+    clear();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = Math.min(1, (1-t)*8);
+    for (let i = 0; i < count; i++) {
+      const k = i*6;
+      const u = Math.max(0, Math.min(1, (t-dust[k+4]) / .68));
+      const ease = u*u*(3-2*u);
+      const swirl = 4 * ease * (1-ease);
+      const phase = dust[k+5] + u*9;
+      const x = dust[k+2] + (dust[k]-dust[k+2])*ease + swirl*(130*Math.sin(phase)+50*Math.sin(u*12));
+      const y = dust[k+3] + (dust[k+1]-dust[k+3])*ease + swirl*86*Math.cos(phase);
+      ctx.drawImage(atlas, i%125*16, Math.floor(i/125)*16, 16, 16, Math.round(x)-8, Math.round(y)-8, 16, 16);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    // Resolve sparse samples into the full-resolution, unfiltered photograph.
+    ctx.globalAlpha = Math.max(0, Math.min(1, (t-.8)*5));
+    ctx.drawImage(photo, 0, 0);
+    ctx.globalAlpha = 1;
+  }
+
+  function finish() {
+    clear();
+    ctx.drawImage(photo, 0, 0);
+    container.dataset.phase = "done";
+    action.textContent = "Replay";
+  }
+
+  function play() {
+    if (!photo || container.dataset.phase === "playing") return;
+    container.dataset.phase = "playing";
+    const start = performance.now();
+    function animate(now) {
+      const t = Math.max(0, (now-start)/5200);
+      if (t >= 1) return finish();
+      paint(t);
+      frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  async function load(image, custom) {
+    const token = ++version;
+    try {
+      await image.decode();
+      if (token !== version) return;
+      prepare(image);
+      cancelAnimationFrame(frame);
+      status.textContent = "";
+      container.dataset.custom = String(custom);
+      container.dataset.phase = "ready";
+      action.textContent = "Play · Space";
+      paint(0);
+      if (!custom && reduced.matches) finish();
+      else if (!custom && visible) play();
+    } catch {
+      if (token === version) status.textContent = "Choose a different photo.";
+    }
+  }
+
+  async function upload() {
+    const file = input.files[0];
+    if (!file) return;
+    input.blur();
+    const image = new Image();
+    image.src = URL.createObjectURL(file);
+    try { await load(image, true); }
+    finally { URL.revokeObjectURL(image.src); input.value = ""; }
+  }
+
+  function key(event) {
+    if (!visible || !photo || event.code !== "Space" || event.repeat ||
+      event.target.closest("input,button,a,summary,textarea,select,[contenteditable]")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    play();
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && original && container.dataset.custom === "false" && container.dataset.phase === "ready") play();
+  }, { threshold: .25 });
+  observer.observe(canvas);
+  input.addEventListener("change", upload);
+  action.addEventListener("click", play);
+  canvas.addEventListener("click", play);
+  window.addEventListener("keydown", key, true);
+  if (original) load(original, false);
+  return () => {
+    version++;
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    input.removeEventListener("change", upload);
+    action.removeEventListener("click", play);
+    canvas.removeEventListener("click", play);
+    window.removeEventListener("keydown", key, true);
+  };
+}
+

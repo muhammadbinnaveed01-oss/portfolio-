@@ -37,7 +37,7 @@
   position: absolute;
   width: 23%;
   left: 58%;
-  top: 27%;
+  top: 36%;
   filter: drop-shadow(0 6px 5px #10052a66);
 }
 .nod {
@@ -55,7 +55,7 @@
 }
 .hello {
   position: absolute;
-  top: 16%;
+  top: 24%;
   left: 69%;
   color: #24134a;
   background: white;

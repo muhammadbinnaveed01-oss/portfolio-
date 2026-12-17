@@ -1,3 +1,4 @@
+import ParticlePortrait from "../Component/ParticlePortrait.jsx";
 import React from "react";
 import SEO from "../Component/SEO";
 import {
@@ -76,24 +77,6 @@ const Skilldata = [
   return (
     <div className="relative w-full min-h-screen overflow-hidden text-white bg-black">
       <SEO page="about" />
-      {/* Video Background */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-        poster="/project_logo/fallback.jpg"
-      >
-        <source src="/project_logo/img.webm" type="video/webm" />
-      </video>
-
-      {/* Main Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-purple-950/75 to-blue-950/70" />
-
-      {/* Soft Cosmic Glow — removed to reduce visual noise */}
-
       {/* Content */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20">
         <div className="max-w-6xl mx-auto">
@@ -180,19 +163,7 @@ const Skilldata = [
       </div>
     </div>
 
-    {/* RIGHT IMAGE */}
-    <div className="relative group">
-      
-      {/* Glow Effect */}
-      <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-blue-500/20 blur-2xl rounded-2xl opacity-70 group-hover:opacity-100 transition" />
-
-      <img
-        src="/muhammad.webp" width="700" height="700" loading="eager"
-        alt="Muhammad Bin Naveed in a blue pinstripe suit"
-        className="relative rounded-2xl w-full h-full object-cover border border-white/10 shadow-lg"
-      />
-
-    </div>
+    <ParticlePortrait />
 
   </div>
 

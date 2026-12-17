@@ -21,7 +21,6 @@ const images = {
   ],
   about: [
     profile,
-    ["/project_logo/fallback.jpg", "About page video poster"],
   ],
   project: [
     profile,

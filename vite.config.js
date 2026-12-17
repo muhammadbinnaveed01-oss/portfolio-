@@ -18,6 +18,10 @@ export default defineConfig({
         routes.delete("/404");
         server.middlewares.use((req, res, next) => {
           const path = new URL(req.url, "http://localhost").pathname;
+          if (path === "/portrait-studio" || path === "/portrait-studio.html") {
+            req.url = "/portrait-studio.html";
+            return next();
+          }
           if (routes.has(path) || path === "/index.html") return next();
           if (path.endsWith("/") && routes.has(path.slice(0, -1))) {
             res.writeHead(308, { Location: path.slice(0, -1) });
