@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   FaReact,
   FaHtml5,
@@ -26,19 +26,34 @@ export default function ProjectBot() {
           <Icon />
         </span>
       ))}
+      <WavingBot />
+      <span className="hello">Hi there!</span>
+      <button
+        aria-label={paused ? "Play animation" : "Pause animation"}
+        onClick={() => setPaused(!paused)}
+      >
+        {paused ? <Play size={16} /> : <Pause size={16} />}
+      </button>
+    </div>
+  );
+}
+
+export function WavingBot({ className = "projectBot" }) {
+  const prefix = useId();
+  return (
       <svg
-        className="projectBot"
+        className={className}
         viewBox="0 0 200 200"
         role="img"
-        aria-label="A little robot waving hello from Muhammad’s shoulder"
+        aria-label="A little robot waving hello"
       >
         <defs>
-          <linearGradient id="metal" x2="0.35" y2="1">
+          <linearGradient id={prefix + "-metal"} x2="0.35" y2="1">
             <stop stopColor="white" />
             <stop offset=".52" stopColor="#dfefff" />
             <stop offset="1" stopColor="#8594bc" />
           </linearGradient>
-          <radialGradient id="visor" cy=".3">
+          <radialGradient id={prefix + "-visor"} cy=".3">
             <stop stopColor="#214468" />
             <stop offset="1" stopColor="#050c21" />
           </radialGradient>
@@ -51,7 +66,7 @@ export default function ProjectBot() {
           fill="#090c32"
           opacity=".45"
         />
-        <g fill="url(#metal)" stroke="#172345" strokeWidth="3">
+        <g fill={"url(#" + prefix + "-metal)"} stroke="#172345" strokeWidth="3">
           <rect
             x="38"
             y="121"
@@ -104,7 +119,7 @@ export default function ProjectBot() {
               width="114"
               height="69"
               rx="31"
-              fill="url(#visor)"
+              fill={"url(#" + prefix + "-visor)"}
               stroke="#63eaff"
             />
             <g className="blink" fill="#65faff" stroke="none">
@@ -120,13 +135,5 @@ export default function ProjectBot() {
           </g>
         </g>
       </svg>
-      <span className="hello">Hi there!</span>
-      <button
-        aria-label={paused ? "Play animation" : "Pause animation"}
-        onClick={() => setPaused(!paused)}
-      >
-        {paused ? <Play size={16} /> : <Pause size={16} />}
-      </button>
-    </div>
   );
 }

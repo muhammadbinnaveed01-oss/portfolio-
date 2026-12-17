@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import ScrollCue from "./ScrollCue";
 import React from "react";
 
 export default function MobileHero() {
   return (
     <div
-      className="relative flex flex-col items-center text-center space-y-8 py-30 px-4"
+      className="relative flex flex-col items-center text-center space-y-8 pt-24 pb-12 px-4"
       style={{
         backgroundImage: "url(/project_logo/mobilehero.webp)",
         backgroundSize: "cover",
@@ -16,7 +17,7 @@ export default function MobileHero() {
       <div className="absolute inset-0 bg-black/60" />
 
       {/* CONTENT */}
-      <div className="relative z-10 flex flex-col items-center text-center space-y-8">
+      <div className="relative z-10 flex flex-col items-center text-center space-y-6">
 
         {/* PROFILE */}
         <motion.div
@@ -54,6 +55,7 @@ export default function MobileHero() {
         >
           View Projects
         </Link>
+        <ScrollCue />
 
       </div>
     </div>

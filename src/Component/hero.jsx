@@ -7,6 +7,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import ScrollCue from "./ScrollCue";
 import heroFrames from "./heroFrames.json";
 import {
   coverRect,
@@ -242,7 +243,7 @@ export default function Hero() {
         />
 
         {/* Text: left column on laptop+, bottom-centred on tablet (ring sits centre) */}
-        <div className="relative z-10 flex h-full items-end justify-center px-8 pb-16 lg:items-center lg:justify-start lg:px-16 lg:pb-0">
+        <div className="relative z-10 flex h-full items-end justify-center px-8 pb-28 lg:items-center lg:justify-start lg:px-16 lg:pb-0">
           <div className="mx-auto w-full max-w-7xl">
             <div className="grid max-w-xl lg:max-w-[46%] mx-auto lg:mx-0">
               {HERO_STAGES.map((stage, i) => (
@@ -256,6 +257,10 @@ export default function Hero() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-6 z-20 flex justify-center">
+          <ScrollCue hero={sectionRef} />
         </div>
 
         {/* Photo anchored to the ring in the video frame */}
