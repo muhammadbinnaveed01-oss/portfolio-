@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-portrait.mjs && npm run generate:seo && vite build && npm run prerender",
+    "build": "node scripts/prepare-media.mjs && node scripts/generate-portrait.mjs && npm run generate:seo && vite build && node scripts/production-assets.mjs && npm run prerender",
     "preview": "vite preview",
     "lint": "eslint .",
     "optimize-models": "node scripts/optimize-glb.mjs",

@@ -15,7 +15,7 @@ export default function ProjectBot({ preview = false }) {
     <div className={"botScene " + (paused ? "still" : "")}>
       <div className="orbit" />
       <img
-        src="/muhammad.webp"
+        src={preview ? "/portrait-320.webp" : "/muhammad.webp"}
         alt="Muhammad Bin Naveed"
         width="300"
         height="300"

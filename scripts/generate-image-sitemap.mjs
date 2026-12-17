@@ -8,16 +8,17 @@ const previews = work.map(({ preview, name }) => [
   name + " homepage preview",
 ]);
 const images = {
-  contact: [profile],
+  contact: [["/portrait-128.webp", "Muhammad Bin Naveed"]],
   home: [
     ...previews,
     ...readdirSync("public/studio").map((file) => [
-      "/studio/" + file,
+      (file.startsWith("service-hero-") ? "/thumbs/" : "/studio/") + file,
       file.replace(".webp", "").replaceAll("-", " "),
     ]),
     profile,
     ["/og-image.webp", "Developer portfolio"],
-    ["/project_logo/mobilehero.webp", "Mobile introduction"],
+    ["/portrait-320.webp", "Muhammad Bin Naveed"],
+    ["/mobile-intro.webp", "Mobile introduction"],
   ],
   about: [
     profile,

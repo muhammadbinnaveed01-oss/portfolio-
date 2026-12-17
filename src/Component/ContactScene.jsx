@@ -13,9 +13,7 @@ import { Box3, Vector3 } from "three";
 
 // ── Shared DRACOLoader instance — reused across both models ──
 const dracoLoader = new DRACOLoader();
-// Use the Draco decoder WASM from Three.js's own CDN copy (no extra download)
-dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
-dracoLoader.preload();
+dracoLoader.setDecoderPath(import.meta.env.DEV ? "/node_modules/three/examples/jsm/libs/draco/gltf/" : "/draco/");
 
 // ── GLTFLoader factory that attaches the shared DRACOLoader ──
 function createGLTFLoader() {

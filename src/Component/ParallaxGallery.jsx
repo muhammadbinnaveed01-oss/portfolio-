@@ -15,7 +15,7 @@ function HeroPreview({ animated = false }) {
       </div>
       {animated ? <ProjectBot preview /> : (
         <div className="botScene">
-          <img src="/muhammad.webp" alt="" width="300" height="300" loading="lazy" />
+          <img src="/portrait-320.webp" alt="" width="300" height="300" loading="lazy" />
         </div>
       )}
     </div>

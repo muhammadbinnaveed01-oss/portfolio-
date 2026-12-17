@@ -191,11 +191,18 @@ p {
     scroll-behavior: auto !important;
   }
 }
-img[src="/muhammad.webp"] {
+@media (max-width: 767px) {
+  #mobile-intro { background: center / cover url("/mobile-intro.webp"); }
+}
+img[src="/muhammad.webp"], img[src^="/portrait-"] {
   background: radial-gradient(circle at 50% 36%, #53c4df, #325092 62%, #231242);
 }
 @media (min-width: 768px) {
   .heroCanvas { background: url("/hero_frames/frame_000.webp") 70% center / cover; }
+}
+
+.motion-away *, .motion-away *::before, .motion-away *::after {
+  animation-play-state: paused !important;
 }
 
 /* Keep animation controls available to keyboard and screen reader users. */

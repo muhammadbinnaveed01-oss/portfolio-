@@ -10,6 +10,7 @@ export default function OrbitSnake({ paused }) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const track = useRef(null);
   const body = useRef(null);
+  const samples = useRef(null);
   const star = useRef(null);
   const progress = useRef(.23);
   const target = useRef(0);
@@ -20,7 +21,18 @@ export default function OrbitSnake({ paused }) {
   useEffect(() => {
     const path = track.current;
     const length = path.getTotalLength();
-    const point = t => path.getPointAtLength(wrap(t) * length);
+    // Cache the geometry once so each segment only needs linear interpolation.
+    function point(t) {
+      const size = 512;
+      if (!samples.current) {
+        samples.current = Array.from({ length: size }, (_, i) => path.getPointAtLength(length * i / size));
+      }
+      const index = wrap(t) * size;
+      const i = Math.floor(index);
+      const a = samples.current[i];
+      const b = samples.current[(i + 1) % size];
+      return { x: a.x + (b.x - a.x) * (index - i), y: a.y + (b.y - a.y) * (index - i) };
+    }
     const parts = Array.from(body.current.children);
     function draw() {
       parts.forEach((part, i) => {
@@ -34,12 +46,11 @@ export default function OrbitSnake({ paused }) {
         part.setAttribute("transform", transform);
       });
     }
-    draw();
     if (playing) {
       const p = point(target.current);
       star.current.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
     }
-    if (paused || (reduced && !playing)) return;
+    if (paused || (reduced && !playing)) { draw(); return; }
     let frame, last;
     function tick(time) {
       if (last == null) last = time;
@@ -53,7 +64,10 @@ export default function OrbitSnake({ paused }) {
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
       last = undefined;
-      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+      if (entry.isIntersecting) {
+        draw();
+        frame = requestAnimationFrame(tick);
+      }
     });
     observer.observe(path.ownerSVGElement);
     return () => {

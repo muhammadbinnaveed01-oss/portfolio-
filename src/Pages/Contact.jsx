@@ -35,12 +35,36 @@ export default function LandingPage() {
   const recaptchaWidgetRef = useRef(null);
   const container1Ref = useRef(null);
   const container2Ref = useRef(null);
-  const mounted = useMediaQuery("all");
+  const [earthReady, setEarthReady] = useState(false);
+  const [captchaReady, setCaptchaReady] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.target === container2Ref.current) setEarthReady(true);
+        else setCaptchaReady(true);
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px" });
+    observer.observe(container2Ref.current);
+    observer.observe(recaptchaBoxRef.current);
+    return () => observer.disconnect();
+  }, []);
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
   // Explicitly render reCAPTCHA once its script is ready. This covers both a
   // direct /Contact load (script still downloading) and SPA navigation (API ready).
   useEffect(() => {
+    if (!captchaReady) return;
+    if (!window.grecaptcha?.render && !document.getElementById("contact-captcha")) {
+      window.onRecaptchaLoad = () => window.dispatchEvent(new Event("recaptcha-ready"));
+      const script = document.createElement("script");
+      script.id = "contact-captcha";
+      script.src = "https://www.google.com/recaptcha/api.js?render=explicit&onload=onRecaptchaLoad";
+      script.async = true;
+      script.onerror = () => script.remove();
+      document.head.append(script);
+    }
     let cancelled = false;
     let pollId;
     let timeoutId;
@@ -106,7 +130,7 @@ export default function LandingPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [captchaReady]);
 
   const scrollToForm = (event) => {
     event.preventDefault();
@@ -188,7 +212,7 @@ const handleSubmit = async (e) => {
           {/* LEFT CONTENT */}
           <div className="space-y-4 sm:space-y-6 text-center md:text-left">
             <p className="text-purple-500 tracking-widest uppercase text-[10px] sm:text-sm">
-              <img src="/muhammad.webp" width="40" height="40" className="inline-block mr-3 rounded-full object-cover size-10" alt="Muhammad Bin Naveed" loading="lazy" />Welcome to My World
+              <img src="/portrait-128.webp" width="40" height="40" className="inline-block mr-3 rounded-full object-cover size-10" alt="Muhammad Bin Naveed" loading="lazy" />Welcome to My World
             </p>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
@@ -251,7 +275,7 @@ const handleSubmit = async (e) => {
       className="w-full h-60 sm:h-80 md:h-125 rounded-full overflow-hidden bg-purple-600/10 border border-white/60"
     >
       <Suspense fallback={<SceneFallback />}>
-        {mounted && <ContactScene model="earth" containerRef={container2Ref} />}
+        {earthReady && <ContactScene model="earth" containerRef={container2Ref} />}
       </Suspense>
     </div>
 
@@ -332,7 +356,7 @@ const handleSubmit = async (e) => {
       {/* FORM */}
       <div className="bg-linear-to-br from-black/60 via-black/40 to-purple-900/10 border border-white/10 rounded-2xl shadow-2xl p-5 sm:p-8 backdrop-blur-xl">
 
-        <form className="space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
+        <form className="space-y-4 sm:space-y-5" onFocus={() => setCaptchaReady(true)} onSubmit={handleSubmit}>
 
           <div>
             <label htmlFor="name" className="sr-only">Your Name</label>

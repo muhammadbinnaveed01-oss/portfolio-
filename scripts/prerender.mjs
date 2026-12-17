@@ -16,6 +16,17 @@ const vite = await createServer({
 try {
   const { default: App } = await vite.ssrLoadModule("/src/App.jsx");
   const template = readFileSync("dist/index.html", "utf8");
+  // Catch accidental global third-party scripts and missing production media.
+  assert(!template.includes("recaptcha/api.js"), "Load CAPTCHA only on form demand");
+  const sitemap = readFileSync("dist/image-sitemap.xml", "utf8");
+  for (const [, url] of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
+    assert(existsSync("dist" + decodeURI(new URL(url).pathname)), url);
+  }
+  for (const file of ["draco/draco_decoder.wasm", "draco/draco_wasm_wrapper.js",
+    "earth_optimized.glb", "vintage_telephone.optimized.glb", "hero_frames/frame_000.webp"]) {
+    assert(existsSync("dist/" + file), file);
+  }
+  const chunks = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
   for (const [key, meta] of Object.entries(PAGE_META)) {
     const path = new URL(meta.canonical).pathname;
     const errors = [];
@@ -50,6 +61,17 @@ try {
       poster.media = "(min-width: 768px)";
       poster.href = "/hero_frames/frame_000.webp";
       doc.head.append(poster);
+    }
+    // Start the matching route in parallel with the runtime, never another route or 3D scene.
+    if (key !== "missing") {
+      const page = path === "/" ? "Home" : path.slice(1);
+      const chunk = chunks["src/Pages/" + page + ".jsx"];
+      assert(chunk, "Missing page chunk for " + page);
+      const preload = doc.createElement("link");
+      preload.rel = "modulepreload";
+      preload.crossOrigin = "";
+      preload.href = "/" + chunk.file;
+      doc.head.append(preload);
     }
     applySEO(doc, key);
     doc.querySelector("#root").innerHTML = markup;

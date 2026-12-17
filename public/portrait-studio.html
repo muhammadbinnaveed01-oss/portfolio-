@@ -48,8 +48,14 @@ function mountPortrait(container) {
     nextPhoto.height = height;
     const source = nextPhoto.getContext("2d");
     source.drawImage(image, (width-w)/2, (height-h)/2, w, h);
-    const pixels = source.getImageData(0, 0, width, height).data;
-    const candidates = new Uint32Array(width * height);
+    // Sample a smaller grid for the dust; keep the full canvas for the final reveal.
+    const grid = document.createElement("canvas");
+    grid.width = width / 3;
+    grid.height = height / 3;
+    const sampler = grid.getContext("2d");
+    sampler.drawImage(nextPhoto, 0, 0, grid.width, grid.height);
+    const pixels = sampler.getImageData(0, 0, grid.width, grid.height).data;
+    const candidates = new Uint32Array(grid.width * grid.height);
     let n = 0;
     for (let i = 0; i < pixels.length; i += 4) {
       if (pixels[i+3] > 24) candidates[n++] = i / 4;
@@ -66,8 +72,8 @@ function mountPortrait(container) {
     for (let i = 0; i < count; i++) {
       const pixel = candidates[Math.floor((i + Math.random()) * n / count)];
       const k = i * 6;
-      dust[k] = pixel % width;
-      dust[k+1] = Math.floor(pixel / width);
+      dust[k] = (pixel % grid.width + .5) * 3;
+      dust[k+1] = (Math.floor(pixel / grid.width) + .5) * 3;
       dust[k+2] = Math.random() * width;
       dust[k+3] = height - 5 - Math.random() ** 3 * 65;
       dust[k+4] = Math.random() * .22;
@@ -116,10 +122,15 @@ function mountPortrait(container) {
     if (!photo || container.dataset.phase === "playing") return;
     container.dataset.phase = "playing";
     const start = performance.now();
+    let lastPaint = -Infinity;
     function animate(now) {
+      if (!visible) { finish(); return; }
       const t = Math.max(0, (now-start)/5200);
       if (t >= 1) return finish();
-      paint(t);
+      if (now - lastPaint >= 15) {
+        paint(t);
+        lastPaint = now;
+      }
       frame = requestAnimationFrame(animate);
     }
     frame = requestAnimationFrame(animate);

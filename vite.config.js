@@ -44,6 +44,8 @@ export default defineConfig({
   },
 
   build: {
+    copyPublicDir: false,
+    manifest: true,
     target: "es2020",
     // Prerendered route markup must be styled before any JS runs.
     cssCodeSplit: false,

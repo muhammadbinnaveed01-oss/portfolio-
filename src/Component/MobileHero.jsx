@@ -7,11 +7,7 @@ export default function MobileHero() {
   return (
     <div
       className="relative flex flex-col items-center text-center space-y-8 pt-24 pb-12 px-4"
-      style={{
-        backgroundImage: "url(/project_logo/mobilehero.webp)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      id="mobile-intro"
     >
       {/* 🌑 DARK OVERLAY */}
       <div className="absolute inset-0 bg-black/60" />
@@ -27,7 +23,7 @@ export default function MobileHero() {
           className="w-32 h-32 rounded-full overflow-hidden border border-purple-400/40"
         >
           <img
-            src="/muhammad.webp" width="128" height="128" fetchPriority="high"
+            src="/portrait-320.webp" width="128" height="128" fetchPriority="high"
             className="w-full h-full object-cover object-top"
             alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
           />

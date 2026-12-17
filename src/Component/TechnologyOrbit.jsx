@@ -380,7 +380,7 @@ export default function TechnologyOrbit() {
               loading="lazy"
               width="108"
               height="76"
-              src={"/studio/service-hero-" + image + "-v1.webp"}
+              src={"/thumbs/service-hero-" + image + "-v1.webp"}
               alt=""
             />
             <span>

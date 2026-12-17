@@ -178,9 +178,10 @@ export default function Hero({ active }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
+      // Bound GPU memory by the actual resolution of each 16:9 frame.
+      const dpr = Math.min(window.devicePixelRatio || 1, heroFrames.width / w, heroFrames.width * 9 / 16 / h);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const { focal, ring: r } = ringLayout(w, h);

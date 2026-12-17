@@ -32,22 +32,9 @@
     <meta name="twitter:description" content="Full Stack MERN &amp; React developer specializing in SEO, GEO and AEO." />
     <meta name="twitter:image" content="https://muhammad-bin-naveed.vercel.app/og-image.webp" />
 
-    <!-- Performance hints -->
-    <link rel="dns-prefetch" href="https://www.gstatic.com" />
-    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
-
-    <!-- reCAPTCHA is rendered explicitly by the Contact page when this callback fires -->
-    <script>
-      window.__recaptchaLoaded = false;
-      window.onRecaptchaLoad = function () {
-        window.__recaptchaLoaded = true;
-        window.dispatchEvent(new Event("recaptcha-ready"));
-      };
-    </script>
   </head>
   <body style="background:#0a0a0f">
     <div id="root"></div>
-    <script src="https://www.google.com/recaptcha/api.js?render=explicit&amp;onload=onRecaptchaLoad" async defer></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
