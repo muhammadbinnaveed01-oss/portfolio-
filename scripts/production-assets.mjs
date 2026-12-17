@@ -3,12 +3,11 @@ import { relative, join } from "node:path";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 
-// Keep archived media in the checkout, outside the production bundle.
-const archived = new Set(["aitransportltd", "click2print", "faizalamfazi", "iqx",
-  "parallex_home", "project_logo"]);
+// Skip source media that is resized or repacked during the build.
+const sources = new Set(["project_logo", "earth_optimized.glb", "vintage_telephone.optimized.glb"]);
 cpSync("public", "dist", {
   recursive: true,
-  filter: file => !archived.has(relative("public", file)) && !relative("public", file).startsWith(join("studio", "service-hero-"))
+  filter: file => !sources.has(relative("public", file)) && !relative("public", file).startsWith(join("studio", "service-hero-"))
 });
 
 // Serve the decoder from the same origin as the models.

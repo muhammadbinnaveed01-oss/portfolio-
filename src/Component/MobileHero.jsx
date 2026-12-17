@@ -23,7 +23,7 @@ export default function MobileHero() {
           className="w-32 h-32 rounded-full overflow-hidden border border-purple-400/40"
         >
           <img
-            src="/portrait-320.webp" width="128" height="128" fetchPriority="high"
+            src="/portrait-320.webp" width="128" height="128" loading="lazy" fetchPriority="high"
             className="w-full h-full object-cover object-top"
             alt="Muhammad Bin Naveed — Full Stack MERN & Frontend Developer"
           />

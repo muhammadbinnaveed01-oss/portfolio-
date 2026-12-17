@@ -72,7 +72,7 @@ public/              static assets (images, 3D models, robots.txt, sitemap.xml, 
 scripts/             image/GLB optimization helpers
 src/
   Component/         shared UI and page sections
-  hooks/             usePreloader, useMediaQuery
+  hooks/             useMediaQuery
   Pages/             Home, About, Project, Contact
   App.jsx            app shell, navigation, routing, smooth scroll
   main.jsx           entry point with BrowserRouter and icon context

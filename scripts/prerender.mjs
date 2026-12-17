@@ -61,6 +61,10 @@ try {
       poster.media = "(min-width: 768px)";
       poster.href = "/hero_frames/frame_000.webp";
       doc.head.append(poster);
+      const portrait = poster.cloneNode();
+      portrait.media = "(width < 768px)";
+      portrait.href = "/portrait-320.webp";
+      doc.head.append(portrait);
     }
     // Start the matching route in parallel with the runtime, never another route or 3D scene.
     if (key !== "missing") {
