@@ -73,4 +73,3 @@ async function optimizeModel(file, maxSize) {
 
 await optimizeModel("earth_optimized.glb", 1024);
 await optimizeModel("vintage_telephone.optimized.glb", 1024);
-

@@ -14,4 +14,3 @@ for (const file of readdirSync("public/studio").filter(f => f.startsWith("servic
     .resize(360, 240, { fit: "cover" }).webp({ quality: 81 })
     .toFile("public/thumbs/" + file);
 }
-
