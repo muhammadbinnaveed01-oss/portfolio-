@@ -5,6 +5,7 @@
 .galleryGroup {
   margin-top: 42px;
 }
+.galleryToggle,
 .galleryGroup button {
   display: grid;
   place-items: center;
@@ -17,6 +18,7 @@
   border: 1px solid #41305d;
   cursor: pointer;
 }
+.galleryToggle:hover,
 .galleryGroup button:hover {
   background: #6232a9;
 }
@@ -84,5 +86,19 @@
 @media (min-width: 1120px) {
   .galleryRail li {
     flex-basis: calc(25% - 12px);
+  }
+}
+
+.galleryRail[data-loop] {
+  overflow: clip;
+  scroll-snap-type: none;
+  touch-action: pan-y pinch-zoom;
+}
+.galleryRail[data-loop] li {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .galleryToggle {
+    display: none;
   }
 }
