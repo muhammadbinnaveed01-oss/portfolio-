@@ -188,12 +188,45 @@ function DragonParts() {
   );
 }
 
+function HornedCrown() {
+  return (
+    <g fill="url(#orbitGold)" stroke="#794415" strokeWidth="1.5" strokeLinejoin="round">
+      {[false, true].map((flip) => (
+        <path key={String(flip)} transform={flip ? "translate(102 0) scale(-1 1)" : undefined}
+          d="M23 24C9 1 6-35 30-14C12-19 28 6 39 20Z" />
+      ))}
+      <path d="M16 24Q51 4 86 24L84 34Q51 20 18 34Z" />
+      <path d="M45 23 51 16 57 23 51 30Z" fill="#116459" />
+    </g>
+  );
+}
+
+function CrystalStaff() {
+  return (
+    <g strokeLinejoin="round" stroke="#834d17" strokeWidth="1.5" fill="url(#orbitGold)">
+      <path d="M-6 36 17 108 22 106 0 34Z" />
+      <path d="M-19 -3Q4 8 2 23L5 42-7 36-18 18-11 20Z" />
+      <ellipse cx="-7" cy="22" rx="6" ry="10" transform="rotate(-20 -7 22)"
+        fill="#4feaff" stroke="#fff1a6" strokeWidth="2.5" />
+      <path d="M-1 46 7 43M2 54 10 51" stroke="#ffe28a" strokeWidth="4" />
+    </g>
+  );
+}
+
 function OrbitBots() {
   return (
     <div className="orbitBots" aria-hidden="true">
       {["left", "center", "right"].map((side) => (
         <svg key={side} className={side} viewBox="0 0 112 112">
           <defs>
+            {side === "left" && (
+              <linearGradient id="orbitGold" x2=".75" y2=".4">
+                <stop stopColor="#fff7ac" />
+                <stop offset=".45" stopColor="#e69b1e" />
+                <stop offset=".74" stopColor="#fff195" />
+                <stop offset="1" stopColor="#e7a327" />
+              </linearGradient>
+            )}
             <linearGradient id={"shell-" + side} x2=".25" y2="1">
               <stop stopColor="#fff" />
               <stop offset=".52" stopColor="#c9d3ff" />
@@ -214,6 +247,7 @@ function OrbitBots() {
                 <path d="M31 75H71" stroke="#ffe58a" strokeWidth="5" />
               </>
             )}
+            {side === "left" && <CrystalStaff />}
             {side !== "center" && (
               <>
                 <path d="M31 62C18 54 9 78 10 90C11 100 21 98 24 87Z" />
@@ -245,6 +279,7 @@ function OrbitBots() {
                 <path d="M35 -12 Q54 -28 73 -12" />
               </g>
               <BotShell side={side} />
+              {side === "left" && <HornedCrown />}
             </g>
           </g>
         </svg>
