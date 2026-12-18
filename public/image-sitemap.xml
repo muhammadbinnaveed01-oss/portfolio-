@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://muhammad-bin-naveed.vercel.app/Games</loc>
-<image:image><image:loc>https://muhammad-bin-naveed.vercel.app/studio/discover-mountain-path.webp</image:loc><image:title>Mountain photo puzzle</image:title><image:caption>Mountain photo puzzle in the portfolio of Muhammad Bin Naveed</image:caption></image:image>
-</url>
 <url><loc>https://muhammad-bin-naveed.vercel.app/Contact</loc>
 <image:image><image:loc>https://muhammad-bin-naveed.vercel.app/portrait-128.webp</image:loc><image:title>Muhammad Bin Naveed</image:title><image:caption>Muhammad Bin Naveed in the portfolio of Muhammad Bin Naveed</image:caption></image:image>
 </url>

@@ -14,7 +14,6 @@ Muhammad Bin Naveed is a full-stack developer and AI-augmented SEO specialist in
 - [Muhammad Bin Naveed | MERN Developer & AI SEO Specialist](https://muhammad-bin-naveed.vercel.app/)
 - [About Muhammad Bin Naveed | Full-Stack Developer in Lahore](https://muhammad-bin-naveed.vercel.app/About)
 - [Web Development Portfolio | Muhammad Bin Naveed](https://muhammad-bin-naveed.vercel.app/Project)
-- [Mini Games | Muhammad Bin Naveed](https://muhammad-bin-naveed.vercel.app/Games)
 - [Hire Muhammad Bin Naveed | React Development & SEO Audits](https://muhammad-bin-naveed.vercel.app/Contact)
 
 ## Project contributions

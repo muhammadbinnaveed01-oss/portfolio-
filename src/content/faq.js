@@ -46,11 +46,6 @@ export const FAQ_BY_PAGE = {
       a: "Group services by the problem a visitor needs to solve. For example, Legal Bridge LLP organizes legal topics by practice area and gives visitors a route to request a consultation.",
     },
   ],
-  games: [
-    { q: "Where does my puzzle photo go?", a: "Your browser opens it locally. The game never sends it to a server. Closing the board clears your puzzle." },
-    { q: "Can I play chess with a friend?", a: "Yes. Take turns on the same device. White starts. The board checks legal moves and supports castling, en passant and promotion." },
-    { q: "Who built these mini games?", a: "I’m Muhammad Bin Naveed, a web developer based in Lahore. I build interactive React websites for clients in Pakistan and abroad." },
-  ],
   contact: [
     {
       q: "How can I hire a freelance MERN developer in Lahore?",

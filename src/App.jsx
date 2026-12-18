@@ -13,7 +13,6 @@ const Home    = lazy(() => import('./Pages/Home'))
 const About   = lazy(() => import('./Pages/About'))
 const Contact = lazy(() => import('./Pages/Contact'))
 const Project = lazy(() => import('./Pages/Project'))
-const Games = lazy(() => import('./Pages/Games'))
 
 function App() {
   useEffect(() => {
@@ -70,7 +69,6 @@ function App() {
             <Routes>
               <Route path='/'        element={<Home />} />
               <Route path='/About'   element={<> <About /><FAQ page="about" /></>} />
-              <Route path='/Games' element={<><Games /><FAQ page="games" /></>} />
               <Route path='/Contact' element={<> <Contact /><FAQ page="contact" /></>} />
               <Route path='/Project' element={<> <Project /><FAQ page="project" /></>} />
               <Route path="*" element={<section className="mx-auto max-w-4xl py-40 px-6 text-white">
