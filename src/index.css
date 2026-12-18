@@ -152,21 +152,12 @@ img[src="/muhammad.webp"], img[src^="/portrait-"] {
   opacity: 0;
   pointer-events: none;
 }
-.magneticCursor {
+.electricCursor {
   position: fixed;
-  top: -12px;
-  left: -12px;
+  top: -128px;
+  left: -128px;
   z-index: 100;
   pointer-events: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid #dbc6ffcf;
-  box-shadow: 0 0 6px #6d28d955;
-  transition: translate 105ms ease-out, scale 150ms ease, background-color 150ms ease;
-}
-.magneticCursor.attracted {
-  background-color: #b596ff20;
-  border-color: #f2ebff;
-  scale: 1.45;
+  width: 256px;
+  height: 256px;
 }
