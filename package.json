@@ -14,6 +14,7 @@
     "frames": "node scripts/extract-hero-frames.mjs",
     "prerender": "node scripts/prerender.mjs",
     "generate:seo": "node scripts/generate-sitemap.mjs && node scripts/generate-image-sitemap.mjs && node scripts/generate-llms.mjs",
+    "generate:share": "node scripts/generate-share-card.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "generate:image-sitemap": "node scripts/generate-image-sitemap.mjs",
     "generate:llms": "node scripts/generate-llms.mjs"
