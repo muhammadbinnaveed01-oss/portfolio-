@@ -4,7 +4,7 @@ import { faqSchema } from "./faq.js";
 
 const SITE_URL = "https://muhammad-bin-naveed.vercel.app";
 const SITE_NAME = "Muhammad Bin Naveed";
-const OG_IMAGE = `${SITE_URL}/og-image.webp`;
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export const PAGE_META = {
   missing: {

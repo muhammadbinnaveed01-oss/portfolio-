@@ -16,7 +16,7 @@ const images = {
       file.replace(".webp", "").replaceAll("-", " "),
     ]),
     profile,
-    ["/og-image.webp", "Developer portfolio"],
+    ["/og-image.jpg", "Muhammad Bin Naveed, full-stack MERN and frontend developer"],
     ["/portrait-320.webp", "Muhammad Bin Naveed"],
     ["/mobile-intro.webp", "Mobile introduction"],
   ],

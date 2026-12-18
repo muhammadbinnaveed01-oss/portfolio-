@@ -97,4 +97,17 @@ save(
     png.toString("base64") +
     '"/></svg>',
 );
-await sharp("public/og-image.webp").jpeg().toFile("public/og-image.jpg");
+// Render the sharing card from the same transparent portrait as the site.
+const frame = Buffer.from(`<svg width="376" height="376" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#497db5"/><stop offset="1" stop-color="#30225e"/>
+  </linearGradient></defs>
+  <circle cx="188" cy="188" r="187" fill="url(#sky)" stroke="#beadff" stroke-width="2"/>
+</svg>`);
+const portrait = await sharp("public/muhammad.webp").resize(368)
+  .composite([{ input: Buffer.from('<svg width="368" height="368" xmlns="http://www.w3.org/2000/svg"><circle cx="184" cy="184" r="184"/></svg>'), blend: "dest-in" }])
+  .png().toBuffer();
+await sharp("public/og-image.webp").composite([
+  { input: frame, left: 770, top: 75 },
+  { input: portrait, left: 774, top: 79 },
+]).jpeg({quality: 91, chromaSubsampling: "4:4:4"}).toFile("public/og-image.jpg");
