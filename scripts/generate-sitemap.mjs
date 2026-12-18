@@ -2,7 +2,7 @@ import { writeFileSync as save, mkdirSync } from "node:fs";
 import sharp from "sharp";
 import { PAGE_META as pages } from "../src/content/metadata.js";
 const base = pages.home.canonical;
-const date = "2026-12-17";
+const date = "2026-12-18";
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
 const ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const maps = ["sitemap.xml", "image-sitemap.xml"];

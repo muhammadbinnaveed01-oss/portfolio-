@@ -8,6 +8,7 @@ const previews = work.map(({ preview, name }) => [
   name + " homepage preview",
 ]);
 const images = {
+  games: [["/studio/discover-mountain-path.webp", "Mountain photo puzzle"]],
   contact: [["/portrait-128.webp", "Muhammad Bin Naveed"]],
   home: [
     ...previews,

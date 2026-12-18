@@ -1,12 +1,13 @@
 import { NavLink } from "react-router-dom";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import { useEffect } from "react";
-import { FaHome, FaUser, FaFolderOpen, FaEnvelope } from "react-icons/fa";
+import { FaHome, FaUser, FaFolderOpen, FaEnvelope, FaGamepad } from "react-icons/fa";
 
 const navItems = [
   { path: "/", name: "Home", icon: <FaHome /> },
   { path: "/About", name: "About", icon: <FaUser /> },
   { path: "/Project", name: "Project", icon: <FaFolderOpen /> },
+  { path: "/Games", name: "Games", icon: <FaGamepad /> },
   { path: "/Contact", name: "Contact", icon: <FaEnvelope /> },
 ];
 

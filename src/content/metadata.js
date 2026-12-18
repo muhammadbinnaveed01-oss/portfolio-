@@ -37,6 +37,12 @@ export const PAGE_META = {
     keywords:
       "Muhammad Bin Naveed Projects, Full Stack MERN Projects, Frontend Projects, React Projects, Full Stack Web Apps, Click2Print, IQX World, Portfolio Projects",
   },
+  games: {
+    title: "Mini Games | Muhammad Bin Naveed",
+    description: "Play eight browser games by Muhammad Bin Naveed, including a custom photo puzzle, two-player chess and a ten-level maze. No account needed.",
+    canonical: SITE_URL + "/Games",
+    keywords: "photo puzzle, two-player chess, browser games",
+  },
   contact: {
     title: "Hire Muhammad Bin Naveed | React Development & SEO Audits",
     description:
