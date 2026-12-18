@@ -152,12 +152,19 @@ img[src="/muhammad.webp"], img[src^="/portrait-"] {
   opacity: 0;
   pointer-events: none;
 }
-.cursorDust {
+.starField, .cursorDust {
   position: fixed;
   inset: 0;
   z-index: 100;
   pointer-events: none;
   overflow: hidden;
+}
+.starField { z-index: 40; }
+.starField span {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  transition: transform 380ms ease-out;
 }
 .cursorDust i {
   position: absolute;
