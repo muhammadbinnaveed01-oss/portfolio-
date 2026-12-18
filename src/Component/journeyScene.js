@@ -87,12 +87,17 @@ export function mountRoom(canvas, labels) {
       batches.push(batch);
     }
   }
+  let monitor, portraitTime;
+  const photo = new Image();
+  photo.src="/portrait-320.webp";
   const rooms=labels.map((name,i)=>{
     const room=group(scene,i*8);
     const accent=palette[i];
     const hex="#"+accent.toString(16).padStart(6,"0");
     box(room,0,-.17,0,8,.32,12,0x403761);
-    box(room,0,3,-3.25,8,6.2,.3,0x32295a);
+    box(room,0,4,-3.25,8,8.2,.3,0x32295a);
+    box(room,0,5.32,-2.92,8,.16,.55,ink);
+    box(room,0,5.22,-2.68,6.8,.035,.035,accent,true);
     // Finish the exposed ends of the studio with illuminated, recessed shelves.
     if(i===0 || i===labels.length-1){
       const side=i===0?-1:1;
@@ -143,7 +148,7 @@ export function mountRoom(canvas, labels) {
     for(const side of [-1,1])box(desk,side*1.91,.45,0,.21,.9,1.2,ink);
     box(desk,0,1.3,-.35,.18,.56,.19,ink);
     box(desk,0,1.99,-.32,2.54,1.41,.18,ink,false,.09);
-    print(desk,0,2,-.22,2.36,1.23,(c,w,h)=>{
+    const display=print(desk,0,2,-.22,2.36,1.23,(c,w,h)=>{
       c.fillStyle="#0d122b";c.fillRect(0,0,w,h);
       c.fillStyle=hex;c.font="bold 42px monospace";
       c.fillText(["~/naveed","index.html","BSCS","print.quote","MERN","iqx.world","FamilyCon","Search"][i],40,68);
@@ -157,6 +162,7 @@ export function mountRoom(canvas, labels) {
         c.fillStyle=k%2?hex:"#8263ef";c.fillRect(480+k*49,340,36,-60-(k*39+i*55)%212);
       }
     });
+    if(i===0)monitor=display.material.map;
     box(desk,.03,1.1,.35,1.36,.07,.45,ink);
     for(let k=0;k<3;k++)box(desk,0,1.14,.23+.11*k,1.18,.01,.033,pearl);
     disk(desk,1.55,1.26,.24,.16,.39,accent);
@@ -198,7 +204,28 @@ export function mountRoom(canvas, labels) {
     disk(room,0,.078,roadZ(0),.78,.04,accent,true);
     disk(room,0,.103,roadZ(0),.72,.02,ink);
     batchRoom(room,model);
-    return {room,model};
+    const guide=group(room,1.18,1.34,1.45);
+    const casing=i%2 ? .33 : .12;
+    box(guide,0,0,0,.95,.76,.72,accent,false,casing);
+    box(guide,0,0,.28,.78,.53,.23,ink,false,.105);
+    disk(guide,0,-.48,0,.26,.2,ink);
+    disk(guide,0,-.6,0,.18,.065,accent,true);
+    const fins=[-1,1].map(side=>{
+      ball(guide,side*.16,.03,.406,.045,.083,.022,accent,true);
+      const fin=group(guide,side*.46,-.06,0);
+      box(fin,0,-.08,0,.16,.41,.29,pearl,false,.07);
+      return fin;
+    });
+    if(i%3===1){
+      box(guide,0,.42,0,1,.09,.89,ink).rotation.y=.42;
+      disk(guide,0,.36,0,.29,.11,ink);
+    }else{
+      disk(guide,0,.43,0,.028,.18,ink);
+      ball(guide,0,.55,0,.08,.08,.08,accent,true);
+    }
+    const mouth=box(guide,0,-.111,.405,.15,.025,.025,accent,true);
+    const marker=disk(room,1.18,.092,1.45,.38,.02,accent,true);
+    return {room,model,guide,fins,mouth,marker};
   });
   const robot=group(scene);
   const shell=group(robot,0,.73,0);
@@ -222,16 +249,33 @@ export function mountRoom(canvas, labels) {
   });
   const shadow=ball(scene,0,.12,0,.51,.012,.29,0x0c0922);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  let target=0, position=0, frame, visible=false, previous=0;
+  let target=0, position=0, frame, visible=false, previous=0, speaking=false;
+  function revealPhoto(time){
+    if(!photo.naturalWidth || portraitTime===-1 || position>1)return;
+    portraitTime ??= time;
+    const t = reduced.matches?1:Math.min(1,(time-portraitTime)/2600);
+    const ctx=monitor.image.getContext("2d");
+    ctx.fillStyle="#0d122b";
+    ctx.fillRect(388,0,380,400);
+    for(let row=0;row<20;row++)for(let col=0;col<16;col++){
+      const delay=((row*17+col*37)%59)/128;
+      const rise=1-Math.min(1,Math.max(0,(t-delay)*2))**2;
+      ctx.drawImage(photo,col*20,row*16,20,16,389+col*23+rise*Math.sin(row+col)*28,
+        20+row*18.4+rise*(380-row*18.4),23.5,19);
+    }
+    monitor.needsUpdate=true;
+    if(t===1)portraitTime=-1;
+  }
   function paint(time){
     frame=null;
     if(!visible||document.hidden)return;
     if(!reduced.matches && target===position && time-previous<32) return schedule();
     const dt=Math.min(60,time-previous);
     previous=time;
+    revealPhoto(time);
     const difference=target-position;
     position+=reduced.matches||Math.abs(difference)<.0003?difference:difference*(1-Math.exp(-dt/110));
-    const x=position*8, z=roadZ(x);
+    const x=position*8-.65, z=roadZ(x);
     const stride=Math.min(1,Math.abs(difference)*14);
     const phase=reduced.matches?0:time*.001;
     const step=Math.sin(x*5.1)*stride;
@@ -240,19 +284,28 @@ export function mountRoom(canvas, labels) {
     shadow.position.set(x,.12,z);
     glow.position.set(x,.82,z+.56);
     shell.position.y=.73+.018*Math.sin(phase*2.4);
-    head.rotation.y=Math.sin(phase*1.4)*.18;
+    head.rotation.y=(speaking?.49:.05)+Math.sin(phase*1.4)*.13;
     for(const {eye,leg,arm,side} of limbs){
       eye.scale.y=phase%4>3.85?.017:.109;
       leg.rotation.x=side*step*.71;
       arm.rotation.x=-side*step*.61;
       arm.rotation.z=side*(.23+(side===1&&phase%7>5&&!stride?1.92+.28*Math.sin(phase*11):0));
     }
-    rooms.forEach(({room,model},i)=>{
+    rooms.forEach(({room,model,guide,fins,mouth,marker},i)=>{
       room.visible=Math.abs(position-i)<1.3;
-      if(room.visible)model.rotation.y=phase*.55;
+      if(!room.visible)return;
+      model.rotation.y=phase*.55;
+      const talking=speaking && i===Math.round(position);
+      guide.position.y=1.16+.095*Math.sin(phase*2.8+i)+(talking?.16:0);
+      guide.rotation.y=talking?-.17:-.64;
+      guide.rotation.z=.065*Math.sin(phase*2.5);
+      fins[0].rotation.z=talking?-1.9+.35*Math.sin(phase*8):-.42;
+      fins[1].rotation.z=.42+.16*Math.cos(phase*4);
+      mouth.scale.y=.028+(talking?.06*Math.abs(Math.sin(phase*10)):0);
+      marker.scale.x=marker.scale.z=talking?.46:.31;
     });
-    camera.position.set(x+1.55,5.18,8.75);
-    camera.lookAt(x,1.69,.1);
+    camera.position.set(x+1.42,5.18,8.75);
+    camera.lookAt(x+.96,1.69,.1);
     renderer.render(scene,camera);
     if(!reduced.matches) schedule();
   }
@@ -263,7 +316,9 @@ export function mountRoom(canvas, labels) {
     const {clientWidth:w,clientHeight:h}=canvas;
     if(!w||!h)return;
     camera.aspect=w/h;
-    camera.fov=Math.max(38,Math.min(54,54/camera.aspect));
+    camera.fov=Math.min(69,Math.max(47,40/camera.aspect));
+    const lift = w/h<1.12 ? .045 : (innerWidth<=1000 && innerHeight<=560 ? .09 : .2);
+    camera.setViewOffset(w,h,0,h*lift,w,h);
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
     schedule();
@@ -272,10 +327,12 @@ export function mountRoom(canvas, labels) {
   resize.observe(canvas);
   visibility.observe(canvas);
   document.addEventListener("visibilitychange",schedule);
+  photo.onload=schedule;
   reduced.addEventListener("change",schedule);
   return {
-    seek(value){target=value;schedule()},
+    seek(value,reply=false){target=value;speaking=reply;schedule()},
     dispose(){
+      photo.onload=null;
       cancelAnimationFrame(frame);
       resize.disconnect();
       visibility.disconnect();
