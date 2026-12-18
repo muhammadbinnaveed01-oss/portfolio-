@@ -9,7 +9,7 @@ import Lenis from "lenis";
 import Footer from './Component/Footer';
 import ScrollUI from './Component/ScrollUI';
 import ElectricCursor from './Component/ElectricCursor';
-// Lazy-load pages — three.js chunk only downloads when Contact is visited
+// Pages load their 3D scenes separately from the navigation shell.
 const Home    = lazy(() => import('./Pages/Home'))
 const About   = lazy(() => import('./Pages/About'))
 const Contact = lazy(() => import('./Pages/Contact'))

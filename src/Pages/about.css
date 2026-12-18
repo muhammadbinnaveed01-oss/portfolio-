@@ -1,0 +1,107 @@
+.aboutWorld {
+  color:#faf7ff;
+  background:radial-gradient(ellipse at 78% 35%,#38225f 0,transparent 54%),
+    linear-gradient(126deg,#110e25,#17112b 52%,#10172e);
+  background-attachment:fixed;
+}
+.biography,.lifeLab {
+  width:min(1440px,94%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:40% 57%;
+  gap:3%;
+  position:relative;
+  padding-top:106px;
+  align-items:start;
+}
+.roomPanel {
+  grid-column:2;
+  grid-row:1;
+  position:sticky;
+  top:max(96px,calc(50svh - 305px));
+  z-index:2;
+}
+.roomView {
+  position:relative;
+  height:clamp(310px,min(41vw,65svh),600px);
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+  user-select:none;
+  border-radius:32px;
+  overflow:hidden;
+  background:radial-gradient(ellipse,#55408c,#1a142f);
+  box-shadow:0 25px 65px #08022055,0 0 0 1px #dfceff33;
+}
+.roomView:active {cursor:grabbing}
+.roomView canvas {display:block;width:100%;height:100%}
+.roomStill {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px}
+.roomStill img {border-radius:50%;width:min(25vh,215px);background:#403868}
+.roomControls {display:flex;align-items:center;justify-content:center;gap:20px;margin:20px auto 6px;position:relative}
+.roomControls>div {display:grid;text-align:center;gap:2px;width:min(50%,230px)}
+.roomControls strong {font-size:14px;letter-spacing:.03em}
+.roomControls input {width:100%;height:22px;accent-color:#c5a4ff;cursor:pointer}
+.roomControls button {display:grid;place-items:center;background:#382a58;color:white;border:1px solid #b995ff75;border-radius:50%;width:44px;height:44px;cursor:pointer}
+.roomControls button:hover:enabled {background:#7342ca}
+.roomControls button:disabled {opacity:.38;cursor:default}
+.roomHint {color:#d3c9e9;text-align:center;font-size:14px}
+.lifeStory {grid-column:1;grid-row:1;min-width:0}
+.lifeStory section {
+  min-height:calc(100svh - 106px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:46px 0 90px 6%;
+  border-left:1px solid #c8a8ff36;
+}
+.lifeDate {font-size:13px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#bfa5fa;position:relative}
+.lifeStory .lifeDate:before {content:"";position:absolute;left:calc(-6.4% - 6px);top:4px;width:11px;height:11px;border-radius:50%;background:#987dc6}
+.lifeStory [data-active=true] .lifeDate:before {background:#a0f4ff;box-shadow:0 0 0 6px #75caff22,0 0 22px #69cbff}
+.aboutWorld :is(h1,h2) {font-size:clamp(32px,3.45vw,54px);letter-spacing:-.045em;line-height:1.06;margin:18px 0 8px;font-weight:750;text-wrap:balance}
+.aboutWorld h1 {font-size:clamp(46px,5.1vw,78px)}
+.aboutWorld h1 span {color:#c3a1ff}
+.aboutWorld :is(.lifeStory,.lifeLab) p {margin-top:16px;line-height:1.68;color:#d3cde6;font-size:clamp(16px,1.2vw,18px)}
+.lifeStory section p:first-of-type {color:#f5f2ff}
+.lifeActions,.lifeExample,.lifeActions a {display:flex;gap:14px;align-items:center;font-weight:600;font-size:15px}
+.lifeActions,.lifeExample {margin-top:26px;flex-wrap:wrap}
+.lifeActions a {min-height:44px;gap:6px;color:#dfccff}
+.lifeActions a:first-child {border-radius:24px;padding:10px 18px;background:#7432ce;color:white}
+.lifeActions svg {width:18px}
+.lifeExample {border-top:1px solid #cab3ff40;padding-top:18px;flex-wrap:nowrap}
+.lifeExample svg {margin-left:auto;flex-shrink:0}
+.lifeExample img {width:90px;border-radius:8px}
+.aboutWorld a:hover {text-decoration:underline;text-underline-offset:4px}
+.lifeStory ol {display:flex;justify-content:space-between;margin-top:24px;font-size:14px;color:#d0baff}
+.lifeStory li strong {display:block;font-size:24px;color:#fff}
+.lifeLab {border-top:1px solid #cab3ff40;padding:80px 6%;align-items:center;grid-template-columns:54% 43%}
+@media(max-width:900px){
+  .biography {display:block;width:100%;padding-top:0}
+  .roomPanel {top:0;padding:84px 4% 12px;background:#15102a;box-shadow:0 8px 22px #150d2838}
+  .roomView {height:clamp(165px,28svh,335px);border-radius:20px}
+  .roomControls {margin:10px auto 0}
+  .roomHint {font-size:12px}
+  .lifeStory {margin:0 6%}
+  .lifeStory section {padding:34px 0 48px 6%;min-height:50svh}
+  .lifeStory section:last-child {min-height:60svh;justify-content:flex-start}
+  .lifeLab {display:flex;flex-direction:column;gap:32px;padding:56px 4%}
+  .lifeActions {gap:12px}
+}
+@media(max-width:900px){
+  body:has(.aboutWorld) aside[aria-label="Quick actions"] :is(a,button) {top:20px;bottom:auto;width:40px;height:40px}
+  body:has(.aboutWorld) aside[aria-label="Quick actions"] a {right:8px}
+  body:has(.aboutWorld) aside[aria-label="Quick actions"] button {left:8px;right:auto}
+}
+@media(max-width:375px){
+  body:has(.aboutWorld) nav[aria-label="Primary"] ul {padding-inline:8px!important;gap:0}
+}
+@media(max-height:560px) and (max-width:900px){
+  .biography {display:grid;padding-top:82px;grid-template-columns:47% 50%}
+  .roomPanel {top:82px;padding:0 4% 0 0;background:none;box-shadow:none}
+  .lifeStory {margin-left:9%}
+  .lifeActions,.lifeExample {flex-wrap:wrap}
+  .roomHint {display:none}
+  .roomView {height:clamp(120px,49svh,260px)}
+}
+@media(max-height:600px) and (min-width:901px){
+  .roomPanel {top:82px}
+  .roomView {height:55svh}
+}

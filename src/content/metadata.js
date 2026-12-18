@@ -24,7 +24,7 @@ export const PAGE_META = {
   about: {
     title: "About Muhammad Bin Naveed | Full-Stack Developer in Lahore",
     description:
-      "Meet Muhammad Bin Naveed. Learn about his MERN and PERN work at IQX, computer science studies and approach to AI-augmented SEO and content marketing.",
+      "Follow Muhammad Bin Naveed’s journey from computer science studies to building React websites at Click2Print and IQX in Lahore. Explore his 3D studio and SEO work.",
     canonical: `${SITE_URL}/About`,
     keywords:
       "About Muhammad Bin Naveed, Full Stack MERN & Frontend Developer, React.js Developer, Full Stack Developer Pakistan, Web Development Experience",

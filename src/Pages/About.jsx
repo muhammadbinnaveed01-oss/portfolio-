@@ -1,381 +1,204 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import ParticlePortrait from "../Component/ParticlePortrait.jsx";
-import React from "react";
 import SEO from "../Component/SEO";
-import {
-  FaGraduationCap,
-  FaUniversity,
-  FaCertificate,
-  FaBriefcase,
-  FaExternalLinkAlt,
-  FaReact,
-  FaNodeJs,
-  FaServer,
-  FaSearch,
-  FaCloudUploadAlt,
-  FaLinkedinIn,
-  FaFacebookF,
-  FaInstagram,
-  FaWhatsapp,
-} from "react-icons/fa";
-import { FiTriangle } from "react-icons/fi";
-import { 
-  SiExpress, 
-  SiMongodb, 
-  SiTailwindcss, 
-  SiVite, 
-  SiGoogle
-} from "react-icons/si";
-import { motion } from "framer-motion";
+import { work } from "../content/work";
+import "./about.css";
 
-import { MdSecurity } from "react-icons/md";
-const animation = "MERN & PERN Developer"
-const text= animation.split(" ")
-
-
-function About() {
-  const projects = [
-    "https://click2print.pk/",
-    "https://iqx.world/",
-    "https://faizalamfaizi.com/",
-    "https://www.aitransportltd.co.uk/",
-  ];
-
-  const container={
-    hidden:{},
-    show:{
-      transition:{
-        staggerChildren:0.3,
-      }
-    }
+const chapters = [
+  {
+    label: "Lahore", date: "Lahore, Pakistan",
+    title: "Muhammad Bin Naveed",
+    text: "I’m a full-stack developer at IQX and a computer science student. I build websites for people with a job to do, whether they’re comparing print options, planning a conference visit or checking a document.",
+    detail: "I work across React, Node.js and search marketing. My favourite part is following a customer’s question all the way from a Google search to the form that reaches the right person."
+  },
+  {
+    label: "School", date: "2019 — 2024",
+    title: "My first pages",
+    text: "I finished matriculation at Fazaia Degree College in October 2021 and FSc at Fazaia Inter College, PAF Base Minhas, in October 2024. I earned an A+ at both schools.",
+    detail: "My first tools for the web were HTML, CSS and JavaScript. I started with the parts I could see on the screen. Learning React made me curious about where the data came from."
+  },
+  {
+    label: "University", date: "October 2024 — expected 2028",
+    title: "Studying computer science",
+    text: "I’m pursuing a BS in Computer Science at Government College University, Faisalabad. I also studied web and multimedia management at Rise Group of Colleges in Lahore.",
+    detail: "Alongside my degree, I started learning how an interface, an API and a database fit together. Today I use MongoDB for documents and PostgreSQL when I need to connect records such as customers, orders and payments.",
+    marks: ["3.40","3.37","3.00","3.38"]
+  },
+  {
+    label: "Click2Print", date: "October 2025 · Lahore",
+    title: "Building a quote request flow",
+    text: "I joined Click2Print.pk on site as a MERN stack web development intern. I built responsive pages with React and Tailwind CSS, connected them to APIs and worked on authentication and deployment.",
+    detail: "A print customer can describe a box without knowing the name of its material or finish. I connected more than 30 pages of services, samples and pricing to quote requests. React handles the interface and PHP processes the request.",
+    project: "Click2Print"
+  },
+  {
+    label: "EVS", date: "25 January 2026",
+    title: "Completing my MERN training",
+    text: "I earned my Full Stack Web Development certification at EVS Professional Training Institute in Lahore. The programme ran from October 2024 to January 2026, overlapping with my degree and internship.",
+    detail: "I learned to build React interfaces, write APIs with Express and Node.js, store data in MongoDB and deploy the result. I used that stack for the original Faiz Alam Faizi portfolio.",
+    project: "Faiz Alam Faizi Portfolio"
+  },
+  {
+    label: "IQX", date: "October 2026 — present",
+    title: "Full-stack development at IQX",
+    text: "I work part-time at IQX Intelligence Quotient in Lahore. My hybrid role covers responsive React interfaces, REST APIs and data modelling in MongoDB and PostgreSQL. I use Google Apps Script to automate recurring tasks.",
+    detail: "For IQX World, I built a React site where UK clients can compare design, e-commerce and search services and send a brief to the Lahore team. PHP handles the enquiries. I manage changes in GitHub and deploy through Vercel, Hostinger and Namecheap.",
+    project: "IQX World"
+  },
+  {
+    label: "FamilyCon", date: "November 2026",
+    title: "FamilyCon in Lahore",
+    text: "For the 36th annual family medicine conference, I brought the dates, venue, programme and participation details together. Delegates could check session times before registering.",
+    detail: "I also attended the FamilyCon 2026 launch ceremony and annual group photo with healthcare professionals and received a Certificate of Participation.",
+    project: "FamilyCon 2026"
+  },
+  {
+    label: "Search", date: "My current focus",
+    title: "How people find my work",
+    text: "I use AI to group the questions customers ask, then check those groups against what the business actually offers. A buyer comparing packaging materials needs examples. A buyer ready to order needs a quote form.",
+    detail: "That distinction shapes my SEO, generative engine optimization (GEO) and answer engine optimization (AEO) work. I write direct answers, connect related pages and check that the HTML and structured data tell the same story before JavaScript runs."
   }
-  const item={
-    hidden:{
-      opacity:0,
-      y:30,
-    },
-    show:{
-      opacity:1,
-      y:0,
-    }
-
-  }
-const Skilldata = [
-  { name: "React.js", icon: FaReact, color: "#61DAFB" },
-  { name: "Vite", icon: SiVite, color: "#646CFF" },
-  { name: "Node.js", icon: FaNodeJs, color: "#339933" },
-  { name: "Express.js", icon: SiExpress, color: "#000000" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-  { name: "REST APIs", icon: FaServer, color: "#555555" },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-  { name: "Framer Motion", icon: FiTriangle, color: "#0055FF" }, // Note: Framer Motion often uses FiTriangle or SiFramer
-  { name: "Google API", icon: SiGoogle, color: "#4285F4" },
-  { name: "Auth Systems", icon: MdSecurity, color: "#FF9800" },
-  { name: "SEO, GEO, AEO", icon: FaSearch, color: "#4CAF50" },
-  { name: "Deployment", icon: FaCloudUploadAlt, color: "#2196F3" },
 ];
+const last = chapters.length - 1;
+const number = i => String(i + 1).padStart(2, "0");
 
-  return (
-    <div className="relative w-full min-h-screen overflow-hidden text-white bg-black">
-      <SEO page="about" />
-      {/* Content */}
-      <div className="relative z-10 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="space-y-8 sm:space-y-10">
-            {/* About */}
-<section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-2xl p-6 sm:p-8 lg:p-10 mt-5">
-  
-  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+function Journey() {
+  const road = useRef(null);
+  const screen = useRef(null);
+  const drag = useRef(null);
+  const [active, setActive] = useState(0);
+  const [mode, setMode] = useState("loading");
 
-    {/* LEFT CONTENT */}
-    <div>
-      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-        About Me
-      </h1>
+  function visit(index, dragging = false) {
+    const track = road.current;
+    const value = Math.min(last, Math.max(0, index));
+    const i = Math.floor(value);
+    const el = track.children[i];
+    const next = track.children[i+1] || el;
+    const y = el.getBoundingClientRect().top + window.scrollY - track.offsetTop
+      + (value-i) * (next.offsetTop-el.offsetTop);
+    const instant = dragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.__lenis) window.__lenis.scrollTo(y, {immediate: instant});
+    else window.scrollTo({top: y, behavior: instant ? "instant" : "smooth"});
+  }
 
-      <p className="mt-4 text-white/85 text-base sm:text-lg lg:text-xl leading-relaxed">
-        I’m{" "}
-        <span className="text-purple-300 font-semibold">
-          Muhammad Bin Naveed
-        </span>
-        , a full-stack developer in Lahore, Pakistan. I work part-time at IQX Intelligence Quotient while studying computer science. I build React interfaces and the APIs behind them, from product catalogues to event registration forms.
-      </p>
+  useEffect(() => {
+    const track = road.current;
+    const canvas = screen.current;
+    let scene, disposed = false, frame, progress = 0;
+    let offsets = Array.from(track.children, el => el.offsetTop - track.offsetTop);
+    function update() {
+      frame = null;
+      const y = track.offsetTop - track.getBoundingClientRect().top;
+      let i = 0;
+      while (i < last && offsets[i + 1] <= y) i++;
+      progress = i === last ? i : i + Math.max(0, (y - offsets[i]) / (offsets[i + 1] - offsets[i]));
+      setActive(Math.round(progress));
+      scene?.seek(progress);
+    }
+    function schedule() { frame ??= requestAnimationFrame(update); }
+    const resize = new ResizeObserver(() => {
+      offsets = Array.from(track.children, el => el.offsetTop - track.offsetTop);
+      update();
+    });
+    resize.observe(track);
+    window.addEventListener("scroll", schedule, {passive:true});
+    import("../Component/journeyScene").then(({mountRoom}) => {
+      if (disposed) return;
+      scene = mountRoom(canvas, chapters.map(c => c.label));
+      scene.seek(progress);
+      setMode("ready");
+    }).catch(() => { if (!disposed) setMode("fallback"); });
+    return () => {
+      disposed = true;
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      scene?.dispose();
+    };
+  }, []);
 
-      {/* Optional Highlight Badge */}
-      <motion.div
-     
-       className=" mt-6 text-center rounded-full bg-purple-500/10 border border-purple-400/20 text-sm text-purple-300">
-       {
-        text.map((i, index)=>(
-           <motion.div 
-       key={index}
-         initial={{opacity:0,y:10,filter:"blur(10px)"}}
-      animate={{opacity:1,y:0,filter:"blur(0px)"}}
-      transition={{duration:1,delay: index * 0.2}}
-      className="p-1 inline-block"
-     >
-     {i}
-            </motion.div>
-        ))
-      }
-     </motion.div>
-
-      {/* Social Links */}
-      <div className="mt-6">
-        <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Connect with me</p>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-          <a
-            href="https://www.linkedin.com/in/muhammad-bin-naveed-236409252"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80 text-sm hover:bg-blue-600/20 hover:border-blue-500/40 hover:text-purple-300 transition-all duration-200"
-          >
-            <FaLinkedinIn className="text-base shrink-0" />
-            <span>LinkedIn</span>
-          </a>
-          <a
-            href="https://www.facebook.com/share/1B8xo1mvwx"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80 text-sm hover:bg-blue-800/20 hover:border-blue-700/40 hover:text-blue-200 transition-all duration-200"
-          >
-            <FaFacebookF className="text-base shrink-0" />
-            <span>Facebook</span>
-          </a>
-          <a
-            href="https://www.instagram.com/musilmuham?igsh=MTR3OXQzZmxwY2Mxdw=="
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80 text-sm hover:bg-pink-600/20 hover:border-pink-500/40 hover:text-pink-300 transition-all duration-200"
-          >
-            <FaInstagram className="text-base shrink-0" />
-            <span>Instagram</span>
-          </a>
-          <a
-            href="https://wa.me/923215081609"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80 text-sm hover:bg-green-600/20 hover:border-green-500/40 hover:text-green-300 transition-all duration-200"
-          >
-            <FaWhatsapp className="text-base shrink-0" />
-            <span>WhatsApp</span>
-          </a>
-        </div>
+  return <div className="biography">
+    <div className="roomPanel">
+      <div className="roomView"
+        onPointerDown={e=>{
+          if (e.button !== 0) return;
+          drag.current = {start:e.clientX, index:active};
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={e=>{
+          if (!drag.current) return;
+          const {start,index} = drag.current;
+          const dx = e.clientX-start;
+          const fraction = Math.min(1, Math.abs(dx)/(e.currentTarget.clientWidth*.42));
+          if (Math.abs(dx)>8) visit(index + Math.sign(dx)*fraction,true);
+        }}
+        onPointerCancel={()=>{drag.current=null}}
+        onPointerUp={e=>{
+          if (drag.current === null) return;
+          const {start,index} = drag.current;
+          const dx = e.clientX - start;
+          drag.current = null;
+          if (Math.abs(dx)>8) visit(index + (Math.abs(dx)>28?Math.sign(dx):0), true);
+        }}>
+        <canvas ref={screen} aria-label="3D studio with a robot travelling through my career milestones" />
+        {mode !== "ready" && <div className="roomStill">
+          <img src="/portrait-320.webp" width="320" height="320" alt="Muhammad Bin Naveed" />
+          <span>{mode==="loading"?"Opening the studio…":chapters[active].label}</span>
+        </div>}
       </div>
-    </div>
-
-    <ParticlePortrait />
-
-  </div>
-
-</section>
-
-            {/* Journey + Skills */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-purple-300">
-                  My Journey
-                </h2>
-                <p className="text-white/80 mt-4 leading-relaxed text-sm sm:text-base">
-                  I started with HTML, CSS, and JavaScript, then moved into
-                  React.js and later expanded into Node.js, Express, and
-                  MongoDB. Over time, I transitioned from basic UI development
-                  into full-stack systems, API design, and real-world
-                  deployment.
-                </p>
-                <p className="text-white/80 mt-4 leading-relaxed text-sm sm:text-base">
-                  I trained at EVS Professional Training Institute in Lahore from October 2024 to January 2026. At Click2Print, I worked on client websites. At IQX, I also work with PostgreSQL and automate repetitive tasks with Google Apps Script.
-                </p>
-              </section>
-
-             <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
-  <h2 className="text-2xl sm:text-3xl font-semibold text-purple-300">
-    Skills & Tech Stack
-  </h2>
-
-  <motion.div variants={container}  
-  initial="hidden"        // Required to tell children where to start
-    whileInView="show"     // Required to tell children when to animate
-  viewport={{ once: true }}
-  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-{
-  Skilldata.map((i,index)=>{
-    const Icon=i.icon
-    return (
-<motion.div
-key={index}
-variants={item}
- className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3 hover:bg-white/10 transition">
-      <Icon className={`text-xl `} style={{ color: i.color }}/>
-      <span className="text-[0.675rem] text-white/80">{i.name}</span>
-    </motion.div>
-  )
-  })
-}
-  
-
-  </motion.div>
-</section>
-            </div>
-
-            {/* Internship */}
-            <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
-              <h2 className="inline-flex items-center gap-3 text-2xl sm:text-3xl font-semibold text-purple-300">
-                <FaBriefcase />
-                Work Experience
-              </h2>
-
-              <div className="mt-6 space-y-3">
-                <h3 className="text-lg sm:text-xl font-semibold">Full-Stack Web Developer</h3>
-                <p className="text-white/80">IQX Intelligence Quotient &middot; Part-time</p>
-                <p className="text-white/70">October 2026 to present &middot; Hybrid in Lahore</p>
-                <ul className="list-disc pl-5 space-y-2 text-white/85">
-                  <li>I build responsive React components with Tailwind CSS and Framer Motion.</li>
-                  <li>I design REST APIs with Node.js and Express and model data in MongoDB and PostgreSQL.</li>
-                  <li>I manage changes in GitHub and deploy sites through Vercel, Hostinger and Namecheap.</li>
-                </ul>
-                <h3 className="border-t border-white/10 pt-6 text-lg sm:text-xl font-semibold">
-                  MERN Stack Web Developer Intern
-                </h3>
-
-                <p className="text-white/75">Click2Print.pk</p>
-
-                <p className="text-white/60">On-site in Lahore &middot; Started October 2025</p>
-                <p className="text-white/85 leading-relaxed">
-                  I built responsive pages with React and Tailwind CSS, connected them to backend APIs, and worked on authentication and deployment.
-                </p>
-              </div>
-            </section>
-
-            {/* Projects */}
-            <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-purple-300">
-                Real Projects
-              </h2>
-
-              <ul className="mt-5 space-y-3">
-                {projects.map((project) => (
-                  <li key={project}>
-                    <a
-                      href={project}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-white/85 hover:text-purple-300 transition-colors duration-300 break-all text-sm sm:text-base"
-                    >
-                      <FaExternalLinkAlt className="text-xs opacity-80" />
-                      {project}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="text-white/70 mt-4 text-sm sm:text-base leading-relaxed">
-                These projects include real deployment, API integration,
-                responsive UI systems, and production hosting environments.
-              </p>
-            </section>
-
-            {/* Education */}
-            <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
-              <h2 className="inline-flex items-center gap-3 text-2xl sm:text-3xl font-semibold text-purple-300">
-                <FaGraduationCap />
-                Education
-              </h2>
-
-              <div className="space-y-8 mt-6">
-                <div>
-                  <h3 className="font-semibold text-lg sm:text-xl flex items-center gap-2">
-                    <FaUniversity className="text-purple-400" />
-                    Bachelor of Science in Computer Science (BSCS)
-                  </h3>
-
-                  <p className="text-white/70 mt-2">
-                    Government College University, Faisalabad
-                  </p>
-
-                  <p className="text-white/60 mt-1">
-                    October 2024 to 2028 (expected)
-                  </p>
-
-                  <ul className="text-white/85 mt-3 space-y-1 list-disc list-inside text-sm sm:text-base">
-                    <li>Semester 1 CGPA: 3.40 / 4.00</li>
-                    <li>Semester 2 CGPA: 3.37 / 4.00</li>
-                    <li>Semester 3 CGPA: 3.0 / 4.00</li>
-                    <li>Semester 4 result: 3.38 / 4.00</li>
-                  </ul>
-
-                  <p className="text-white/75 mt-3 text-sm sm:text-base leading-relaxed">
-                    I also studied web and multimedia management at Rise Group of Colleges in Lahore.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg sm:text-xl flex items-center gap-2">
-                    <FaCertificate className="text-purple-400" />
-                    Full Stack Web Development, MERN Stack Certification
-                  </h3>
-
-                  <p className="text-white/70 mt-2">
-                    EVS Professional Training Institute, Lahore
-                  </p>
-
-                  <p className="text-white/60 mt-1">
-                    Completed: <b>January 25, 2026</b>
-                  </p>
-
-                  <ul className="text-white/85 mt-3 list-disc list-inside space-y-1 text-sm sm:text-base">
-                    <li>MERN Stack Development</li>
-                    <li>Frontend Development</li>
-                    <li>Backend API Development</li>
-                    <li>Real-world deployment practices</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg sm:text-xl">
-                    Intermediate (FSc)
-                  </h3>
-
-                  <p className="text-white/70 mt-2">
-                    Fazaia Inter College, PAF Base Minhas
-                  </p>
-
-                  <p className="text-white/60 mt-1">January 2022 to October 2024 &middot; Grade A+</p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg sm:text-xl">
-                    Matriculation
-                  </h3>
-
-                  <p className="text-white/70 mt-2">
-                    Fazaia Degree College
-                  </p>
-
-                  <p className="text-white/60 mt-1">January 2019 to October 2021 &middot; Grade A+</p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg sm:text-xl">FamilyCon 2026</h3>
-                  <p className="text-white/75 mt-1">Certificate of Participation &middot; November 2026</p>
-                  <p className="text-white/75 mt-2">I joined healthcare professionals for the FamilyCon 2026 launch ceremony and annual group photo.</p>
-                </div>
-              </div>
-            </section>
-
-            {/* Approach */}
-            <section className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl p-6 sm:p-8">
-              <h2 className="text-2xl sm:text-3xl font-semibold text-purple-300">
-                My approach to AI-augmented SEO
-              </h2>
-              <p className="text-white/80 mt-4 leading-relaxed text-sm sm:text-base max-w-4xl">
-                I use AI to group related customer questions, then check them against the business and its services. For a print shop, a customer asking about packaging needs material options and a path to a quote. I put those details on the page, check the rendered HTML and match the structured data to the visible copy.
-              </p>
-            </section>
-          </div>
+      <div className="roomControls">
+        <button aria-label="Previous milestone" disabled={!active} onClick={()=>visit(active-1)}><ArrowLeft/></button>
+        <div>
+          <strong aria-live="polite">{number(active)} / {number(last)} · {chapters[active].label}</strong>
+          <input type="range" aria-label="Journey milestone" aria-valuetext={chapters[active].label} min="0" max={last} value={active} onChange={e=>visit(Number(e.target.value),true)}/>
         </div>
+        <button aria-label="Next milestone" disabled={active===last} onClick={()=>visit(active+1)}><ArrowRight/></button>
       </div>
+      <p className="roomHint">{mode==="fallback"?"Use the arrows to explore my journey":"Scroll to travel · Drag the robot left or right"}</p>
     </div>
-  );
+    <div ref={road} className="lifeStory">
+      {chapters.map(({date,title,text,detail,marks,project},i)=>{
+        const example = work.find(w=>w.name===project);
+        return <section key={title} data-active={active===i}>
+          <div className="lifeDate">{number(i)} / {date}</div>
+          {i===0?<h1>Muhammad <br/><span>Bin Naveed</span></h1>:<h2>{title}</h2>}
+          <p>{text}</p><p>{detail}</p>
+          {marks && <><p>Semester results out of 4.00</p><ol>{marks.map((mark,j)=>
+            <li key={mark}>Sem {j+1}<strong>{mark}</strong></li>)}</ol></>}
+          {example && <a className="lifeExample" href={example.url} target="_blank" rel="noreferrer">
+            <img src={example.preview} loading="lazy" alt={example.name+" website"} width="112" height="70"/>
+            <span>View {example.name}</span><ArrowUpRight/>
+          </a>}
+          {(i===0||i===last) && <div className="lifeActions">
+            <Link to="/Project">View {work.length} projects <ArrowUpRight/></Link>
+            <a href="https://wa.me/923215081609">Hire me on WhatsApp</a>
+          </div>}
+        </section>
+      })}
+    </div>
+  </div>;
 }
 
-export default About;
+export default function About() {
+  return <div className="aboutWorld">
+    <SEO page="about"/>
+    <Journey/>
+    <section className="lifeLab">
+      <div><div className="lifeDate">Interactive portrait</div>
+        <h2>From pixels to a portrait</h2>
+        <p>I enjoy building small experiments with code. This one samples a photo and sends 15,000 particles up from the bottom of the frame to recreate it. Play it again or try a photo of your own. The image stays on your device.</p>
+        <p>I’m based in Lahore and available for freelance work in Pakistan, the UK and worldwide.</p>
+        <div className="lifeActions">
+          <Link to="/Contact">Contact me <ArrowUpRight/></Link>
+          <a href="https://www.linkedin.com/in/muhammad-bin-naveed-236409252">LinkedIn</a>
+          <a href="https://www.facebook.com/share/1B8xo1mvwx">Facebook</a>
+          <a href="https://www.instagram.com/musilmuham?igsh=MTR3OXQzZmxwY2Mxdw==">Instagram</a>
+        </div>
+      </div>
+      <ParticlePortrait/>
+    </section>
+  </div>;
+}

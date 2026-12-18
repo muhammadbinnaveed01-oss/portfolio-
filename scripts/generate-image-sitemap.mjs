@@ -22,6 +22,8 @@ const images = {
   ],
   about: [
     profile,
+    ["/portrait-320.webp", "Muhammad Bin Naveed"],
+    ...previews.filter((_,index) => [0,1,3,4].includes(index)),
   ],
   project: [
     profile,
