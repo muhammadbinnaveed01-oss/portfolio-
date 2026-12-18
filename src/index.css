@@ -152,30 +152,21 @@ img[src="/muhammad.webp"], img[src^="/portrait-"] {
   opacity: 0;
   pointer-events: none;
 }
-.starField, .cursorDust {
+.magneticCursor {
   position: fixed;
-  inset: 0;
+  top: -12px;
+  left: -12px;
   z-index: 100;
   pointer-events: none;
-  overflow: hidden;
-}
-.starField { z-index: 40; }
-.starField span {
-  position: absolute;
-  background: white;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  transition: transform 380ms ease-out;
+  border: 1px solid #dbc6ffcf;
+  box-shadow: 0 0 6px #6d28d955;
+  transition: translate 105ms ease-out, scale 150ms ease, background-color 150ms ease;
 }
-.cursorDust i {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  background: #c6aaff;
-  border-radius: 50%;
-}
-.cursorDust i:nth-child(3n + 1) {
-  background: #f3eaff;
-  border-radius: 0;
-  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+.magneticCursor.attracted {
+  background-color: #b596ff20;
+  border-color: #f2ebff;
+  scale: 1.45;
 }

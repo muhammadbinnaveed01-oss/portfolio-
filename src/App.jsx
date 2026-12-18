@@ -8,7 +8,7 @@ import Navbar from './Component/Navbar'
 import Lenis from "lenis";
 import Footer from './Component/Footer';
 import ScrollUI from './Component/ScrollUI';
-import CursorDust from './Component/CursorDust';
+import MagneticCursor from './Component/MagneticCursor';
 // Lazy-load pages — three.js chunk only downloads when Contact is visited
 const Home    = lazy(() => import('./Pages/Home'))
 const About   = lazy(() => import('./Pages/About'))
@@ -61,7 +61,7 @@ function App() {
           <Navbar />
         </header>
         <ScrollUI />
-        <CursorDust />
+        <MagneticCursor />
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={
             <div className="min-h-screen flex items-center justify-center text-white">
