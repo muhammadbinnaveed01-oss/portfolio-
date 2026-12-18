@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Aperture, Bot, Maximize, Minimize, Pause, Play, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import ParticlePortrait from "../Component/ParticlePortrait.jsx";
 import SEO from "../Component/SEO";
@@ -62,12 +61,11 @@ const chapters = [
   }
 ];
 const last = chapters.length - 1;
-const number = i => String(i + 1).padStart(2, "0");
 
 const guests = ["Nova","Pip","Byte","Ink","Pixel","Echo","Pulse","Scout"];
 const conversation = [
-  ["I’m Orbit. Come meet Muhammad, a full-stack developer and computer science student in Lahore. Press Play for the tour, or drag me along the road.",
-   "See Muhammad on the monitor? Open Portrait to watch 15,000 particles assemble his photo. You can even try your own."],
+  ["I’m Orbit. Scroll to walk with me through Muhammad’s journey from student to full-stack developer in Lahore.",
+   "That’s Muhammad on the monitor. At the end of the road, you can turn your own photo into a particle animation."],
   ["Muhammad earned an A+ in matriculation at Fazaia Degree College and another A+ in FSc at Fazaia Inter College, PAF Base Minhas.",
    "He started with HTML, CSS and JavaScript. Once he could build a React interface, his next question was where the data behind it came from."],
   ["He’s studying for a BS in Computer Science at Government College University, Faisalabad. He also studied web and multimedia management at Rise Group of Colleges in Lahore.",
@@ -86,188 +84,66 @@ const conversation = [
 
 function Journey() {
   const track = useRef(null);
-  const stage = useRef(null);
   const screen = useRef(null);
-  const engine = useRef(null);
-  const portrait = useRef(null);
-  const drag = useRef(null);
-  const restore = useRef(false);
+  const speech = useRef(null);
   const [beat, setBeat] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const [mode, setMode] = useState("loading");
   const active = Math.floor(beat / 2);
   const reply = beat % 2 === 1;
   const chapter = chapters[active];
-  const example = work.find(w => w.name === chapter.project);
-  const finalBeat = last * 2 + 1;
-
-  function align(index) {
-    const el = track.current;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const distance = el.offsetHeight - stage.current.offsetHeight;
-    const y = top + distance * index / last;
-    if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true });
-    else window.scrollTo({top: y, behavior: "instant"});
-  }
-
-  function visit(value, auto = false) {
-    const next = Math.max(0, Math.min(finalBeat, value));
-    if (!auto) setPlaying(false);
-    setBeat(next);
-    if (!expanded) align(Math.floor(next / 2));
-  }
-
-  function toggleScreen() {
-    if (expanded) {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else setExpanded(false);
-      return;
-    }
-    setExpanded(true);
-    // A fixed viewport also works on browsers without element fullscreen.
-    stage.current.requestFullscreen?.().catch(() => {});
-  }
 
   useEffect(() => {
+    const root = track.current;
     const canvas = screen.current;
-    let disposed = false;
+    let disposed = false, scene, frame;
+    const end = last + .55;
+    function sync() {
+      frame = null;
+      const distance = Math.max(1, root.offsetHeight - canvas.clientHeight);
+      const progress = Math.min(end, Math.max(0, -root.getBoundingClientRect().top / distance * end));
+      if (scene) scene.seek(progress);
+      else setBeat(Math.floor(progress) * 2 + Number(progress % 1 >= .25));
+    }
+    function schedule() { frame ??= requestAnimationFrame(sync); }
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("resize", schedule);
+    sync();
     import("../Component/journeyScene").then(({mountRoom}) => {
       if (disposed) return;
-      engine.current = mountRoom(canvas, chapters.map(c => c.label));
+      scene = mountRoom(canvas, chapters.map(c => c.label), speech.current, setBeat);
+      sync();
       setMode("ready");
     }).catch(() => { if (!disposed) setMode("fallback"); });
     return () => {
       disposed = true;
-      engine.current?.dispose();
-      engine.current = null;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      scene?.dispose();
     };
   }, []);
 
-  useEffect(() => {
-    engine.current?.seek(active, reply);
-  }, [active, reply, mode]);
-
-  useEffect(() => {
-    if (expanded) {
-      const exit = () => { if (!document.fullscreenElement) setExpanded(false); };
-      const escape = e => {
-        if (e.key === "Escape" && !portrait.current.open) exit();
-      };
-      document.addEventListener("fullscreenchange", exit);
-      document.addEventListener("keydown", escape);
-      return () => {
-        document.removeEventListener("fullscreenchange", exit);
-        document.removeEventListener("keydown", escape);
-      };
-    }
-    const root = track.current;
-    const view = stage.current;
-    function sync() {
-      const distance = root.offsetHeight - view.offsetHeight;
-      if (!distance) return;
-      const fraction = -root.getBoundingClientRect().top / distance;
-      const index = Math.max(0,Math.min(last,Math.round(fraction * last)));
-      setBeat(old => Math.floor(old/2) === index ? old : index*2);
-      if (fraction > 1.03 || fraction < -.03) setPlaying(false);
-    }
-    if (restore.current) {
-      restore.current = false;
-      const index = Number(view.querySelector('input[type="range"]').value);
-      align(index);
-    } else sync();
-    window.addEventListener("scroll",sync,{passive:true});
-    return () => window.removeEventListener("scroll",sync);
-  }, [expanded]);
-
-  useEffect(() => {
-    if (!playing) return;
-    const words = conversation[active][Number(reply)].split(" ").length;
-    const timer = setTimeout(() => {
-      if (beat === finalBeat) setPlaying(false);
-      else visit(beat + 1,true);
-    }, Math.max(6500,words*310));
-    return () => clearTimeout(timer);
-  });
-
-  function openPortrait(){
-    setPlaying(false);
-    portrait.current.showModal();
-  }
   return <>
     <div className="tourTrack" ref={track}>
-      <section className="tourStage" ref={stage} data-expanded={expanded}
-        aria-label="Interactive career journey" tabIndex={0}
-        onKeyDown={e=>{
-          if (portrait.current.open || e.target.matches("input")) return;
-          if (e.key==="ArrowRight" || e.key==="ArrowLeft"){
-            e.preventDefault();
-            visit(beat+(e.key==="ArrowRight"?1:-1));
-          }
-        }}>
-        <div className="tourView"
-          onPointerDown={e=>{
-            if (e.button!==0) return;
-            drag.current=e.clientX;
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }}
-          onPointerMove={e=>{
-            if (drag.current===null) return;
-            const fraction = (e.clientX-drag.current)/(e.currentTarget.clientWidth*.36);
-            engine.current?.seek(Math.max(0,Math.min(last,active+Math.max(-1,Math.min(1,fraction)))),false);
-          }}
-          onPointerCancel={()=>{drag.current=null;engine.current?.seek(active,reply)}}
-          onPointerUp={e=>{
-            if(drag.current===null) return;
-            const dx=e.clientX-drag.current;
-            drag.current=null;
-            engine.current?.seek(active,reply);
-            if(Math.abs(dx)>28) visit(Math.max(0,Math.min(last,active+Math.sign(dx)))*2);
-          }}>
-          <canvas ref={screen} aria-label="A travelling robot and a local guide in a 3D studio"/>
-          {mode!=="ready" && <div className="tourFallback">
-            <img src="/portrait-320.webp" width="320" height="320" alt="Muhammad Bin Naveed"/>
-            {mode==="loading"?"Opening the studio…":chapter.label}
-          </div>}
+      <section className="tourStage" aria-label="Interactive career journey">
+        <h1 className="sr-only">About Muhammad Bin Naveed</h1>
+        <canvas ref={screen} aria-label="Orbit walks between eight career milestones in a 3D studio"/>
+        {mode!=="ready" && <div className="tourFallback">
+          <img src="/portrait-320.webp" width="320" height="320" alt="Muhammad Bin Naveed"/>
+          {mode==="loading"?"Opening the studio…":chapter.label}
+        </div>}
+        <div ref={speech} className="speech" aria-live="polite" data-reply={reply}>
+          <div className="speaker">{reply?guests[active]:"Orbit"} · {chapter.date}</div>
+          <h2>{chapter.title}</h2>
+          <p>{conversation[active][Number(reply)]}</p>
         </div>
-        <div className="tourTools">
-          <button onClick={openPortrait}><Aperture/> Portrait</button>
-          <button onClick={()=>{restore.current=true;toggleScreen()}} aria-label={expanded?"Exit fullscreen":"Enter fullscreen"}>
-            {expanded?<Minimize/>:<Maximize/>}<span>{expanded?"Exit":"Fullscreen"}</span>
-          </button>
-        </div>
-        <div className="tourDock">
-          <div className="speech" aria-live="polite" data-reply={reply}>
-            <div className="speaker"><Bot size={19}/> {reply?guests[active]:"Orbit"} <span>·</span> {chapter.date}</div>
-            <div className="speechCopy" key={beat} tabIndex={0} data-lenis-prevent="">
-              {active===0?<h1>{chapter.title}</h1>:<h2>{chapter.title}</h2>}
-              <p>{conversation[active][Number(reply)]}</p>
-              {reply && chapter.marks && <p>Semester results (out of 4) · {chapter.marks.join(" / ")}</p>}
-              {reply && example && <a href={example.url} target="_blank" rel="noreferrer">Visit {example.name} ↗</a>}
-              {active===last && <a href="https://wa.me/923215081609">Hire me on WhatsApp ↗</a>}
-            </div>
-          </div>
-          <div className="tourControls">
-            <button className="tourPlay" onClick={()=>{
-              if (!playing && beat===finalBeat) visit(0,true);
-              setPlaying(!playing);
-            }}>{playing?<Pause/>:<Play/>}{playing?"Pause":beat===finalBeat?"Replay":"Play"}</button>
-            <button aria-label="Previous message" disabled={!beat} onClick={()=>visit(beat-1)}><ArrowLeft/></button>
-            <div className="tourProgress">
-              <strong>{number(active)} / {number(last)} · {chapter.label}</strong>
-              <input type="range" aria-label="Journey milestone" min="0" max={last} value={active}
-                aria-valuetext={chapter.label} onChange={e=>visit(Number(e.target.value)*2)}/>
-            </div>
-            <button aria-label="Next message" disabled={beat===finalBeat} onClick={()=>visit(beat+1)}><ArrowRight/></button>
-          </div>
-        </div>
-        <dialog ref={portrait} data-lenis-prevent="" className="portraitRoom" aria-label="Interactive portrait">
-          <button className="closePortrait" onClick={()=>portrait.current.close()} aria-label="Close portrait"><X/></button>
-          <ParticlePortrait/>
-          <p>Play the 15,000-particle portrait or try your own photo. It stays on your device.</p>
-        </dialog>
       </section>
     </div>
+    <section className="portraitEnd" aria-labelledby="portraitHeading">
+      <h2 id="portraitHeading">Your turn in the studio</h2>
+      <p>Upload a photo and press Play to watch 15,000 particles assemble it. Your photo stays on this device.</p>
+      <ParticlePortrait/>
+    </section>
     <section className="tourNotes">
       <details>
         <summary>Read my full journey</summary>

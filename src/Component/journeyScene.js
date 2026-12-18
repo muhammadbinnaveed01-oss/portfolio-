@@ -5,7 +5,7 @@ const palette = [0x80faff,0xffad69,0x78ddfe,0xff84bc,0xffce61,0x62ffd0,0xff9583,
 const ink = 0x16142f, violet = 0x7865bb, pearl = 0xeee5ff;
 const roadZ = x => 1.84 + .46 * Math.sin(x * Math.PI / 4);
 
-export function mountRoom(canvas, labels) {
+export function mountRoom(canvas, labels, bubble, onMessage) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
   const scene = new T.Scene();
@@ -233,6 +233,7 @@ export function mountRoom(canvas, labels) {
   box(shell,0,0,.275,.38,.23,.05,ink,false,.035);
   box(shell,0,0,.31,.21,.056,.02,0x6effff,true);
   const head=group(shell,0,.65,0);
+  const lips=box(head,0,-.134,.45,.124,.025,.018,0x62ffff,true);
   box(head,0,0,0,1.06,.77,.82,pearl,false,.24);
   box(head,0,0,.29,.91,.59,.31,0x0c1331,false,.15);
   disk(head,0,.47,0,.028,.2,ink);
@@ -249,9 +250,10 @@ export function mountRoom(canvas, labels) {
   });
   const shadow=ball(scene,0,.12,0,.51,.012,.29,0x0c0922);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  let target=0, position=0, frame, visible=false, previous=0, speaking=false;
+  let target=0, progress=0, frame, visible=false, previous=0, lastBeat=-1, width=0;
+  const anchor=new T.Vector3();
   function revealPhoto(time){
-    if(!photo.naturalWidth || portraitTime===-1 || position>1)return;
+    if(!photo.naturalWidth || portraitTime===-1)return;
     portraitTime ??= time;
     const t = reduced.matches?1:Math.min(1,(time-portraitTime)/2600);
     const ctx=monitor.image.getContext("2d");
@@ -269,14 +271,24 @@ export function mountRoom(canvas, labels) {
   function paint(time){
     frame=null;
     if(!visible||document.hidden)return;
-    if(!reduced.matches && target===position && time-previous<32) return schedule();
+    if(!reduced.matches && target===progress && time-previous<32) return schedule();
     const dt=Math.min(60,time-previous);
     previous=time;
-    revealPhoto(time);
-    const difference=target-position;
-    position+=reduced.matches||Math.abs(difference)<.0003?difference:difference*(1-Math.exp(-dt/110));
+    // Reserve the first half of each stop for dialogue. Traverse the full
+    // remaining road at a bounded speed even when a wheel event skips ahead.
+    const difference=target-progress;
+    const speed=dt/(progress%1<.5?720:3200);
+    if(reduced.matches || Math.abs(difference)<=speed) progress=target;
+    else progress+=Math.sign(difference)*speed;
+    const stop=Math.floor(progress), fraction=progress-stop;
+    const walking=fraction>.5 && stop<labels.length-1;
+    const speaking=fraction>=.25 && !walking;
+    const beat=stop*2+(walking?2:speaking?1:0);
+    if(beat!==lastBeat){onMessage(beat);lastBeat=beat}
+    const position=stop+(walking&&!reduced.matches?(fraction-.5)*2:0);
+    if(position<=1)revealPhoto(time);
     const x=position*8-.65, z=roadZ(x);
-    const stride=Math.min(1,Math.abs(difference)*14);
+    const stride=walking&&!reduced.matches?Math.min(1,Math.abs(difference)*42):0;
     const phase=reduced.matches?0:time*.001;
     const step=Math.sin(x*5.1)*stride;
     robot.position.set(x,.02+Math.abs(step)*.067,z);
@@ -285,6 +297,7 @@ export function mountRoom(canvas, labels) {
     glow.position.set(x,.82,z+.56);
     shell.position.y=.73+.018*Math.sin(phase*2.4);
     head.rotation.y=(speaking?.49:.05)+Math.sin(phase*1.4)*.13;
+    lips.scale.y=.024+(speaking?0:.051*Math.abs(Math.sin(phase*11)));
     for(const {eye,leg,arm,side} of limbs){
       eye.scale.y=phase%4>3.85?.017:.109;
       leg.rotation.x=side*step*.71;
@@ -307,6 +320,11 @@ export function mountRoom(canvas, labels) {
     camera.position.set(x+1.42,5.18,8.75);
     camera.lookAt(x+.96,1.69,.1);
     renderer.render(scene,camera);
+    // Project the speaker's head into the overlay so the tail tracks its motion.
+    const speaker=speaking?rooms[stop].guide:head;
+    anchor.set(0,.69,0).applyMatrix4(speaker.matrixWorld).project(camera);
+    bubble.style.setProperty("--speaker-x", (1+anchor.x)*width/2+"px");
+    bubble.style.setProperty("--speaker-y", (50-anchor.y*50)+"%");
     if(!reduced.matches) schedule();
   }
   function schedule(){
@@ -315,9 +333,10 @@ export function mountRoom(canvas, labels) {
   const resize=new ResizeObserver(()=>{
     const {clientWidth:w,clientHeight:h}=canvas;
     if(!w||!h)return;
+    width=w;
     camera.aspect=w/h;
     camera.fov=Math.min(69,Math.max(47,40/camera.aspect));
-    const lift = w/h<1.12 ? .045 : (innerWidth<=1000 && innerHeight<=560 ? .09 : .2);
+    const lift = w/h<1.12 ? -.12 : -.085;
     camera.setViewOffset(w,h,0,h*lift,w,h);
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
@@ -330,7 +349,7 @@ export function mountRoom(canvas, labels) {
   photo.onload=schedule;
   reduced.addEventListener("change",schedule);
   return {
-    seek(value,reply=false){target=value;speaking=reply;schedule()},
+    seek(value){target=value;schedule()},
     dispose(){
       photo.onload=null;
       cancelAnimationFrame(frame);

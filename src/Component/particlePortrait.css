@@ -17,7 +17,6 @@
 }
 .portraitStudio canvas { cursor: pointer; }
 .portraitStudio:not([data-phase]) :is(canvas,label,button),
-.portraitStudio[data-custom="true"] label,
 .portraitStudio[data-phase="playing"] button,
 .portraitStudio:not([data-phase="done"]) .portraitCompanion,
 .portraitStudio[data-custom="true"] .portraitCompanion { display: none; }
