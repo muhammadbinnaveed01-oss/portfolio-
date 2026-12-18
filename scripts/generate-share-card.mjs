@@ -22,14 +22,14 @@ const card = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" h
     <circle cx="955" cy="315" r="217"/><circle cx="955" cy="315" r="245"/>
   </g>
   <g font-family="Arial, sans-serif" font-weight="bold">
-    <text x="55" y="110" fill="#e2d5ff" font-size="52">Muhammad Bin Naveed</text>
-    <g font-size="80" fill="#fff" letter-spacing="-2">
-      <text x="52" y="244">I build websites</text>
-      <text x="52" y="334">that turn visits</text>
-      <text x="52" y="424" fill="#c8a7ff">into enquiries.</text>
+    <text x="54" y="135" fill="#fff" font-size="56" letter-spacing="-1">Muhammad Bin Naveed</text>
+    <rect x="56" y="177" width="84" height="7" rx="3.5" fill="#b38aff"/>
+    <g font-size="65" letter-spacing="-1.8">
+      <text x="52" y="289" fill="#fff">AI-Augmented SEO,</text>
+      <text x="52" y="371" fill="#d0b5ff">GEO &amp; AEO Specialist</text>
     </g>
-    <rect x="56" y="515" width="52" height="8" rx="4" fill="#aa77ff"/>
-    <text x="129" y="535" font-size="46" fill="#f4efff">Full-stack developer</text>
+    <path d="M56 431H709" stroke="#ad8bea" stroke-opacity=".5" stroke-width="2"/>
+    <text x="54" y="513" font-size="45" fill="#f4efff">FULL STACK WEB DEVELOPER</text>
   </g>
 </svg>`);
 await sharp(card).composite([
