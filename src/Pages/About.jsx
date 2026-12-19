@@ -7,14 +7,15 @@ import SEO from "../Component/SEO";
 import { work } from "../content/work";
 import "./about.css";
 
+const compactQuery="(max-width: 800px), (max-height: 520px)";
 const stops = [
   ["Iron Man", "Introduction", "Muhammad Bin Naveed"],
-  ["Thor", "Experience", "Work experience"],
-  ["Thanos", "Education", "Education & training"],
-  ["Loki", "Projects", "Three projects to explore"],
-  ["Spider-Man", "Toolkit", "Tools Muhammad uses"],
-  ["Jade Dragon", "Services", "Why hire Muhammad?"],
-  ["Pixel", "Portrait", "Your turn in the studio"]
+  ["Spider-Man", "Experience", "Work experience"],
+  ["Loki", "Education", "Education & training"],
+  ["Ant-Man", "Projects", "Three projects to explore"],
+  ["James Rogers", "Toolkit", "Tools Muhammad uses"],
+  ["Thor", "Services", "Why hire Muhammad?"],
+  ["Magneto", "Portrait", "Your turn in the studio"]
 ];
 const tools = [
   [FaReact,"React","#61dafb"],[SiJavascript,"JavaScript","#f7df1e"],
@@ -71,16 +72,25 @@ function Dialogue({index, active, open}) {
 export default function About(){
   const track=useRef(null), canvas=useRef(null), bubble=useRef(null), popup=useRef(null);
   const [active,setActive]=useState(0);
+  const [compact,setCompact]=useState(false);
+  useEffect(()=>{
+    const query=matchMedia(compactQuery);
+    const update=()=>setCompact(query.matches);
+    update();
+    query.addEventListener("change",update);
+    return ()=>query.removeEventListener("change",update);
+  },[]);
   const [upload,setUpload]=useState(false);
   useEffect(()=>{
+    if(compact || matchMedia(compactQuery).matches)return;
     let disposed=false, scene, frame;
-    const root=track.current, view=canvas.current;
+    const root=track.current, view=canvas.current, panel=bubble.current;
     function sync(){
       frame=null;
-      const distance=Math.max(1,root.offsetHeight-view.clientHeight);
-      const progress=Math.max(0,Math.min(1,-root.getBoundingClientRect().top/distance))*(stops.length-.4);
+      const distance=Math.max(1,root.offsetHeight-view.parentElement.clientHeight);
+      const progress=Math.max(0,Math.min(1,-root.getBoundingClientRect().top/distance))*stops.length;
       if(scene)scene.seek(progress);
-      else setActive(Math.round(Math.min(stops.length-1,progress)));
+      else setActive(Math.min(stops.length-1,Math.floor(progress+.215)));
     }
     function schedule(){frame??=requestAnimationFrame(sync)}
     window.addEventListener("scroll",schedule,{passive:true});
@@ -97,18 +107,21 @@ export default function About(){
       window.removeEventListener("scroll",schedule);
       window.removeEventListener("resize",schedule);
       scene?.dispose();
+      panel.style.removeProperty("visibility");
+      delete root.dataset.fallback;
     };
-  },[]);
+  },[compact]);
   return <div className="aboutWorld">
     <SEO page="about"/>
     <div className="tourTrack" ref={track}>
       <section className="tourStage" aria-label="About Muhammad Bin Naveed">
-        <canvas ref={canvas} aria-label="Doctor Doom walks silently between seven guides"/>
-        <div ref={bubble} className="speech" aria-live="polite">
+        {!compact && <canvas ref={canvas} aria-label="Doctor Doom walks silently between seven guides"/>}
+        <div ref={bubble} className="speech" aria-live={compact?"off":"polite"}>
           {stops.map(([name,label,title],i)=><article key={label} data-active={active===i}>
+            <span className="guideBadge" style={{backgroundImage: "url(/guide-"+(i+1)+".webp)"}} aria-hidden="true"/>
             <div className="speaker">{name} <span>0{i+1} / 07</span></div>
             {i===0?<h1>{title}</h1>:<h2>{title}</h2>}
-            <Dialogue index={i} active={active===i} open={()=>{setUpload(true);popup.current.showModal()}}/>
+            <Dialogue index={i} active={compact||active===i} open={()=>{setUpload(true);popup.current.showModal()}}/>
           </article>)}
         </div>
       </section>

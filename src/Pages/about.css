@@ -77,3 +77,58 @@ body:has(.photoPopup[open]) {overflow:hidden}
   .speech {position:static;margin:100px auto 0}
   .speech article[data-active],.speech article {display:block;max-height:none}
 }
+
+.guideBadge {display:none}
+@media(max-width:800px),(max-height:520px){
+  .tourTrack,.tourStage {height:auto;position:relative}
+  .tourStage {padding:100px 12px 48px;background:radial-gradient(ellipse at top,#312053,transparent 38%),#100d20}
+  .tourStage>canvas,.speech:after,.meetNaveed small {display:none}
+  .speech {
+    --badge:clamp(68px,21vw,114px);
+    position:static;margin:auto;width:min(100%,610px);border:0;background:none;box-shadow:none
+  }
+  .speech article[data-active] {
+    display:flow-root;position:relative;max-height:none;overflow:visible;
+    padding:clamp(12px,3vw,20px);margin:0 0 54px calc(var(--badge) + 10px);
+    background:linear-gradient(140deg,#241b3c,#151126);border:1px solid #544172;border-radius:18px
+  }
+  .speech article:nth-child(even) {margin-inline:0 calc(var(--badge) + 10px)}
+  .speech article:last-child {margin-bottom:0}
+  .guideBadge {
+    display:block;position:absolute;top:calc(50% - var(--badge)/2);right:calc(100% + 10px);
+    width:var(--badge);aspect-ratio:1;border-radius:50%;border:1px solid #aa87ea;
+    background-color:#241743;background-size:contain;
+    box-shadow:0 0 22px #a96aff38,inset 0 0 12px #895edb55
+  }
+  .speech article:nth-child(even) .guideBadge {left:calc(100% + 10px);right:auto}
+  .speech article:not(:last-child):after {
+    content:"";position:absolute;top:50%;right:calc(100% + 10px + var(--badge)/2);
+    width:calc(100% + 12px);height:calc(50% + 28px);
+    border:2px dashed #9272ce80;border-top:none;border-right:none;border-radius:0 0 0 22px;
+    transform:translateX(100%);z-index:-1
+  }
+  .speech article:nth-child(even):after {left:calc(100% + 10px + var(--badge)/2);right:auto;transform:translateX(-100%) scaleX(-1)}
+  .speech article:not(:first-child):before {
+    content:"";position:absolute;bottom:50%;right:calc(100% + 10px + var(--badge)/2 - 2px);
+    height:calc(50% + 28px);border-left:2px dashed #9272ce80;z-index:-1
+  }
+  .speech article:nth-child(even):before {left:calc(100% + 10px + var(--badge)/2 - 2px);right:auto}
+  .speech p {line-height:1.52;font-size:14px}
+  .speech table {font-size:13px;overflow-wrap:anywhere}
+  .speech :is(td,th) {padding:7px 2px}
+  .tourApps {grid-template-columns:repeat(3,1fr);font-size:11px}
+  .tourProjects {grid-template-columns:1fr}
+  .tourProjects a {display:flex;align-items:center;gap:9px}
+  .tourProjects img {width:42%}
+  .tourFinal {flex-direction:column;text-align:center}
+  .tourFinal .portraitStudio {width:124px;flex:auto}
+  .meetNaveed img {width:64px;margin-right:10px}
+}
+
+@media(max-width:460px){
+  .speech table,.speech tbody,.speech tr,.speech td {display:block}
+  .speech thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .speech td {padding:2px 0;border:none;line-height:1.4}
+  .speech td:first-child {font-weight:700;color:#b5f8ff}
+  .speech tr {padding:6px 0;border-bottom:1px solid #ffffff22}
+}

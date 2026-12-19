@@ -88,7 +88,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
       batches.push(batch);
     }
   }
-  const kit={batchRoom,group,box,ball,disk,geo,mat,place};
+  const kit={group,box,ball,disk,geo,mat,place};
   const roles=stops.map(([role])=>role);
   const labels=stops.map(([,label])=>label);
   const rooms=labels.map((name,i)=>{
@@ -205,7 +205,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     disk(room,0,.103,roadZ(0),.72,.02,ink);
     batchRoom(room,model);
     const host=buildCharacter(room,roles[i],kit);
-    const hostX=roles[i]==="Thanos"?.69:.96;
+    const hostX=roles[i]==="Magneto"?.7:.96;
     host.root.position.set(hostX,.095,1.66);
     host.root.rotation.y=-.32;
     disk(room,hostX,.076,1.66,.51,.04,accent,true);
@@ -219,19 +219,17 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
   function paint(time){
     frame=null;
     if(!visible||document.hidden)return;
-    if(!reduced.matches && target===progress && time-previous<32) return schedule();
-    const dt=Math.min(60,time-previous);
+    if(!reduced.matches && target===progress && target<labels.length && time-previous<32) return schedule();
     previous=time;
     const difference=target-progress;
-    const speed=dt/(progress%1<.57?570:3300);
-    if(reduced.matches || Math.abs(difference)<=speed) progress=target;
-    else progress+=Math.sign(difference)*speed;
-    const stop=Math.floor(progress);
+    progress=target;
+    const stop=Math.min(labels.length-1,Math.floor(progress));
     const fraction=progress-stop;
     const crossing=stop===labels.length-1?0:Math.max(0,(fraction-.57)/.43);
     const active=stop+Number(crossing>=.5);
     if(active!==lastStop){onMessage(active);lastStop=active}
     const position=reduced.matches?active:stop+crossing;
+    bubble.style.visibility=!reduced.matches && crossing>.09 && crossing<.91?"hidden":"visible";
     const x=position*8-.88, z=roadZ(x);
     const stride=crossing>0&&!reduced.matches?Math.min(1,Math.abs(difference)*55):0;
     const phase=reduced.matches?0:time*.001;
@@ -254,7 +252,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     anchor.set(0,speaker.anchor,0).applyMatrix4(speaker.head.matrixWorld).project(camera);
     bubble.style.setProperty("--speaker-x", (1+anchor.x)*width/2+"px");
     bubble.style.setProperty("--speaker-y", (50-anchor.y*50)+"%");
-    if(!reduced.matches) schedule();
+    if(!reduced.matches && progress<labels.length) schedule();
   }
   function schedule(){
     if(visible&&!document.hidden)frame??=requestAnimationFrame(paint);
@@ -277,7 +275,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
   document.addEventListener("visibilitychange",schedule);
   reduced.addEventListener("change",schedule);
   return {
-    seek(value){target=value;schedule()},
+    seek(value){if(target!==value){target=value;schedule()}},
     dispose(){
       cancelAnimationFrame(frame);
       resize.disconnect();
