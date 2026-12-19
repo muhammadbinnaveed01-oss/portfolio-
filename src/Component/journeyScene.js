@@ -1,3 +1,4 @@
+import { buildCharacter } from "./studioCharacters";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -63,7 +64,7 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
   scene.add(new T.HemisphereLight(0xfff8ff,0xa896ff,1.8));
   place(scene,new T.DirectionalLight(0xffecd7,2.1),4,9,5);
   place(scene,new T.DirectionalLight(0xb987ff,2.8),-4,3,-4);
-  const glow=place(scene,new T.PointLight(0x55ddff,4,4),0,1,0);
+  const glow=place(scene,new T.PointLight(0x55ddff,.42,3),0,1,0);
   // Batch fixed furniture by material so a row of road markings draws in one call.
   function batchRoom(room,model){
     const parts=new Map();
@@ -87,9 +88,8 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
       batches.push(batch);
     }
   }
-  let monitor, portraitTime;
-  const photo = new Image();
-  photo.src="/portrait-320.webp";
+  const kit={group,box,ball,disk,geo,mat,place};
+  const roles=["Iron Man","Thor","Thanos","Loki","Spider-Man","Thor","Iron Man"];
   const rooms=labels.map((name,i)=>{
     const room=group(scene,i*8);
     const accent=palette[i];
@@ -148,10 +148,10 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
     for(const side of [-1,1])box(desk,side*1.91,.45,0,.21,.9,1.2,ink);
     box(desk,0,1.3,-.35,.18,.56,.19,ink);
     box(desk,0,1.99,-.32,2.54,1.41,.18,ink,false,.09);
-    const display=print(desk,0,2,-.22,2.36,1.23,(c,w,h)=>{
+    print(desk,0,2,-.22,2.36,1.23,(c,w,h)=>{
       c.fillStyle="#0d122b";c.fillRect(0,0,w,h);
       c.fillStyle=hex;c.font="bold 42px monospace";
-      c.fillText(["~/naveed","index.html","BSCS","print.quote","MERN","iqx.world","FamilyCon","Search"][i],40,68);
+      c.fillText(name,40,68);
       for(let k=0;k<7;k++){
         c.fillStyle=[hex,"#ab8ef4","#ffc397"][k%3];
         c.fillRect(42+(k%3)*32,105+k*38,86+((k+i)*73)%235,13);
@@ -162,7 +162,6 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
         c.fillStyle=k%2?hex:"#8263ef";c.fillRect(480+k*49,340,36,-60-(k*39+i*55)%212);
       }
     });
-    if(i===0)monitor=display.material.map;
     box(desk,.03,1.1,.35,1.36,.07,.45,ink);
     for(let k=0;k<3;k++)box(desk,0,1.14,.23+.11*k,1.18,.01,.033,pearl);
     disk(desk,1.55,1.26,.24,.16,.39,accent);
@@ -204,125 +203,53 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
     disk(room,0,.078,roadZ(0),.78,.04,accent,true);
     disk(room,0,.103,roadZ(0),.72,.02,ink);
     batchRoom(room,model);
-    const guide=group(room,1.18,1.34,1.45);
-    const casing=i%2 ? .33 : .12;
-    box(guide,0,0,0,.95,.76,.72,accent,false,casing);
-    box(guide,0,0,.28,.78,.53,.23,ink,false,.105);
-    disk(guide,0,-.48,0,.26,.2,ink);
-    disk(guide,0,-.6,0,.18,.065,accent,true);
-    const fins=[-1,1].map(side=>{
-      ball(guide,side*.16,.03,.406,.045,.083,.022,accent,true);
-      const fin=group(guide,side*.46,-.06,0);
-      box(fin,0,-.08,0,.16,.41,.29,pearl,false,.07);
-      return fin;
-    });
-    if(i%3===1){
-      box(guide,0,.42,0,1,.09,.89,ink).rotation.y=.42;
-      disk(guide,0,.36,0,.29,.11,ink);
-    }else{
-      disk(guide,0,.43,0,.028,.18,ink);
-      ball(guide,0,.55,0,.08,.08,.08,accent,true);
-    }
-    const mouth=box(guide,0,-.111,.405,.15,.025,.025,accent,true);
-    const marker=disk(room,1.18,.092,1.45,.38,.02,accent,true);
-    return {room,model,guide,fins,mouth,marker};
+    const host=buildCharacter(room,roles[i],kit);
+    host.root.position.set(.96,.095,1.66);
+    host.root.rotation.y=-.32;
+    disk(room,.96,.076,1.66,.51,.04,accent,true);
+    return {room,model,host};
   });
-  const robot=group(scene);
-  const shell=group(robot,0,.73,0);
-  box(shell,0,0,0,.68,.6,.55,pearl,false,.16);
-  box(shell,0,0,.275,.38,.23,.05,ink,false,.035);
-  box(shell,0,0,.31,.21,.056,.02,0x6effff,true);
-  const head=group(shell,0,.65,0);
-  const lips=box(head,0,-.134,.45,.124,.025,.018,0x62ffff,true);
-  box(head,0,0,0,1.06,.77,.82,pearl,false,.24);
-  box(head,0,0,.29,.91,.59,.31,0x0c1331,false,.15);
-  disk(head,0,.47,0,.028,.2,ink);
-  ball(head,0,.61,0,.076,.076,.076,0x76ffff,true);
-  const limbs=[-1,1].map(side=>{
-    const eye=ball(head,side*.19,.025,.45,.047,.109,.033,0x62ffff,true);
-    ball(head,side*.535,0,0,.08,.17,.17,violet);
-    const arm=group(shell,side*.414,.17,0);
-    ball(arm,0,-.21,0,.13,.295,.145,pearl);
-    const leg=group(robot,side*.195,.49,0);
-    disk(leg,0,-.135,0,.089,.28,ink);
-    box(leg,0,-.27,.04,.31,.21,.42,pearl,false,.085);
-    return {eye,arm,leg,side};
-  });
-  const shadow=ball(scene,0,.12,0,.51,.012,.29,0x0c0922);
+  const traveller=buildCharacter(scene,"Doom",kit);
+  const shadow=ball(scene,0,.12,0,.46,.012,.29,0x0c0922);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  let target=0, progress=0, frame, visible=false, previous=0, lastBeat=-1, width=0;
+  let target=0,progress=0,frame,visible=false,previous=0,lastStop=-1,width=0;
   const anchor=new T.Vector3();
-  function revealPhoto(time){
-    if(!photo.naturalWidth || portraitTime===-1)return;
-    portraitTime ??= time;
-    const t = reduced.matches?1:Math.min(1,(time-portraitTime)/2600);
-    const ctx=monitor.image.getContext("2d");
-    ctx.fillStyle="#0d122b";
-    ctx.fillRect(388,0,380,400);
-    for(let row=0;row<20;row++)for(let col=0;col<16;col++){
-      const delay=((row*17+col*37)%59)/128;
-      const rise=1-Math.min(1,Math.max(0,(t-delay)*2))**2;
-      ctx.drawImage(photo,col*20,row*16,20,16,389+col*23+rise*Math.sin(row+col)*28,
-        20+row*18.4+rise*(380-row*18.4),23.5,19);
-    }
-    monitor.needsUpdate=true;
-    if(t===1)portraitTime=-1;
-  }
   function paint(time){
     frame=null;
     if(!visible||document.hidden)return;
     if(!reduced.matches && target===progress && time-previous<32) return schedule();
     const dt=Math.min(60,time-previous);
     previous=time;
-    // Reserve the first half of each stop for dialogue. Traverse the full
-    // remaining road at a bounded speed even when a wheel event skips ahead.
     const difference=target-progress;
-    const speed=dt/(progress%1<.5?720:3200);
+    const speed=dt/(progress%1<.57?570:3300);
     if(reduced.matches || Math.abs(difference)<=speed) progress=target;
     else progress+=Math.sign(difference)*speed;
-    const stop=Math.floor(progress), fraction=progress-stop;
-    const walking=fraction>.5 && stop<labels.length-1;
-    const speaking=fraction>=.25 && !walking;
-    const beat=stop*2+(walking?2:speaking?1:0);
-    if(beat!==lastBeat){onMessage(beat);lastBeat=beat}
-    const position=stop+(walking&&!reduced.matches?(fraction-.5)*2:0);
-    if(position<=1)revealPhoto(time);
-    const x=position*8-.65, z=roadZ(x);
-    const stride=walking&&!reduced.matches?Math.min(1,Math.abs(difference)*42):0;
+    const stop=Math.floor(progress);
+    const fraction=progress-stop;
+    const crossing=stop===labels.length-1?0:Math.max(0,(fraction-.57)/.43);
+    const active=stop+Number(crossing>=.5);
+    if(active!==lastStop){onMessage(active);lastStop=active}
+    const position=reduced.matches?active:stop+crossing;
+    const x=position*8-.88, z=roadZ(x);
+    const stride=crossing>0&&!reduced.matches?Math.min(1,Math.abs(difference)*55):0;
     const phase=reduced.matches?0:time*.001;
-    const step=Math.sin(x*5.1)*stride;
-    robot.position.set(x,.02+Math.abs(step)*.067,z);
-    robot.rotation.y=.17+Math.sign(difference)*stride*1.04;
+    const step=Math.sin(x*4.3)*stride;
+    traveller.root.position.set(x,.094,z);
+    traveller.root.rotation.y=.35+Math.sign(difference)*stride*1.02;
+    traveller.pose(phase,stride,step,false);
     shadow.position.set(x,.12,z);
-    glow.position.set(x,.82,z+.56);
-    shell.position.y=.73+.018*Math.sin(phase*2.4);
-    head.rotation.y=(speaking?.49:.05)+Math.sin(phase*1.4)*.13;
-    lips.scale.y=.024+(speaking?0:.051*Math.abs(Math.sin(phase*11)));
-    for(const {eye,leg,arm,side} of limbs){
-      eye.scale.y=phase%4>3.85?.017:.109;
-      leg.rotation.x=side*step*.71;
-      arm.rotation.x=-side*step*.61;
-      arm.rotation.z=side*(.23+(side===1&&phase%7>5&&!stride?1.92+.28*Math.sin(phase*11):0));
-    }
-    rooms.forEach(({room,model,guide,fins,mouth,marker},i)=>{
-      room.visible=Math.abs(position-i)<1.3;
+    glow.position.set(x,.72,z+.36);
+    rooms.forEach(({room,model,host},i)=>{
+      room.visible=Math.abs(position-i)<1.35;
       if(!room.visible)return;
       model.rotation.y=phase*.55;
-      const talking=speaking && i===Math.round(position);
-      guide.position.y=1.16+.095*Math.sin(phase*2.8+i)+(talking?.16:0);
-      guide.rotation.y=talking?-.17:-.64;
-      guide.rotation.z=.065*Math.sin(phase*2.5);
-      fins[0].rotation.z=talking?-1.9+.35*Math.sin(phase*8):-.42;
-      fins[1].rotation.z=.42+.16*Math.cos(phase*4);
-      mouth.scale.y=.028+(talking?.06*Math.abs(Math.sin(phase*10)):0);
-      marker.scale.x=marker.scale.z=talking?.46:.31;
+      host.pose(phase+i,0,0,i===active);
     });
-    camera.position.set(x+1.42,5.18,8.75);
-    camera.lookAt(x+.96,1.69,.1);
+    camera.position.set(x+1.42,4.45,8.1);
+    camera.lookAt(x+.96,1.59,.1);
     renderer.render(scene,camera);
-    // Project the speaker's head into the overlay so the tail tracks its motion.
-    const speaker=speaking?rooms[stop].guide:head;
-    anchor.set(0,.69,0).applyMatrix4(speaker.matrixWorld).project(camera);
+    const speaker=rooms[active].host;
+    anchor.set(0,speaker.anchor,0).applyMatrix4(speaker.head.matrixWorld).project(camera);
     bubble.style.setProperty("--speaker-x", (1+anchor.x)*width/2+"px");
     bubble.style.setProperty("--speaker-y", (50-anchor.y*50)+"%");
     if(!reduced.matches) schedule();
@@ -336,7 +263,7 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
     width=w;
     camera.aspect=w/h;
     camera.fov=Math.min(69,Math.max(47,40/camera.aspect));
-    const lift = w/h<1.12 ? -.12 : -.085;
+    const lift = w/h<1.12 ? -.15 : -.103;
     camera.setViewOffset(w,h,0,h*lift,w,h);
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
@@ -346,12 +273,10 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
   resize.observe(canvas);
   visibility.observe(canvas);
   document.addEventListener("visibilitychange",schedule);
-  photo.onload=schedule;
   reduced.addEventListener("change",schedule);
   return {
     seek(value){target=value;schedule()},
     dispose(){
-      photo.onload=null;
       cancelAnimationFrame(frame);
       resize.disconnect();
       visibility.disconnect();

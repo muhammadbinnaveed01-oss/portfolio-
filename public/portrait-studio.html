@@ -181,7 +181,7 @@ function mountPortrait(container) {
   input.addEventListener("change", upload);
   action.addEventListener("click", play);
   canvas.addEventListener("click", play);
-  window.addEventListener("keydown", key, true);
+  if (container.dataset.preview !== "true") window.addEventListener("keydown", key, true);
   if (original) load(original, false);
   return () => {
     version++;
