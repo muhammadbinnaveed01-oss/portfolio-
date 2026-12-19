@@ -17,7 +17,47 @@ export function mountPortrait(container) {
     ctx.fillRect(0, 0, width, height);
   }
 
-  function prepare(image) {
+  // Follow a white studio backdrop from the top and sides. Never seed
+  // the bottom edge, where a white shirt often meets the crop.
+  function removeWhiteBackdrop(source, x, y, w, h) {
+    if (w < 8 || h < 8) return;
+    const bitmap = source.getImageData(x, y, w, h);
+    const pixels = bitmap.data;
+    function brightness(i) {
+      const p = i * 4;
+      return Math.min(pixels[p], pixels[p+1], pixels[p+2], pixels[p+3]);
+    }
+    let white = 0;
+    for (let i = 0; i < w; i++) if (brightness(i) >= 245) white++;
+    if (white < w * .8) return;
+
+    const queue = new Uint32Array(w*h);
+    const seen = new Uint8Array(w*h);
+    let end = 0;
+    function visit(i) {
+      if (seen[i]) return;
+      seen[i] = 1;
+      const light = brightness(i);
+      if (light < 205) return;
+      pixels[i*4+3] = Math.max(0, (240-light)*7);
+      if (light >= 230) queue[end++] = i;
+    }
+    for (let i = 0; i < w; i++) visit(i);
+    for (let i = w; i < w*h; i += w) {
+      if (brightness(i) >= 245) visit(i);
+      if (brightness(i+w-1) >= 245) visit(i+w-1);
+    }
+    for (let j = 0; j < end; j++) {
+      const i = queue[j];
+      if (i % w) visit(i-1);
+      if (i % w !== w-1) visit(i+1);
+      if (i >= w) visit(i-w);
+      if (i+w < w*h) visit(i+w);
+    }
+    if (end > w*h*.04 && end < w*h*.94) source.putImageData(bitmap, x, y);
+  }
+
+  function prepare(image, custom) {
     const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
     const w = Math.round(image.naturalWidth * scale);
     const h = Math.round(image.naturalHeight * scale);
@@ -25,7 +65,9 @@ export function mountPortrait(container) {
     nextPhoto.width = width;
     nextPhoto.height = height;
     const source = nextPhoto.getContext("2d");
-    source.drawImage(image, (width-w)/2, (height-h)/2, w, h);
+    const x = Math.floor((width-w)/2), y = Math.floor((height-h)/2);
+    source.drawImage(image, x, y, w, h);
+    if (custom) removeWhiteBackdrop(source, x, y, w, h);
     // Sample a smaller grid for the dust; keep the full canvas for the final reveal.
     const grid = document.createElement("canvas");
     grid.width = width / 3;
@@ -121,7 +163,7 @@ export function mountPortrait(container) {
     try {
       await image.decode();
       if (token !== version) return;
-      prepare(image);
+      prepare(image, custom);
       cancelAnimationFrame(frame);
       status.textContent = "";
       container.dataset.custom = String(custom);
