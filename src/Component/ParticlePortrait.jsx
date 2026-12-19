@@ -7,10 +7,10 @@ export default function ParticlePortrait({preview = false}) {
   useEffect(() => mountPortrait(panel.current), []);
   return (
     <div className="portraitStudio" data-preview={preview} ref={panel}>
-      <img src="/muhammad.webp" width="700" height="700" alt="Muhammad Bin Naveed in a blue pinstripe suit" />
+      {preview && <img src="/muhammad.webp" width="700" height="700" alt="Muhammad Bin Naveed in a blue pinstripe suit" />}
       <canvas width="1080" height="1920" aria-label="Photo assembled from 15,000 particles" />
-      <label>Upload photo<input type="file" accept="image/*" /></label>
-      <output />
+      <label>Choose photo<input type="file" accept="image/*" /></label>
+      <output aria-live="polite" />
       <button type="button">Play · Space</button>
     </div>
   );

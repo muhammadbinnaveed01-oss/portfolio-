@@ -6,7 +6,7 @@ const palette = [0x80faff,0xffad69,0x78ddfe,0xff84bc,0xffce61,0x62ffd0,0xff9583,
 const ink = 0x16142f, violet = 0x7865bb, pearl = 0xeee5ff;
 const roadZ = x => 1.84 + .46 * Math.sin(x * Math.PI / 4);
 
-export function mountRoom(canvas, labels, bubble, onMessage) {
+export function mountRoom(canvas, stops, bubble, onMessage) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
   const scene = new T.Scene();
@@ -89,7 +89,8 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
     }
   }
   const kit={group,box,ball,disk,geo,mat,place};
-  const roles=["Iron Man","Thor","Thanos","Loki","Spider-Man","Thor","Iron Man"];
+  const roles=stops.map(([role])=>role);
+  const labels=stops.map(([,label])=>label);
   const rooms=labels.map((name,i)=>{
     const room=group(scene,i*8);
     const accent=palette[i];
@@ -204,9 +205,10 @@ export function mountRoom(canvas, labels, bubble, onMessage) {
     disk(room,0,.103,roadZ(0),.72,.02,ink);
     batchRoom(room,model);
     const host=buildCharacter(room,roles[i],kit);
-    host.root.position.set(.96,.095,1.66);
+    const hostX=roles[i]==="Thanos"?.69:.96;
+    host.root.position.set(hostX,.095,1.66);
     host.root.rotation.y=-.32;
-    disk(room,.96,.076,1.66,.51,.04,accent,true);
+    disk(room,hostX,.076,1.66,.51,.04,accent,true);
     return {room,model,host};
   });
   const traveller=buildCharacter(scene,"Doom",kit);

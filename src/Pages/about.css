@@ -46,7 +46,13 @@
 .tourFinal .portraitStudio button {width:auto;white-space:nowrap}
 .photoPopup {margin:auto;width:min(95vw,400px);max-height:95dvh;border-radius:20px;padding:12px;background:#171128;color:white}
 .photoPopup::backdrop {background:#09051bbb;backdrop-filter:blur(5px)}
-.photoPopup .portraitStudio {width:min(100%,43dvh)}
+.photoPopup .portraitStudio {width:min(100%,37dvh);min-width:158px}
+.photoPopup h2 {font-size:20px;font-weight:700;margin:4px 0}
+.photoPopup p {font-size:14px;color:#ddd4f8;margin:0 0 14px}
+.photoPopup .portraitStudio:not([data-phase]) {width:100%;aspect-ratio:1.6;background:radial-gradient(ellipse,#402663,#120e20);border:1px dashed #ae97eb}
+.photoPopup .portraitStudio:not([data-phase]) label {display:block;left:50%;top:44%;transform:translate(-50%,-50%);white-space:nowrap;background:#7034c5}
+.photoPopup .portraitStudio:not([data-phase]) output {top:65%;width:100%;left:0;text-align:center}
+.photoPopup .portraitStudio button {white-space:nowrap}
 .dismiss {display:block;margin:0 0 10px auto}
 body:has(.photoPopup[open]) {overflow:hidden}
 @media(max-width:1000px){

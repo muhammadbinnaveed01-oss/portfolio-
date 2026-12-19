@@ -10,6 +10,7 @@ export function mountPortrait(container) {
   const count = 15000;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let frame, photo, dust, atlas, version = 0, visible = false;
+  const popup = container.closest("dialog");
 
   function clear() {
     ctx.fillStyle = "#000";
@@ -97,11 +98,12 @@ export function mountPortrait(container) {
 
   function play() {
     if (!photo || container.dataset.phase === "playing") return;
+    status.textContent = "";
     container.dataset.phase = "playing";
     const start = performance.now();
     let lastPaint = -Infinity;
     function animate(now) {
-      if (!visible) { finish(); return; }
+      if (!visible && !popup?.open) { finish(); return; }
       const t = Math.max(0, (now-start)/5200);
       if (t >= 1) return finish();
       if (now - lastPaint >= 15) {
@@ -115,6 +117,7 @@ export function mountPortrait(container) {
 
   async function load(image, custom) {
     const token = ++version;
+    if (custom) status.textContent = "Preparing photo…";
     try {
       await image.decode();
       if (token !== version) return;
@@ -125,7 +128,8 @@ export function mountPortrait(container) {
       container.dataset.phase = "ready";
       action.textContent = "Play · Space";
       paint(0);
-      if (!custom && reduced.matches) finish();
+      if (custom && popup?.open && !reduced.matches) play();
+      else if (!custom && reduced.matches) finish();
       else if (!custom && visible) play();
     } catch {
       if (token === version) status.textContent = "Choose a different photo.";
@@ -138,8 +142,9 @@ export function mountPortrait(container) {
     input.blur();
     const image = new Image();
     image.src = URL.createObjectURL(file);
+    input.value = "";
     try { await load(image, true); }
-    finally { URL.revokeObjectURL(image.src); input.value = ""; }
+    finally { URL.revokeObjectURL(image.src); }
   }
 
   function key(event) {

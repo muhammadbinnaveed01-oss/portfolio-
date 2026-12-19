@@ -13,8 +13,8 @@ const stops = [
   ["Thanos", "Education", "Education & training"],
   ["Loki", "Projects", "Three projects to explore"],
   ["Spider-Man", "Toolkit", "Tools Muhammad uses"],
-  ["Thor", "Services", "Why hire Muhammad?"],
-  ["Iron Man", "Portrait", "Your turn in the studio"]
+  ["Goku", "Services", "Why hire Muhammad?"],
+  ["Pixel", "Portrait", "Your turn in the studio"]
 ];
 const tools = [
   [FaReact,"React","#61dafb"],[SiJavascript,"JavaScript","#f7df1e"],
@@ -88,7 +88,7 @@ export default function About(){
     sync();
     import("../Component/journeyScene").then(({mountRoom})=>{
       if(disposed)return;
-      scene=mountRoom(view,stops.map(s=>s[1]),bubble.current,setActive);
+      scene=mountRoom(view,stops,bubble.current,setActive);
       sync();
     }).catch(()=>{root.dataset.fallback="true"});
     return ()=>{
@@ -115,6 +115,8 @@ export default function About(){
     </div>
     <dialog ref={popup} className="photoPopup" aria-label="Create your particle portrait" data-lenis-prevent="" onClose={()=>setUpload(false)}>
       <button className="dismiss" onClick={()=>popup.current.close()}>Close ×</button>
+      <h2>Make a particle portrait</h2>
+      <p>Choose a photo from your device. It stays in your browser.</p>
       {upload && <ParticlePortrait/>}
     </dialog>
   </div>;
