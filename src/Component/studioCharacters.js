@@ -5,23 +5,25 @@ export function buildCharacter(parent, role, kit){
   const {group,box,ball,disk,geo,mat,place}=kit;
   const doom=role==="Doom", iron=role==="Iron Man", thor=role==="Thor";
   const titan=role==="Thanos", loki=role==="Loki", spider=role==="Spider-Man";
-  const fighter=role==="Goku", pixel=role==="Pixel";
-  const orange=0xf45b0c, aqua=0x54efff, purple=0x8048d8;
+  const pixel=role==="Pixel";
+  const aqua=0x54efff, purple=0x8048d8;
   const steel=0xabb7cb, gold=0xf6ac24, red=0xc30f20, forest=0x095536;
   const black=0x101426, skin=titan?0x9e6399:0xffbc8a, blue=0x123e96;
-  const suit=fighter?orange:pixel?purple:iron||spider?red:doom||loki?forest:black;
-  const trim=pixel?aqua:thor||doom?steel:spider||fighter?blue:gold;
-  const root=group(parent), body=group(root,0,.79,0);
-  const head=group(body,0,.91,0);
+  const suit=pixel?purple:iron||spider?red:doom||loki?forest:black;
+  const trim=pixel?aqua:thor||doom?steel:spider?blue:gold;
+
   const sides=[-1,1];
   const wide=titan?1.24:1;
-  const torso=group(body);
-  torso.scale.x=wide;
   const curve=(p,points,r,color)=>{
     const key=JSON.stringify([points,r]);
     const geometry=geo(key,()=>new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v))),14,r,6,false));
     return place(p,new T.Mesh(geometry,mat(color)),0,0,0);
   };
+  if(role==="Jade Dragon")return dragon(parent,kit,curve);
+  const root=group(parent), body=group(root,0,.79,0);
+  const head=group(body,0,.91,0);
+  const torso=group(body);
+  torso.scale.x=wide;
   function taper(p,x,y,z,top,bottom,height,color){
     const geometry=geo("coat"+[top,bottom,height],()=>new T.CylinderGeometry(top,bottom,height,20));
     const part=place(p,new T.Mesh(geometry,mat(color)),x,y,z);
@@ -44,7 +46,6 @@ export function buildCharacter(parent, role, kit){
     taper(torso,0,.115,0,.31,.291,.095,doom?0x663921:trim);
     box(torso,0,.115,.192,.14,.098,.045,gold,false,.015);
   }
-  const arcs=[];
   if(pixel){
     // A camera head with a telescoping lens and a shutter button.
     box(head,0,0,0,.89,.59,.5,purple,false,.11);
@@ -56,28 +57,6 @@ export function buildCharacter(parent, role, kit){
     box(head,-.31,.15,.26,.14,.065,.03,0xffffff,true);
     box(torso,0,.46,.24,.36,.2,.05,black,false,.024);
     for(let k=-1;k<=1;k++)box(torso,k*.098,.46,.273,.045,.11,.018,aqua,true);
-  }else if(fighter){
-    ball(head,0,0,0,.314,.36,.304,skin);
-    ball(head,0,.2,-.08,.37,.32,.39,gold);
-    const spike=geo("hair",()=>new T.ConeGeometry(1,1,7));
-    for(let j=-3;j<=3;j++){
-      for(const row of [0,1]){
-        const tip=place(head,new T.Mesh(spike,mat(row?0xf4a321:0xffda48)),j*.11,
-          row?-.13:.437-Math.abs(j)*.04,row?-.36:.01);
-        tip.scale.set(row?.21:.143,row?1.06:.58,.18);
-        tip.rotation.x=row?-2.64:-.5;
-        tip.rotation.z=-j*.3;
-      }
-    }
-    for(const s of sides){
-      const lock=place(head,new T.Mesh(spike,mat(0xffce32)),s*.188,.218,.246);
-      lock.scale.set(.084,.32,.106);lock.rotation.z=Math.PI+s*.6;
-      box(torso,s*.11,.535,.226,.1,.36,.055,blue).rotation.z=-s*.68;
-      const bolt=group(root,s*.67,1,0);
-      curve(bolt,[[0,-.79,0],[s*.16,-.46,.04],[0,-.31,.12],[s*.14,.04,0],
-        [-s*.08,.12,.12],[s*.11,.46,.08],[0,.55,0],[s*.07,.91,0]],.014,aqua);
-      arcs.push(bolt);
-    }
   }else if(doom){
     ball(head,0,.016,-.063,.412,.44,.357,forest);
     ball(head,0,.009,.12,.328,.352,.224,0x041810);
@@ -121,11 +100,14 @@ export function buildCharacter(parent, role, kit){
       ball(head,s*eyeX,.037,eyeZ,eyeW+.019,eyeH+.016,.025,black).rotation.z=s*.24;
       ball(head,s*eyeX,.034,eyeZ+.021,eyeW,eyeH,.015,iron?0xbdfbff:0xfffafa,true).rotation.z=s*.24;
     }
-    if(thor||loki||titan||fighter){
+    if(thor||loki||titan){
       ball(head,s*eyeX,.035,eyeZ+.039,.022,.029,.01,black);
       box(head,s*eyeX,.109,eyeZ+.015,.142,.027,.024,black).rotation.z=s*.28;
     }
     if(doom){
+      box(head,s*.143,.125,.359,.207,.046,.046,0x596479,false,.012).rotation.z=s*.28;
+      box(head,s*.152,-.08,.36,.078,.15,.027,0x708298,false,.015).rotation.z=-s*.51;
+      for(const y of [-.17,.18])ball(head,s*.19,y,.356,.016,.016,.013,0xe5edff);
       ball(torso,s*.325,.589,.194,.096,.096,.042,gold);
     }else if(thor){
       for(let i=0;i<3;i++)ball(torso,s*(.25-i*.035),.585-i*.175,.208,.079,.079,.039,steel);
@@ -141,9 +123,13 @@ export function buildCharacter(parent, role, kit){
       for(let i=0;i<3;i++)box(torso,.183*s,.355-i*.078,.185,.14,.05,.06,gold).rotation.z=s*.29;
     }
     const arm=group(body,s*.406*wide,.55,0);
-    const metal=doom?steel:thor||titan||fighter?skin:suit;
+    const metal=doom?steel:thor||titan?skin:suit;
     ball(arm,0,-.063,0,.166,.191,.173,doom?steel:titan||loki?gold:metal);
     ball(arm,0,-.227,0,.122,.22,.125,metal);
+    if(doom){
+      for(let k=0;k<3;k++)disk(arm,0,-.15-k*.064,0,.153-k*.009,.046,0x69788d);
+      for(let k=-1;k<=1;k++)box(arm,k*.061,-.661,.151,.052,.102,.051,0x77889c,false,.014);
+    }
     const glove=titan&&s===1;
     if(glove){
       const bronze=0x854112;
@@ -171,7 +157,7 @@ export function buildCharacter(parent, role, kit){
         ball(fist,x-.009,y+.009,depth+.036,.008,.008,.004,0xffffff,true);
       }
     }else{
-      disk(arm,0,-.43,0,.119,.27,loki?gold:thor?black:doom?steel:fighter?skin:suit);
+      disk(arm,0,-.43,0,.119,.27,loki?gold:thor?black:doom?steel:suit);
       for(let j=0;j<2;j++)disk(arm,0,-.324-j*.184,0,.126,.036,trim);
       ball(arm,0,-.62,.046,.117,.143,.132,metal);
     }
@@ -187,7 +173,7 @@ export function buildCharacter(parent, role, kit){
       ball(arm,0,.635,.12,.056,.1,.055,0x71eeee,true);
     }
     const leg=group(root,s*.158,.797,0);
-    const boot=fighter?blue:pixel?purple:doom?steel:titan||loki?gold:thor?black:red;
+    const boot=pixel?purple:doom?steel:titan||loki?gold:thor?black:red;
     ball(leg,0,-.19,0,.148,.26,.154,doom?steel:spider?blue:suit);
     disk(leg,0,-.526,0,.127,.348,boot);
     ball(leg,0,-.403,.071,.126,.13,.105,boot);
@@ -195,12 +181,8 @@ export function buildCharacter(parent, role, kit){
     return {s,arm,leg};
   });
   const mouth=iron||doom||spider||pixel?null:box(head,0,-.126,.291,.144,.021,.014,0x492433);
-  return {root,head,anchor:loki?1.02:fighter?.79:.53,pose(time,stride,step,talking){
+  return {root,head,anchor:loki?1.02:.53,pose(time,stride,step,talking){
     const beat=Math.sin(time*2.6);
-    arcs.forEach((arc,j)=>{
-      arc.rotation.y=Math.sin(time*5+j)*.57;
-      arc.scale.y=.96+.08*Math.sin(time*7+j);
-    });
     body.position.y=.79+.012*beat+.041*Math.abs(step);
     head.rotation.y=doom?.28*(1-stride):-.18+.12*beat;
     head.rotation.x=talking?.052*Math.sin(time*5):0;
@@ -212,5 +194,73 @@ export function buildCharacter(parent, role, kit){
       arm.rotation.z=s*(.24+(talking&&s===1?.78+.34*beat:.05*beat));
       if(titan&&s===1)arm.rotation.z=1.48+.09*beat;
     }
+  }};
+}
+
+function dragon(parent,kit,curve){
+  const {group,ball,place,geo,mat,batchRoom}=kit;
+  const root=group(parent), coil=group(root), head=group(root,-.22,1.88,.11);
+  const jade=0x08744d, mint=0x46ba72, gold=0xffb738, flame=0xeb501a, ivory=0xffedbc;
+  const cone=geo("dragonSpine",()=>new T.ConeGeometry(1,1,9));
+  function spike(p,x,y,z,r,h,color,angle){
+    const mesh=place(p,new T.Mesh(cone,mat(color)),x,y,z);
+    mesh.scale.set(r,h,r);
+    mesh.rotation.z=angle;
+    return mesh;
+  }
+  // Arc-length sampling keeps scales evenly spaced around the bends.
+  const path=new T.CatmullRomCurve3([
+    [-.2,1.88,.1],[.24,1.74,-.09],[.43,1.41,-.15],[.13,1.19,0],
+    [-.39,1.22,.1],[-.53,.96,.17],[-.27,.73,.21],[.33,.82,.09],
+    [.49,.56,-.04],[.25,.32,0],[-.16,.35,.13],[-.32,.21,.15],[-.2,.13,.21]
+  ].map(v=>new T.Vector3(...v)));
+  for(let i=0;i<=64;i++){
+    const t=i/64, r=.18*(1-.93*t**3);
+    const v=path.getPointAt(t), d=path.getTangentAt(t);
+    const ring=group(coil,v.x,v.y,v.z);
+    ring.rotation.z=Math.atan2(d.y,d.x);
+    ball(ring,0,0,0,Math.max(.079,r*.71),r,r,i%2?jade:0x0a8956);
+    ball(ring,0,-r*.46,r*.71,.05,r*.51,r*.24,i%2?gold:0xffd270);
+    if(i%2===0){
+      spike(ring,.02,r*1.18,0,r*.36,r,flame,-.52);
+      for(const k of [0,1])ball(ring,k*.056,r*(.18+k*.36),r*(.97-k*.16),.048,r*.24,.017,mint);
+    }
+  }
+  batchRoom(coil);
+  const face=group(head), jaw=group(head,0,-.104,.15);
+  ball(face,0,0,0,.31,.25,.28,jade);
+  ball(face,0,-.017,.27,.205,.117,.235,mint);
+  ball(jaw,0,-.027,.148,.161,.058,.19,gold);
+  ball(jaw,0,.013,.15,.15,.034,.18,0x8c2033);
+  const whiskers=[];
+  for(const s of [-1,1]){
+    for(let j=0;j<4;j++){
+      spike(face,s*(.33-j*.023),.147-j*.111,-.04,.103,.366,j%2?flame:gold,-s*(1.04+j*.32));
+    }
+    curve(face,[[s*.14,.13,0],[s*.24,.31,-.07],[s*.22,.47,-.18],[s*.34,.56,-.21]],.031,gold);
+    curve(face,[[s*.24,.31,-.07],[s*.36,.36,-.12],[s*.43,.46,-.15]],.023,gold);
+    ball(face,s*.184,.06,.207,.089,.077,.045,0x092735);
+    ball(face,s*.184,.06,.239,.064,.057,.027,0xffdb45,true);
+    ball(face,s*.177,.059,.264,.018,.05,.011,0x15102a);
+    ball(face,s*.196,.137,.224,.143,.036,.052,gold).rotation.z=s*.39;
+    ball(face,s*.088,.037,.466,.033,.022,.018,0x12332c);
+    spike(face,s*.119,-.123,.393,.026,.096,ivory,Math.PI);
+    spike(jaw,s*.057,-.129,.19,.065,.254,flame,Math.PI+s*.15);
+    const whisker=group(head,s*.134,-.032,.425);
+    curve(whisker,[[0,0,0],[s*.21,.044,.057],[s*.37,-.095,.025],[s*.49,-.066,-.055]],.014,ivory);
+    whiskers.push(whisker);
+    const paw=group(coil,s*.25,1.28,.11);
+    curve(paw,[[0,0,0],[s*.09,-.12,.138],[s*.006,-.18,.21]],.048,jade);
+    for(let j=-1;j<=1;j++)spike(paw,j*.046,-.208,.218,.024,.105,ivory,Math.PI+j*.39);
+  }
+  batchRoom(face);
+  return {root,head,anchor:.68,pose(time,stride,step,talking){
+    const wave=Math.sin(time*2);
+    root.position.y=.13+.04*wave;
+    coil.rotation.y=.09*wave;
+    head.rotation.y=-.39+.11*Math.sin(time*1.7);
+    head.rotation.x=.09+.055*wave;
+    jaw.rotation.x=.07+(talking?.29*Math.abs(Math.sin(time*6)):0);
+    whiskers.forEach((w,i)=>{w.rotation.z=.16*Math.sin(time*3+i);});
   }};
 }

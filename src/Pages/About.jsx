@@ -13,7 +13,7 @@ const stops = [
   ["Thanos", "Education", "Education & training"],
   ["Loki", "Projects", "Three projects to explore"],
   ["Spider-Man", "Toolkit", "Tools Muhammad uses"],
-  ["Goku", "Services", "Why hire Muhammad?"],
+  ["Jade Dragon", "Services", "Why hire Muhammad?"],
   ["Pixel", "Portrait", "Your turn in the studio"]
 ];
 const tools = [

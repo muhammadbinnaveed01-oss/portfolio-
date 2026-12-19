@@ -88,7 +88,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
       batches.push(batch);
     }
   }
-  const kit={group,box,ball,disk,geo,mat,place};
+  const kit={batchRoom,group,box,ball,disk,geo,mat,place};
   const roles=stops.map(([role])=>role);
   const labels=stops.map(([,label])=>label);
   const rooms=labels.map((name,i)=>{
