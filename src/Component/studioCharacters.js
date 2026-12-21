@@ -194,13 +194,17 @@ export function buildCharacter(parent, role, kit){
     return {s,arm,leg};
   });
   const mouth=iron||doom||spider||ant?null:box(head,0,-.126,.291,.144,.021,.014,0x492433);
-  return {root,head,body,limbs,orbit,anchor:loki?1.02:.53,pose(time,stride,step,talking,attack=0){
+  return {root,head,body,limbs,orbit,cape,anchor:loki?1.02:.53,pose(time,stride,step,talking,attack=0){
     // Restore the local joints before layering a duel over the base pose.
     body.rotation.set(0,0,0);
     head.rotation.z=0;
     for(const {leg} of limbs)leg.rotation.z=0;
     const beat=Math.sin(time*2.6);
-    if(orbit)orbit.rotation.z=time*1.4;
+    if(orbit){
+      orbit.position.x=.94;
+      orbit.scale.setScalar(1);
+      orbit.rotation.z=time*1.4;
+    }
     if(magnet||iron)root.position.y=.22+.078*beat;
     if(spider)body.rotation.x=.28+.09*beat;
     if(ant)body.rotation.y=.26*beat;
@@ -208,14 +212,17 @@ export function buildCharacter(parent, role, kit){
     if(loki)head.rotation.z=.09*beat;
     body.position.y=.79+.012*beat+.041*Math.abs(step);
     head.rotation.y=doom?.28*(1-stride):-.18+.12*beat;
-    head.rotation.x=talking?.052*Math.sin(time*5):0;
-    if(mouth)mouth.scale.y=.019+(talking?.047*Math.abs(Math.sin(time*10)):0);
-    if(cape)cape.rotation.x=.06+.22*stride+.035*beat;
+    head.rotation.x=Number(talking)*.052*Math.sin(time*5);
+    if(mouth)mouth.scale.y=.019+Number(talking)*.047*Math.abs(Math.sin(time*10));
+    if(cape){
+      cape.scale.y=1;
+      cape.rotation.x=.06+.22*stride+.035*beat;
+    }
     for(const {s,arm,leg} of limbs){
       leg.rotation.x=s*step*.5;
       if(doom)leg.position.y=.797+.055*Math.max(0,s*step);
       arm.rotation.x=-s*step*.48*(doom&&s===1?1-attack:1);
-      arm.rotation.z=s*(.24+(talking&&s===1?.78+.34*beat:.05*beat));
+      arm.rotation.z=s*(.24+(s===1?Number(talking)*(.78+.29*beat)+.05*beat:.05*beat));
       if(iron){arm.rotation.x=s===-1?-1.37:.28;arm.rotation.z=s*.5}
       if(spider){leg.rotation.z=s*.51;arm.rotation.z=s*(1.05+.18*beat);arm.rotation.x=-.71}
       if(loki)arm.rotation.z=s===-1?-.17:1.31+.16*beat;

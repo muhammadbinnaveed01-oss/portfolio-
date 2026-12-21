@@ -8,14 +8,7 @@ const palette = [0x70ffc6,0xe4be72,0x91ff95,0xff9574,0x67d9ee,0xffdb91,0xcb9cff,
 const ink = 0x071718, violet = 0x376053, pearl = 0xeee5ff;
 const roadZ = x => 1.84 + .46 * Math.sin(x * Math.PI / 4);
 
-export function mountRoom(canvas, stops, bubble, onMessage) {
-  const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
-  const scene = new T.Scene();
-  scene.background = new T.Color(0x061815);
-  scene.fog = new T.Fog(0x12322d,11,20);
-  const camera = new T.PerspectiveCamera(39,1,.1,32);
-  const materials = new Map(), shapes = new Map(), textures = [], batches = [];
+export function studioKit(materials=new Map(),shapes=new Map()){
   function mat(color,lit=false){
     const key = color + ":" + lit;
     if(!materials.has(key)) materials.set(key,lit ? new T.MeshBasicMaterial({color}) :
@@ -49,6 +42,19 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     mesh.scale.set(r,h,r);
     return mesh;
   }
+  return {group,box,ball,disk,geo,mat,place};
+}
+
+export function mountRoom(canvas, stops, bubble, onMessage) {
+  const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
+  const scene = new T.Scene();
+  scene.background = new T.Color(0x061815);
+  scene.fog = new T.Fog(0x12322d,11,20);
+  const camera = new T.PerspectiveCamera(39,1,.1,32);
+  const materials = new Map(), shapes = new Map(), textures = [], batches = [];
+  const kit=studioKit(materials,shapes);
+  const {group,box,ball,disk,geo,place}=kit;
   // Painted textures keep the skyline and terminal lettering to one draw each.
   function print(parent,x,y,z,w,h,paint){
     const sheet=document.createElement("canvas");
@@ -90,7 +96,6 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
       batches.push(batch);
     }
   }
-  const kit={group,box,ball,disk,geo,mat,place};
   const roles=stops.map(([role])=>role);
   const labels=stops.map(([,label])=>label);
   const rooms=labels.map((name,i)=>{
@@ -220,6 +225,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let target=0,progress=0,frame,visible=false,previous=0,lastStop=-1,width=0;
   const anchor=new T.Vector3();
+  let encounter=-1, engagement=0, phase=0;
   let previousX, walk={stride:0,turn:0,phase:0};
   function paint(time){
     frame=null;
@@ -234,7 +240,13 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     walk=reset?{stride:0,turn:0,phase:0}:walkFrame(walk,x-previousX,elapsed);
     previousX=x;
     const {stride,turn}=walk;
-    const phase=reduced.matches?0:time*.001;
+    // Freeze the animation clock offscreen. Ease into a new opponent even
+    // when the user skips several rooms or reverses at a boundary.
+    const dt=Math.min(elapsed,.065);
+    if(reduced.matches)phase=0;
+    else phase+=dt;
+    if(encounter!==stop){encounter=stop;engagement=0}
+    engagement=Math.min(1,engagement+dt/.38);
     const step=Math.sin(walk.phase)*stride;
     traveller.root.position.set(x,.094,z);
     traveller.root.rotation.y=.35+turn*1.02;
@@ -249,9 +261,9 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
       host.root.rotation.set(0,-.32,0);
       host.root.scale.setScalar(1);
       host.root.visible=reduced.matches || i>=stop;
-      host.pose(reduced.matches?0:phase+i,0,0,i===active);
+      host.pose(reduced.matches?0:phase+i,0,0,reduced.matches?0:T.MathUtils.smoothstep(1-Math.abs(position-i),.25,.85));
     });
-    duel(traveller,rooms[stop].host,roles[stop],stop,phase,fraction,reduced.matches);
+    duel(traveller,rooms[stop].host,roles[stop],stop,phase,fraction,reduced.matches,T.MathUtils.smoothstep(engagement,0,1));
     camera.position.set(focus+.54,4.45,8.1);
     camera.lookAt(focus+.08,1.29,.1);
     renderer.render(scene,camera);
