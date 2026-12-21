@@ -2,16 +2,16 @@ import { buildCharacter } from "./studioCharacters";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-const palette = [0x80faff,0xffad69,0x78ddfe,0xff84bc,0xffce61,0x62ffd0,0xff9583,0xc6a2ff];
-const ink = 0x16142f, violet = 0x7865bb, pearl = 0xeee5ff;
+const palette = [0x70ffc6,0xe4be72,0x91ff95,0xff9574,0x67d9ee,0xffdb91,0xcb9cff,0x68e1ad];
+const ink = 0x071718, violet = 0x376053, pearl = 0xeee5ff;
 const roadZ = x => 1.84 + .46 * Math.sin(x * Math.PI / 4);
 
 export function mountRoom(canvas, stops, bubble, onMessage) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
   const scene = new T.Scene();
-  scene.background = new T.Color(0x302955);
-  scene.fog = new T.Fog(0x483374,11,20);
+  scene.background = new T.Color(0x061815);
+  scene.fog = new T.Fog(0x12322d,11,20);
   const camera = new T.PerspectiveCamera(39,1,.1,32);
   const materials = new Map(), shapes = new Map(), textures = [], batches = [];
   function mat(color,lit=false){
@@ -63,7 +63,7 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
   }
   scene.add(new T.HemisphereLight(0xfff8ff,0xa896ff,1.8));
   place(scene,new T.DirectionalLight(0xffecd7,2.1),4,9,5);
-  place(scene,new T.DirectionalLight(0xb987ff,2.8),-4,3,-4);
+  place(scene,new T.DirectionalLight(0x53ffab,2.8),-4,3,-4);
   const glow=place(scene,new T.PointLight(0x55ddff,.42,3),0,1,0);
   // Batch fixed furniture by material so a row of road markings draws in one call.
   function batchRoom(room,model){
@@ -95,14 +95,14 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     const room=group(scene,i*8);
     const accent=palette[i];
     const hex="#"+accent.toString(16).padStart(6,"0");
-    box(room,0,-.17,0,8,.32,12,0x403761);
-    box(room,0,4,-3.25,8,8.2,.3,0x32295a);
+    box(room,0,-.17,0,8,.32,12,0x182e30);
+    box(room,0,4,-3.25,8,8.2,.3,0x102625);
     box(room,0,5.32,-2.92,8,.16,.55,ink);
     box(room,0,5.22,-2.68,6.8,.035,.035,accent,true);
     // Finish the exposed ends of the studio with illuminated, recessed shelves.
     if(i===0 || i===labels.length-1){
       const side=i===0?-1:1;
-      box(room,side*4.05,2.6,1.25,.14,5.2,8.9,0x241d45);
+      box(room,side*4.05,2.6,1.25,.14,5.2,8.9,0x0e2421);
       for(let row=0;row<4;row++){
         box(room,side*3.78,.65+row,-.64,.5,.08,3.85,violet);
         box(room,side*3.53,.63+row,-.64,.025,.04,3.85,accent,true);
@@ -123,13 +123,14 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     box(room,-1.74,2.91,-3,3.86,3.85,.22,ink);
     print(room,-1.74,2.91,-2.87,3.6,3.56,(c,w,h)=>{
       const sky=c.createLinearGradient(0,0,0,h);
-      sky.addColorStop(0,"#18174d");sky.addColorStop(.63,"#9863dc");sky.addColorStop(1,hex);
+      sky.addColorStop(0,"#020f15");sky.addColorStop(.63,"#166450");sky.addColorStop(1,hex);
       c.fillStyle=sky;c.fillRect(0,0,w,h);
       c.fillStyle="#fff0ce";c.beginPath();c.arc(210+i*38,240,93,0,7);c.fill();
+      c.fillStyle="#031914";c.beginPath();c.arc(218+i*38,234,88,0,7);c.fill();
       for(let k=0;k<86;k++) c.fillRect(k*167%w,k*k*51%375,3,3);
       for(let j=0;j<2;j++)for(let k=0;k<14;k++){
         const top=395+j*130+Math.sin(k*7.8+i+j)*116;
-        c.fillStyle=j?"#201a48":"#5d4794";c.fillRect(k*60,top,57,h);
+        c.fillStyle=j?"#04201f":"#104037";c.fillRect(k*60,top,57,h);
         c.fillStyle="#ffddac";
         for(let row=0;row<12;row++)if((row+k)%3)c.fillRect(k*60+12,top+row*26+13,15,6);
       }
@@ -137,14 +138,14 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     box(room,-1.36,2.9,-2.82,.06,3.7,.06,ink);
     box(room,-1.76,1.12,-2.76,3.85,.1,.34,violet);
     print(room,1.84,3.42,-3.07,3.26,1.08,(c,w,h)=>{
-      c.fillStyle="#1a1335";c.fillRect(0,0,w,h);
+      c.fillStyle="#081816";c.fillRect(0,0,w,h);
       c.fillStyle=hex;c.fillRect(0,0,10,h);
       c.font="bold 40px sans-serif";c.fillText("0"+(i+1)+"   /   0"+labels.length,48,76);
       c.fillStyle="white";c.font="bold 88px sans-serif";c.fillText(name,44,192,w-78);
     });
     // Each desk has a different working display and matching objects.
     const desk=group(room,-.38,0,-1.17);
-    box(desk,0,.97,0,4.45,.18,1.52,0xad8bd0,false,.07);
+    box(desk,0,.97,0,4.45,.18,1.52,0x417363,false,.07);
     box(desk,0,.89,.75,4.2,.035,.035,accent,true);
     for(const side of [-1,1])box(desk,side*1.91,.45,0,.21,.9,1.2,ink);
     box(desk,0,1.3,-.35,.18,.56,.19,ink);
@@ -212,6 +213,11 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     return {room,model,host};
   });
   const traveller=buildCharacter(scene,"Doom",kit);
+  // The beam and fragments share geometry and use scroll time for reversible encounters.
+  const beam=ball(scene,0,0,0,1,1,1,0xbaffcb,true);
+  const burst=group(scene);
+  const shards=Array.from({length:18},(_,k)=>
+    box(burst,0,0,0,.034,.124,.036,k%3?0x59ffac:0xffda87,true));
   const shadow=ball(scene,0,.12,0,.46,.012,.29,0x0c0922);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let target=0,progress=0,frame,visible=false,previous=0,lastStop=-1,width=0;
@@ -225,31 +231,55 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     progress=target;
     const stop=Math.min(labels.length-1,Math.floor(progress));
     const fraction=progress-stop;
-    const crossing=stop===labels.length-1?0:Math.max(0,(fraction-.57)/.43);
+    const last=stop===labels.length-1;
+    const crossing=last?0:Math.max(0,(fraction-.45)/.55);
     const active=stop+Number(crossing>=.5);
     if(active!==lastStop){onMessage(active);lastStop=active}
+    // Approach from the very first pixel, then pass in front of the guide.
     const position=reduced.matches?active:stop+crossing;
-    bubble.style.visibility=!reduced.matches && crossing>.09 && crossing<.91?"hidden":"visible";
-    const x=position*8-.88, z=roadZ(x);
-    const stride=crossing>0&&!reduced.matches?Math.min(1,Math.abs(difference)*55):0;
+    const approach=reduced.matches?0:Math.min(1,fraction/.45)*(1-crossing);
+    const attack=reduced.matches?0:Math.max(0,1-Math.abs(fraction-.32)/.16);
+    const hit=reduced.matches?0:T.MathUtils.smoothstep(fraction,.32,.48);
+    const exit=last&&!reduced.matches?Math.max(0,(fraction-.45)/.55):0;
+    const x=position*8-1.28+.69*approach+exit*1.47;
+    const z=roadZ(x)+.45*Math.sin(Math.PI*crossing);
+    const stride=!reduced.matches && (fraction<.45||crossing>0||exit>0)?Math.min(1,Math.abs(difference)*100):0;
     const phase=reduced.matches?0:time*.001;
     const step=Math.sin(x*4.3)*stride;
     traveller.root.position.set(x,.094,z);
     traveller.root.rotation.y=.35+Math.sign(difference)*stride*1.02;
-    traveller.pose(phase,stride,step,false);
+    traveller.pose(phase,stride,step,false,attack);
+    const enemyX=stop*8+rooms[stop].host.root.position.x;
+    beam.visible=attack>0;
+    beam.position.set((x+enemyX+.42)/2,1.36,(z+1.66)/2);
+    beam.rotation.y=Math.atan2(z-1.66,enemyX-x-.42);
+    beam.scale.set(Math.hypot(enemyX-x-.42,z-1.66)/2,.058*attack,.058*attack);
+    burst.position.set(enemyX,1.15,1.66);
+    burst.visible=hit>0&&hit<1;
+    if(burst.visible)shards.forEach((piece,k)=>{
+      const angle=k*2.4, radius=(.51+k%4*.16)*hit;
+      piece.position.set(Math.cos(angle)*radius,Math.sin(angle)*radius,(k%5)*hit*.15);
+      piece.rotation.z=angle+1.57;
+      piece.scale.set(.034,.124,.036).multiplyScalar(Math.sin(hit*Math.PI));
+    });
     shadow.position.set(x,.12,z);
     glow.position.set(x,.72,z+.36);
     rooms.forEach(({room,model,host},i)=>{
       room.visible=Math.abs(position-i)<1.35;
       if(!room.visible)return;
       model.rotation.y=phase*.55;
-      host.pose(phase+i,0,0,i===active);
+      const defeat=reduced.matches?0:i<stop?1:i===stop?hit:0;
+      host.pose(reduced.matches?0:phase+i,0,0,i===active);
+      host.root.visible=defeat<1;
+      host.root.scale.setScalar(Math.max(.001,1-defeat));
+      host.root.rotation.z=-defeat*.85;
     });
-    camera.position.set(x+1.42,4.45,8.1);
-    camera.lookAt(x+.96,1.59,.1);
+    const focus=position*8+.16*approach+exit*.69;
+    camera.position.set(focus+.54,4.45,8.1);
+    camera.lookAt(focus+.08,1.59,.1);
     renderer.render(scene,camera);
     const speaker=rooms[active].host;
-    anchor.set(0,speaker.anchor,0).applyMatrix4(speaker.head.matrixWorld).project(camera);
+    anchor.set(active*8+speaker.root.position.x,1.85+speaker.anchor,1.66).project(camera);
     bubble.style.setProperty("--speaker-x", (1+anchor.x)*width/2+"px");
     bubble.style.setProperty("--speaker-y", (50-anchor.y*50)+"%");
     if(!reduced.matches && progress<labels.length) schedule();

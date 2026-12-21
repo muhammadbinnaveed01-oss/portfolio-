@@ -168,6 +168,12 @@ export function buildCharacter(parent, role, kit){
       for(let j=0;j<2;j++)disk(arm,0,-.324-j*.184,0,.126,.036,trim);
       ball(arm,0,-.62,.046,.117,.143,.132,metal);
     }
+    if(doom){
+      for(let k=0;k<3;k++)ball(arm,(k-1)*.052,-.454,.118,.016,.027,.012,0x57ffad,true);
+      box(head,s*.113,.034,.405,.106,.018,.009,0x89ffb3,true).rotation.z=s*.24;
+    }
+    if(iron||ant)for(let k=0;k<3;k++)box(arm,0,-.367-k*.056,.116,.115,.018,.017,iron?gold:red);
+    if(thor)for(let k=0;k<3;k++)box(arm,0,-.39-k*.056,.116,.125,.015,.015,steel);
     if(iron)ball(arm,0,-.62,.169,.077,.077,.024,0xabffff,true);
     if(thor&&s===-1){
       disk(arm,0,-.41,.092,.034,.78,0x713a22);
@@ -188,9 +194,14 @@ export function buildCharacter(parent, role, kit){
     return {s,arm,leg};
   });
   const mouth=iron||doom||spider||ant?null:box(head,0,-.126,.291,.144,.021,.014,0x492433);
-  return {root,head,anchor:loki?1.02:.53,pose(time,stride,step,talking){
+  return {root,head,anchor:loki?1.02:.53,pose(time,stride,step,talking,attack=0){
     const beat=Math.sin(time*2.6);
     if(orbit)orbit.rotation.z=time*1.4;
+    if(magnet||iron)root.position.y=.22+.078*beat;
+    if(spider)body.rotation.x=.28+.09*beat;
+    if(ant)body.rotation.y=.26*beat;
+    if(shield)body.rotation.y=-.32;
+    if(loki)head.rotation.z=.09*beat;
     body.position.y=.79+.012*beat+.041*Math.abs(step);
     head.rotation.y=doom?.28*(1-stride):-.18+.12*beat;
     head.rotation.x=talking?.052*Math.sin(time*5):0;
@@ -200,7 +211,14 @@ export function buildCharacter(parent, role, kit){
       leg.rotation.x=s*step*.61;
       arm.rotation.x=-s*step*.48;
       arm.rotation.z=s*(.24+(talking&&s===1?.78+.34*beat:.05*beat));
-      if(magnet&&s===1)arm.rotation.z=1.12+.09*beat;
+      if(iron){arm.rotation.x=s===-1?-1.37:.28;arm.rotation.z=s*.5}
+      if(spider){leg.rotation.z=s*.51;arm.rotation.z=s*(1.05+.18*beat);arm.rotation.x=-.71}
+      if(loki)arm.rotation.z=s===-1?-.17:1.31+.16*beat;
+      if(ant){arm.rotation.x=-.86+s*.46*beat;leg.rotation.x=s*.37}
+      if(shield&&s===-1){arm.rotation.z=-.22;arm.rotation.x=-.78}
+      if(thor&&s===-1){arm.rotation.z=-2.24+.27*beat;arm.rotation.x=-.42}
+      if(magnet)arm.rotation.z=s*(1.12+.09*beat);
+      if(doom&&s===1)arm.rotation.z+=attack*1.35;
     }
   }};
 }

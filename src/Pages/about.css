@@ -1,8 +1,8 @@
 .aboutWorld {background:#110e24;color:#fbfaff}
-.tourTrack {height:calc(100dvh + 970svh)}
+.tourTrack {height:calc(100dvh + 700svh)}
 .tourStage {
   position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate;
-  background:radial-gradient(ellipse at 50% 30%,#5e428b,#201638 74%);
+  background:radial-gradient(ellipse at 50% 30%,#185544,#061412 74%);
 }
 .tourStage>canvas {display:block;width:100%;height:100%}
 .speech {
@@ -10,8 +10,8 @@
   --w:min(510px,93vw);
   --left:clamp(3vw,calc(var(--speaker-x) - var(--w)/2),calc(97vw - var(--w)));
   position:absolute;left:var(--left);width:var(--w);bottom:calc(100% - var(--speaker-y) + 14px);
-  background:#100d23f7;border-radius:20px;
-  border:1px solid #d9bdff99;box-shadow:0 10px 30px #08062052;
+  background:#071815fa;border-radius:20px;
+  border:1px solid #68d7aa99;box-shadow:0 10px 30px #08062052;
 }
 .speech article {padding:16px 20px;max-height:calc(var(--speaker-y) - 110px);overflow:auto;scrollbar-width:thin}
 .speech article[data-active=false] {display:none}
@@ -21,11 +21,11 @@
   width:24px;height:15px;background:#110c24f5;clip-path:polygon(0 0,100% 0,50% 100%);
   transform:translateX(-50%);
 }
-.speaker {display:flex;justify-content:space-between;font-weight:650;color:#b5f8ff;font-size:14px}
-.speaker span,.speech small {color:#cfb7ff;font-size:13px}
+.speaker {display:flex;justify-content:space-between;font-weight:650;color:#70ffbd;font-size:14px}
+.speaker span,.speech small {color:#f3d18a;font-size:13px}
 .speech :is(h1,h2) {font-weight:750;font-size:clamp(19px,1.6vw,24px);line-height:1.15;letter-spacing:-.025em;margin:5px 0 10px}
 .speech p {line-height:1.42;color:#e5e2f1;font-size:15px;margin-bottom:8px}
-.speech a {color:#d7beff;font-weight:650;font-size:14px}
+.speech a {color:#89efc6;font-weight:650;font-size:14px}
 .meetNaveed img {width:100px;float:left;margin:0 15px 6px 0;border-radius:50%;border:2px solid #bca0fc}
 .speech table {font-size:14px;line-height:1.25;width:100%;margin-bottom:8px;text-align:left}
 .speech :is(td,th) {border-bottom:1px solid #ffffff22;padding:6px 5px}
@@ -56,9 +56,19 @@
 .dismiss {display:block;margin:0 0 10px auto}
 body:has(.photoPopup[open]) {overflow:hidden}
 @media(max-width:1000px){
-  body:has(.aboutWorld) aside[aria-label="Quick actions"] :is(a,button) {top:20px;bottom:auto;width:40px;height:40px}
-  body:has(.aboutWorld) aside[aria-label="Quick actions"] a {right:8px}
-  body:has(.aboutWorld) aside[aria-label="Quick actions"] button {left:8px;right:auto}
+  body:has(.aboutWorld) nav[aria-label="Primary"] {
+    background:#071411;box-shadow:0 1px #50886c66;
+    padding:calc(8px + env(safe-area-inset-top)) 52px 8px;align-items:center;
+    height:calc(68px + env(safe-area-inset-top))
+  }
+  body:has(.aboutWorld) aside[aria-label="Quick actions"] :is(a,button) {
+    top:calc(13px + env(safe-area-inset-top));bottom:auto;width:42px;height:42px;z-index:60
+  }
+  body:has(.aboutWorld) aside[aria-label="Quick actions"] a {right:6px}
+  body:has(.aboutWorld) aside[aria-label="Quick actions"] button {left:6px;right:auto;background:#205540}
+  body:has(.aboutWorld) nav[aria-label="Primary"] ul {max-width:100%}
+  body:has(.aboutWorld) nav[aria-label="Primary"] a {padding-inline:clamp(8px,3vw,14px)}
+  .speech article {scroll-margin-top:84px}
 }
 @media(max-width:535px),(max-height:680px){
   .speech article {padding:11px 13px;max-height:calc(var(--speaker-y) - 94px)}
@@ -81,7 +91,7 @@ body:has(.photoPopup[open]) {overflow:hidden}
 .guideBadge {display:none}
 @media(max-width:800px),(max-height:520px){
   .tourTrack,.tourStage {height:auto;position:relative}
-  .tourStage {padding:100px 12px 48px;background:radial-gradient(ellipse at top,#312053,transparent 38%),#100d20}
+  .tourStage {padding:100px 12px 48px;background:radial-gradient(ellipse at top,#153f35,transparent 38%),#061210}
   .tourStage>canvas,.speech:after,.meetNaveed small {display:none}
   .speech {
     --badge:clamp(68px,21vw,114px);
@@ -90,27 +100,27 @@ body:has(.photoPopup[open]) {overflow:hidden}
   .speech article[data-active] {
     display:flow-root;position:relative;max-height:none;overflow:visible;
     padding:clamp(12px,3vw,20px);margin:0 0 54px calc(var(--badge) + 10px);
-    background:linear-gradient(140deg,#241b3c,#151126);border:1px solid #544172;border-radius:18px
+    background:linear-gradient(140deg,#123329,#091e1b);border:1px solid #346450;border-radius:18px
   }
   .speech article:nth-child(even) {margin-inline:0 calc(var(--badge) + 10px)}
   .speech article:last-child {margin-bottom:0}
   .guideBadge {
     display:block;position:absolute;top:calc(50% - var(--badge)/2);right:calc(100% + 10px);
-    width:var(--badge);aspect-ratio:1;border-radius:50%;border:1px solid #aa87ea;
-    background-color:#241743;background-size:contain;
+    width:var(--badge);aspect-ratio:1;border-radius:50%;border:1px solid #68dba4;
+    background-color:#12382c;background-size:contain;
     box-shadow:0 0 22px #a96aff38,inset 0 0 12px #895edb55
   }
   .speech article:nth-child(even) .guideBadge {left:calc(100% + 10px);right:auto}
   .speech article:not(:last-child):after {
     content:"";position:absolute;top:50%;right:calc(100% + 10px + var(--badge)/2);
     width:calc(100% + 12px);height:calc(50% + 28px);
-    border:2px dashed #9272ce80;border-top:none;border-right:none;border-radius:0 0 0 22px;
+    border:2px dashed #69d29e88;border-top:none;border-right:none;border-radius:0 0 0 22px;
     transform:translateX(100%);z-index:-1
   }
   .speech article:nth-child(even):after {left:calc(100% + 10px + var(--badge)/2);right:auto;transform:translateX(-100%) scaleX(-1)}
   .speech article:not(:first-child):before {
     content:"";position:absolute;bottom:50%;right:calc(100% + 10px + var(--badge)/2 - 2px);
-    height:calc(50% + 28px);border-left:2px dashed #9272ce80;z-index:-1
+    height:calc(50% + 28px);border-left:2px dashed #69d29e88;z-index:-1
   }
   .speech article:nth-child(even):before {left:calc(100% + 10px + var(--badge)/2 - 2px);right:auto}
   .speech p {line-height:1.52;font-size:14px}
@@ -131,4 +141,11 @@ body:has(.photoPopup[open]) {overflow:hidden}
   .speech td {padding:2px 0;border:none;line-height:1.4}
   .speech td:first-child {font-weight:700;color:#b5f8ff}
   .speech tr {padding:6px 0;border-bottom:1px solid #ffffff22}
+}
+
+body:has(.aboutWorld) nav[aria-label="Primary"] a[aria-current="page"]>span:first-child {background:#226649!important}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+  .guideBadge {animation:guideHover 3s ease-in-out infinite alternate}
+  .speech article:nth-child(even) .guideBadge {animation-delay:-1.6s}
+  @keyframes guideHover {to{transform:translateY(-4px) rotate(4deg)}}
 }

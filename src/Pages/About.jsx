@@ -90,7 +90,7 @@ export default function About(){
       const distance=Math.max(1,root.offsetHeight-view.parentElement.clientHeight);
       const progress=Math.max(0,Math.min(1,-root.getBoundingClientRect().top/distance))*stops.length;
       if(scene)scene.seek(progress);
-      else setActive(Math.min(stops.length-1,Math.floor(progress+.215)));
+      else setActive(Math.min(stops.length-1,Math.floor(progress+.275)));
     }
     function schedule(){frame??=requestAnimationFrame(sync)}
     window.addEventListener("scroll",schedule,{passive:true});
