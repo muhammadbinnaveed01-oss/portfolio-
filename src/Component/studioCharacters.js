@@ -208,8 +208,9 @@ export function buildCharacter(parent, role, kit){
     if(mouth)mouth.scale.y=.019+(talking?.047*Math.abs(Math.sin(time*10)):0);
     if(cape)cape.rotation.x=.06+.22*stride+.035*beat;
     for(const {s,arm,leg} of limbs){
-      leg.rotation.x=s*step*.61;
-      arm.rotation.x=-s*step*.48;
+      leg.rotation.x=s*step*.5;
+      if(doom)leg.position.y=.797+.055*Math.max(0,s*step);
+      arm.rotation.x=-s*step*.48*(doom&&s===1?1-attack:1);
       arm.rotation.z=s*(.24+(talking&&s===1?.78+.34*beat:.05*beat));
       if(iron){arm.rotation.x=s===-1?-1.37:.28;arm.rotation.z=s*.5}
       if(spider){leg.rotation.z=s*.51;arm.rotation.z=s*(1.05+.18*beat);arm.rotation.x=-.71}

@@ -1,3 +1,4 @@
+import { journeyAt } from "../Component/journeyMotion";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaReact, FaNodeJs, FaGithub, FaWordpress } from "react-icons/fa";
@@ -83,18 +84,17 @@ export default function About(){
   const [upload,setUpload]=useState(false);
   useEffect(()=>{
     if(compact || matchMedia(compactQuery).matches)return;
-    let disposed=false, scene, frame;
+    let disposed=false, scene;
     const root=track.current, view=canvas.current, panel=bubble.current;
     function sync(){
-      frame=null;
       const distance=Math.max(1,root.offsetHeight-view.parentElement.clientHeight);
       const progress=Math.max(0,Math.min(1,-root.getBoundingClientRect().top/distance))*stops.length;
       if(scene)scene.seek(progress);
-      else setActive(Math.min(stops.length-1,Math.floor(progress+.275)));
+      else setActive(journeyAt(progress,stops.length).active);
     }
-    function schedule(){frame??=requestAnimationFrame(sync)}
-    window.addEventListener("scroll",schedule,{passive:true});
-    window.addEventListener("resize",schedule);
+
+    window.addEventListener("scroll",sync,{passive:true});
+    window.addEventListener("resize",sync);
     sync();
     import("../Component/journeyScene").then(({mountRoom})=>{
       if(disposed)return;
@@ -103,11 +103,10 @@ export default function About(){
     }).catch(()=>{root.dataset.fallback="true"});
     return ()=>{
       disposed=true;
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll",schedule);
-      window.removeEventListener("resize",schedule);
+      panel.removeAttribute("data-between");
+      window.removeEventListener("scroll",sync);
+      window.removeEventListener("resize",sync);
       scene?.dispose();
-      panel.style.removeProperty("visibility");
       delete root.dataset.fallback;
     };
   },[compact]);

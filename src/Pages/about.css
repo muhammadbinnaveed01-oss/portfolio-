@@ -13,6 +13,10 @@
   background:#071815fa;border-radius:20px;
   border:1px solid #68d7aa99;box-shadow:0 10px 30px #08062052;
 }
+@media(min-width:801px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+  .speech {transition:opacity .12s ease-out}
+  .speech[data-between] {opacity:0;pointer-events:none;visibility:hidden;transition:opacity .09s,visibility 0s .09s}
+}
 .speech article {padding:16px 20px;max-height:calc(var(--speaker-y) - 110px);overflow:auto;scrollbar-width:thin}
 .speech article[data-active=false] {display:none}
 .speech:after {

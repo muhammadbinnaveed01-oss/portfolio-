@@ -1,3 +1,4 @@
+import { journeyAt, walkFrame } from "./journeyMotion";
 import { buildCharacter } from "./studioCharacters";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -8,7 +9,7 @@ const roadZ = x => 1.84 + .46 * Math.sin(x * Math.PI / 4);
 
 export function mountRoom(canvas, stops, bubble, onMessage) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
   const scene = new T.Scene();
   scene.background = new T.Color(0x061815);
   scene.fog = new T.Fog(0x12322d,11,20);
@@ -222,32 +223,26 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let target=0,progress=0,frame,visible=false,previous=0,lastStop=-1,width=0;
   const anchor=new T.Vector3();
+  let previousX, walk={stride:0,turn:0,phase:0};
   function paint(time){
     frame=null;
     if(!visible||document.hidden)return;
-    if(!reduced.matches && target===progress && target<labels.length && time-previous<32) return schedule();
+    const elapsed=(time-previous)/1000;
+    if(!reduced.matches && target===progress && walk.stride<.002 && elapsed<.031)return schedule();
     previous=time;
-    const difference=target-progress;
     progress=target;
-    const stop=Math.min(labels.length-1,Math.floor(progress));
-    const fraction=progress-stop;
-    const last=stop===labels.length-1;
-    const crossing=last?0:Math.max(0,(fraction-.45)/.55);
-    const active=stop+Number(crossing>=.5);
+    const {stop,fraction,active,position,x,z,focus,travel}=journeyAt(progress,labels.length,reduced.matches);
     if(active!==lastStop){onMessage(active);lastStop=active}
-    // Approach from the very first pixel, then pass in front of the guide.
-    const position=reduced.matches?active:stop+crossing;
-    const approach=reduced.matches?0:Math.min(1,fraction/.45)*(1-crossing);
+    const reset=reduced.matches || previousX===undefined || elapsed>.3 || Math.abs(x-previousX)>3;
+    walk=reset?{stride:0,turn:0,phase:0}:walkFrame(walk,x-previousX,elapsed);
+    previousX=x;
+    const {stride,turn}=walk;
     const attack=reduced.matches?0:Math.max(0,1-Math.abs(fraction-.32)/.16);
     const hit=reduced.matches?0:T.MathUtils.smoothstep(fraction,.32,.48);
-    const exit=last&&!reduced.matches?Math.max(0,(fraction-.45)/.55):0;
-    const x=position*8-1.28+.69*approach+exit*1.47;
-    const z=roadZ(x)+.45*Math.sin(Math.PI*crossing);
-    const stride=!reduced.matches && (fraction<.45||crossing>0||exit>0)?Math.min(1,Math.abs(difference)*100):0;
     const phase=reduced.matches?0:time*.001;
-    const step=Math.sin(x*4.3)*stride;
+    const step=Math.sin(walk.phase)*stride;
     traveller.root.position.set(x,.094,z);
-    traveller.root.rotation.y=.35+Math.sign(difference)*stride*1.02;
+    traveller.root.rotation.y=.35+turn*1.02*(1-attack);
     traveller.pose(phase,stride,step,false,attack);
     const enemyX=stop*8+rooms[stop].host.root.position.x;
     beam.visible=attack>0;
@@ -274,15 +269,18 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
       host.root.scale.setScalar(Math.max(.001,1-defeat));
       host.root.rotation.z=-defeat*.85;
     });
-    const focus=position*8+.16*approach+exit*.69;
+
     camera.position.set(focus+.54,4.45,8.1);
-    camera.lookAt(focus+.08,1.59,.1);
+    camera.lookAt(focus+.08,1.29,.1);
     renderer.render(scene,camera);
     const speaker=rooms[active].host;
     anchor.set(active*8+speaker.root.position.x,1.85+speaker.anchor,1.66).project(camera);
+    // Fade before the projected anchor crosses the viewport edge.
+    const between=!reduced.matches && Math.abs(travel-.5)<.24;
+    if(between!==bubble.hasAttribute("data-between"))bubble.toggleAttribute("data-between",between);
     bubble.style.setProperty("--speaker-x", (1+anchor.x)*width/2+"px");
     bubble.style.setProperty("--speaker-y", (50-anchor.y*50)+"%");
-    if(!reduced.matches && progress<labels.length) schedule();
+    if(!reduced.matches && (progress<labels.length || stride>.001)) schedule();
   }
   function schedule(){
     if(visible&&!document.hidden)frame??=requestAnimationFrame(paint);
