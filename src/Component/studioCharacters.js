@@ -176,9 +176,9 @@ export function buildCharacter(parent, role, kit){
     if(thor)for(let k=0;k<3;k++)box(arm,0,-.39-k*.056,.116,.125,.015,.015,steel);
     if(iron)ball(arm,0,-.62,.169,.077,.077,.024,0xabffff,true);
     if(thor&&s===-1){
-      disk(arm,0,-.41,.092,.034,.78,0x713a22);
-      box(arm,0,-.083,.099,.431,.256,.249,steel,false,.04);
-      box(arm,0,-.083,.232,.15,.145,.017,0x74869a);
+      disk(arm,0,-.782,.092,.034,.48,0x713a22);
+      box(arm,0,-1.032,.099,.431,.256,.249,steel,false,.04);
+      box(arm,0,-1.032,.232,.15,.145,.017,0x74869a);
     }
     if(loki&&s===-1){
       disk(arm,0,-.235,.119,.027,1.57,gold);
@@ -194,7 +194,11 @@ export function buildCharacter(parent, role, kit){
     return {s,arm,leg};
   });
   const mouth=iron||doom||spider||ant?null:box(head,0,-.126,.291,.144,.021,.014,0x492433);
-  return {root,head,anchor:loki?1.02:.53,pose(time,stride,step,talking,attack=0){
+  return {root,head,body,limbs,orbit,anchor:loki?1.02:.53,pose(time,stride,step,talking,attack=0){
+    // Restore the local joints before layering a duel over the base pose.
+    body.rotation.set(0,0,0);
+    head.rotation.z=0;
+    for(const {leg} of limbs)leg.rotation.z=0;
     const beat=Math.sin(time*2.6);
     if(orbit)orbit.rotation.z=time*1.4;
     if(magnet||iron)root.position.y=.22+.078*beat;
@@ -217,7 +221,7 @@ export function buildCharacter(parent, role, kit){
       if(loki)arm.rotation.z=s===-1?-.17:1.31+.16*beat;
       if(ant){arm.rotation.x=-.86+s*.46*beat;leg.rotation.x=s*.37}
       if(shield&&s===-1){arm.rotation.z=-.22;arm.rotation.x=-.78}
-      if(thor&&s===-1){arm.rotation.z=-2.24+.27*beat;arm.rotation.x=-.42}
+      if(thor&&s===-1){arm.rotation.z=-1.95+.13*beat;arm.rotation.x=-.42}
       if(magnet)arm.rotation.z=s*(1.12+.09*beat);
       if(doom&&s===1)arm.rotation.z+=attack*1.35;
     }

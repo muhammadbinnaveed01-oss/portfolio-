@@ -1,3 +1,4 @@
+import { createDuel } from "./studioDuel";
 import { journeyAt, walkFrame } from "./journeyMotion";
 import { buildCharacter } from "./studioCharacters";
 import * as T from "three";
@@ -211,14 +212,10 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     host.root.position.set(hostX,.095,1.66);
     host.root.rotation.y=-.32;
     disk(room,hostX,.076,1.66,.51,.04,accent,true);
-    return {room,model,host};
+    return {room,model,host,hostX};
   });
   const traveller=buildCharacter(scene,"Doom",kit);
-  // The beam and fragments share geometry and use scroll time for reversible encounters.
-  const beam=ball(scene,0,0,0,1,1,1,0xbaffcb,true);
-  const burst=group(scene);
-  const shards=Array.from({length:18},(_,k)=>
-    box(burst,0,0,0,.034,.124,.036,k%3?0x59ffac:0xffda87,true));
+  const duel=createDuel(scene,kit);
   const shadow=ball(scene,0,.12,0,.46,.012,.29,0x0c0922);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let target=0,progress=0,frame,visible=false,previous=0,lastStop=-1,width=0;
@@ -237,44 +234,29 @@ export function mountRoom(canvas, stops, bubble, onMessage) {
     walk=reset?{stride:0,turn:0,phase:0}:walkFrame(walk,x-previousX,elapsed);
     previousX=x;
     const {stride,turn}=walk;
-    const attack=reduced.matches?0:Math.max(0,1-Math.abs(fraction-.32)/.16);
-    const hit=reduced.matches?0:T.MathUtils.smoothstep(fraction,.32,.48);
     const phase=reduced.matches?0:time*.001;
     const step=Math.sin(walk.phase)*stride;
     traveller.root.position.set(x,.094,z);
-    traveller.root.rotation.y=.35+turn*1.02*(1-attack);
-    traveller.pose(phase,stride,step,false,attack);
-    const enemyX=stop*8+rooms[stop].host.root.position.x;
-    beam.visible=attack>0;
-    beam.position.set((x+enemyX+.42)/2,1.36,(z+1.66)/2);
-    beam.rotation.y=Math.atan2(z-1.66,enemyX-x-.42);
-    beam.scale.set(Math.hypot(enemyX-x-.42,z-1.66)/2,.058*attack,.058*attack);
-    burst.position.set(enemyX,1.15,1.66);
-    burst.visible=hit>0&&hit<1;
-    if(burst.visible)shards.forEach((piece,k)=>{
-      const angle=k*2.4, radius=(.51+k%4*.16)*hit;
-      piece.position.set(Math.cos(angle)*radius,Math.sin(angle)*radius,(k%5)*hit*.15);
-      piece.rotation.z=angle+1.57;
-      piece.scale.set(.034,.124,.036).multiplyScalar(Math.sin(hit*Math.PI));
-    });
+    traveller.root.rotation.y=.35+turn*1.02;
+    traveller.pose(phase,stride,step,false);
     shadow.position.set(x,.12,z);
     glow.position.set(x,.72,z+.36);
-    rooms.forEach(({room,model,host},i)=>{
+    rooms.forEach(({room,model,host,hostX},i)=>{
       room.visible=Math.abs(position-i)<1.35;
       if(!room.visible)return;
       model.rotation.y=phase*.55;
-      const defeat=reduced.matches?0:i<stop?1:i===stop?hit:0;
+      host.root.position.set(hostX,.095,1.66);
+      host.root.rotation.set(0,-.32,0);
+      host.root.scale.setScalar(1);
+      host.root.visible=reduced.matches || i>=stop;
       host.pose(reduced.matches?0:phase+i,0,0,i===active);
-      host.root.visible=defeat<1;
-      host.root.scale.setScalar(Math.max(.001,1-defeat));
-      host.root.rotation.z=-defeat*.85;
     });
-
+    duel(traveller,rooms[stop].host,roles[stop],stop,phase,fraction,reduced.matches);
     camera.position.set(focus+.54,4.45,8.1);
     camera.lookAt(focus+.08,1.29,.1);
     renderer.render(scene,camera);
     const speaker=rooms[active].host;
-    anchor.set(active*8+speaker.root.position.x,1.85+speaker.anchor,1.66).project(camera);
+    anchor.set(active*8+rooms[active].hostX,1.85+speaker.anchor,1.66).project(camera);
     // Fade before the projected anchor crosses the viewport edge.
     const between=!reduced.matches && Math.abs(travel-.5)<.24;
     if(between!==bubble.hasAttribute("data-between"))bubble.toggleAttribute("data-between",between);
